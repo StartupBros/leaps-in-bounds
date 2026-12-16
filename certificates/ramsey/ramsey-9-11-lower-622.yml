@@ -1,0 +1,23 @@
+constant: ramsey-9-11
+bound: lower
+value: 622
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey911
+  theorem: LeapsInBounds.Proofs.Ramsey911.lower
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-16
+notes: >-
+  Proves R(9, 11) >= 622 via an explicit 621-vertex (9, 11)-Ramsey graph (86,696 red edges,
+  degrees 43..315, |Aut| = 1, exact omega = 8 and alpha = 10) constructed by the Twin-Partition
+  Gluing Theorem (formalized in LeapsInBounds.Proofs.RamseyTwin.GluingCore), strictly
+  generalizing Xu-Shao-Radziszowski (2011) Theorem 3 for t = 3 by replacing the induced-subgraph
+  isomorphism G[S] = H[M] with balanced false-twin bipartite neighborhoods (A_i, B_i) whose
+  uncovered remainders C_i and Bad(h) form red cliques. Glues MathonComp(564) (from Paley(281))
+  with the 26-regular (9, 3; 35)-graph H_35 across m = 22 false twins, localizing clique
+  verification to Paley(281) CN_R(0,1) (69 vertices, 434 peels), H_35 (35 vertices, 26 peels),
+  and the 79-vertex core K_core(79) (941 peels) — 1,401 kernel-checked peels total. Found by
+  AI-assisted mathematical development and a 28-thread C++20 joint tabu search (0.33s for the
+  twin-partition table), with pure-kernel Lean 4.36.0 proof (zero sorry, zero native_decide).

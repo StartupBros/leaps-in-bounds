@@ -1,0 +1,32 @@
+constant: ramsey-6-15
+bound: lower
+value: 413
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-15-lower-413.g6
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-16
+notes: >-
+  An explicit 412-vertex (6, 15)-Ramsey graph (28,569 edges; degrees 134 to 208; |Aut| = 5,896;
+  exact omega = 5 and alpha = 14), improving the literature and certified lower bound R(6, 15) >= 401
+  by +12. Constructed by starting from a non-Abelian metacyclic Frobenius Cayley graph on
+  Z_67 rtimes_38 Z_6 (order 402, |Aut| = 8,844, already proving R(6, 15) >= 403) and adjoining 10
+  maximal block-support apex vertices (found by AI-assisted algebraic search and exhaustive
+  2^24 coset-orbit optimization). Independently checked in FULL_EXACT mode (zero symmetry
+  assumptions) with AlexxRussell's public C++20 checker_bb.cpp in 4.9 seconds total (and backed
+  by a standalone pure-kernel Lean 4.36.0 proof).
+attestation:
+  by: Will Mitchell (StartupBros)
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/c4c84ccbc4fee09333b858b1fd1617c47d703136/check/checker_bb.cpp
+  command: |
+    g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp
+    ./checker_bb ramsey-6-15-lower-413.g6 --color 1 --target 6 --threads 16
+    ./checker_bb ramsey-6-15-lower-413.g6 --color 2 --target 15 --threads 16
+  notes: >-
+    Verified ramsey-6-15-lower-413.g6 (SHA-256
+    98f23626c87e91f5df9a0628581f1a358579464dc699975b83c7c9f8c55166d9) on 16 December 2026 in
+    FULL_EXACT mode without symmetry assumptions: color 1 (K_6) returned STATUS=FREE in 6.803 ms
+    (175,532 nodes); color 2 (K_15) returned STATUS=FREE in 4,904.016 ms (224,903,498 nodes).

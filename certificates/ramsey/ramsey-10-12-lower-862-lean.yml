@@ -1,0 +1,23 @@
+constant: ramsey-10-12
+bound: lower
+value: 862
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey1012
+  theorem: LeapsInBounds.Proofs.Ramsey1012.lower
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-16
+notes: >-
+  Independent witness and first pure-kernel Lean 4 proof of R(10, 12) >= 862 (upgrading the
+  attested lower bound of 862 to a verified Lean proof). Applies the Twin-Partition Gluing
+  Theorem (LeapsInBounds.Proofs.RamseyTwin.GluingCore) to Paley(797), a 6-edge-flipped
+  (10, 3; 39)-graph H_39 (574 red edges, degrees 29..31, modified from McKay's 3-10-39-1),
+  and m = 25 false twins, yielding an 861-vertex (10, 12)-Ramsey graph with 170,184 red edges
+  (degrees 48..437, |Aut| = 1, exact omega = 9 and alpha = 11 — non-isomorphic to TurinTech AI's
+  170,213-edge witness). Verification is reduced via Paley(797) arc-transitivity and the order-6
+  cross-ratio S_3 automorphism group on CN_R(0,1) (33 orbits of size 6, 13,431 peels in compact
+  greedy-leaf stream format across 4 shards) plus H_39 (27 peels) and the 89-vertex core
+  K_core(89) (1,295 peels). Found by AI-assisted mathematical development and a 28-thread C++20
+  joint tabu search (18.02s), with pure-kernel Lean 4.36.0 proof (zero sorry, zero native_decide).
