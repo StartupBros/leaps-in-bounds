@@ -18,7 +18,7 @@ notes: >-
   2^24 coset-orbit optimization). Independently checked in FULL_EXACT mode (zero symmetry
   assumptions) with AlexxRussell's public C++20 checker_bb.cpp in 4.9 seconds total.
 attestation:
-  by: Will Mitchell (StartupBros)
+  by: StartupBros
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/c4c84ccbc4fee09333b858b1fd1617c47d703136/check/checker_bb.cpp
   command: |
     g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp
