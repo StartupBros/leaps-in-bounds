@@ -1,0 +1,23 @@
+constant: ramsey-6-15
+bound: lower
+value: 413
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey615
+  theorem: LeapsInBounds.Proofs.Ramsey615.lower
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-17
+notes: >-
+  Pure-kernel Lean 4 proof of R(6, 15) >= 413, upgrading the attested witness bound
+  ramsey-6-15-lower-413 to a verified Lean proof (preprint https://doi.org/10.5281/zenodo.25281579).
+  Formalizes the same 412-vertex (6, 15)-Ramsey graph as ramsey-6-15-lower-413.g6: the metacyclic
+  Frobenius Cayley graph on Z_67 rtimes_38 Z_6 (order 402, |Aut| = 8,844) extended by 10 maximal
+  block-support apex vertices (28,569 red edges, degrees 134 to 208, |Aut| = 5,896). Base blue
+  K_15-freeness uses pair-minimum undirected edge-orbit reduction (10 orbits), the order-2
+  involution sigma02 = powT 2 o powH 11 on CN_B(0, 2) (90 orbits), exhaustive 2^10 = 1,024 apex
+  subset reduction across 3 red and 7 blue canonical block-subset bounds, and the zero-certificate
+  pure-kernel Tomita color-class branch-and-bound checker checkAuto6 over 6x67-bit block-aligned
+  masks with precomputed cyclic-shift tables (604 leaves across 8 balanced shards, Lean 4.36.0,
+  zero sorry, zero native_decide).
