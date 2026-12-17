@@ -21,3 +21,4 @@ notes: >-
   greedy-leaf stream format across 4 shards) plus H_39 (27 peels) and the 89-vertex core
   K_core(89) (1,295 peels). Found by AI-assisted mathematical development and a 28-thread C++20
   joint tabu search (18.02s), with pure-kernel Lean 4.36.0 proof (zero sorry, zero native_decide).
+  Preprint and archive: https://doi.org/10.5281/zenodo.25281523.

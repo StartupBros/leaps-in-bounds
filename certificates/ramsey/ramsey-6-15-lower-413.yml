@@ -16,7 +16,8 @@ notes: >-
   Z_67 rtimes_38 Z_6 (order 402, |Aut| = 8,844, already proving R(6, 15) >= 403) and adjoining 10
   maximal block-support apex vertices (found by AI-assisted algebraic search and exhaustive
   2^24 coset-orbit optimization). Independently checked in FULL_EXACT mode (zero symmetry
-  assumptions) with AlexxRussell's public C++20 checker_bb.cpp in 4.9 seconds total.
+  assumptions) with AlexxRussell's public C++20 checker_bb.cpp in 4.9 seconds total. Preprint
+  and archive: https://doi.org/10.5281/zenodo.25281579.
 attestation:
   by: StartupBros
   checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/c4c84ccbc4fee09333b858b1fd1617c47d703136/check/checker_bb.cpp
