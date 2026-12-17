@@ -631,6 +631,20 @@ jang-2026:
   notes: "Not peer reviewed. A (7,12)-graph on 419 vertices, so R(7,12) >= 420, from the gluing construction of DS1 item 2.3.h with Exoo and Tatarevic's (6,7)-graph on 114 vertices and the 204-vertex (7,7)-graph sharing P(101), with two independent checkers. Dated by the commit that added it. Made with the help of an AI coding assistant (Claude). The repository's other new bounds are for R(k,l) with l > 15."
   added_by: daniel-munro
 
+mitchell-2026-twin-gluing:
+  string: "W. Mitchell, Twin-partition gluing for classical Ramsey numbers: pure-kernel Lean 4 proofs of R(9, 11) >= 622 and R(10, 12) >= 862, Zenodo preprint, 2026."
+  date: "2026-12-16"
+  doi: "https://doi.org/10.5281/zenodo.25281523"
+  notes: "Not peer reviewed. Writes up the author's certificates for R(9, 11) >= 622 and R(10, 12) >= 862 (Lean proofs, #552), stated in the record's description, with the graph6 witnesses. Its (10, 12)-graph is a second 861-vertex witness, non-isomorphic to TurinTech's of 2026-12-13, which came first. Made with AI coding assistants."
+  added_by: StartupBros
+
+mitchell-2026-r6-15:
+  string: "W. Mitchell, An explicit lower bound R(6, 15) >= 413 from a metacyclic Frobenius graph and block-uniform apexes, with a pure-kernel Lean 4 proof, Zenodo preprint, 2026."
+  date: "2026-12-16"
+  doi: "https://doi.org/10.5281/zenodo.25281579"
+  notes: "Not peer reviewed. Writes up the author's certificate for R(6, 15) >= 413 (#552), stated in the record's description, with the graph6 witness."
+  added_by: StartupBros
+
 # Packing unit squares
 
 kearney-shiu-2002:
