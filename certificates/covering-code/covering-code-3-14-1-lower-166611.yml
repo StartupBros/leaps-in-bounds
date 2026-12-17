@@ -1,0 +1,15 @@
+constant: covering-code-3-14-1
+bound: lower
+value: 166611
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit
+  theorem: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit.neighboring_14_1
+submitted_by: cyanseek
+date: 2026-12-15
+notes: >-
+  Found and formalized with OpenAI Codex. Changing the coefficient
+  at the central word makes the same neighboring-excess argument
+  work at lengths congruent to two modulo three from fourteen onward.
+  At length fourteen it gives 10995 times the size of the code at
+  least 383 times 3^14, exceeding 10995 times 166610 by 177.

@@ -1,0 +1,22 @@
+constant: covering-code-3-10-5
+bound: upper
+value: 12
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0022120000
+    0010221111
+    1112011111
+    2222202222
+    1102210000
+    2210000000
+    0021220000
+    2201101111
+    1111112222
+    0001022222
+    1120011111
+    1100112222
+submitted_by: himin397
+date: 2026-12-05
+notes: 'Each word is constant on a block of 4 coordinates (the other 6 coordinates are free), the shape of an amalgamated direct sum with repetition codes, as in Kéri and Östergård (2007), Theorem 15. Found by simulated annealing over codes of this shape, minimizing the number of uncovered words; a word''s distance to such a code depends only on its symbol counts in each block, so the search counts classes of words. Every word of length 10 was then checked to be within distance 5 of the code by a separate program (the covering radius is 5). The bound is Östergård (1991)''s, whose code wasn''t seen. Search and check by Claude Fable 5.2, an AI agent.'

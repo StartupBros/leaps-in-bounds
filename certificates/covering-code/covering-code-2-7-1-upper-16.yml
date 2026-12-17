@@ -1,0 +1,15 @@
+constant: covering-code-2-7-1
+bound: upper
+value: 16
+kind: witness
+witness:
+  format: codewords
+  data: '0000000'
+  linear:
+  - '1110000'
+  - '1001100'
+  - '0101010'
+  - '1101001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The binary Hamming code of length 7, a linear [7, 4] code.'

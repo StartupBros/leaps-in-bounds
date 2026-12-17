@@ -8,7 +8,7 @@ import Mathlib.Tactic
 A nonnegative radial combination bounds the multiplicity of each prefix,
 giving Habsieger's 1994 ten-match bound. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringTenMatches
-open Finset TernaryCoveringCode TernaryCoveringSphere TernaryCoveringShellCG TernaryCoveringHabsieger
+open Finset CoveringCode TernaryCoveringSphere TernaryCoveringShellCG TernaryCoveringHabsieger
 private abbrev P := Fin 4 → Fin 3
 private def a : ℕ → ℕ
   | 0 => 422 | 2 => 34 | 3 => 29 | 4 => 30 | _ => 0
@@ -51,7 +51,7 @@ private theorem column (x y : P) :
 /-- Every length-ten radius-one ternary covering contains at least 2818
 centres. A smaller covering would require at least 35 centres in each of
 the 81 four-coordinate fibres. -/
-public theorem lower_10_1 : LowerBound 10 1 2818 := by
+public theorem lower_10_1 : LowerBound 3 10 1 2818 := by
   intro C hc
   by_contra! hsmall
   let pre := fun i : C => (fun j : Fin 4 => i.val (Fin.castAdd 6 j) : P)

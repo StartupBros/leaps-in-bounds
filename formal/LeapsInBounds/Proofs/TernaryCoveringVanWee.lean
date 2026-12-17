@@ -8,7 +8,7 @@ G. J. M. van Wee (1991). On a multiply covered word we also count, with
 multiplicity, the neighbours closer to each covering centre. This suffices
 for several numerical lower bounds of W. Chen and I. S. Honkala (1990). -/
 namespace LeapsInBounds.Proofs.TernaryCoveringVanWee
-open Finset TernaryCoveringShellCG TernaryCoveringCode TernaryCoveringSphere
+open Finset TernaryCoveringShellCG CoveringCode TernaryCoveringSphere
 private abbrev W := Word3
 private def hit {n : ℕ} (r : ℕ) (x c : W n) : ℤ := if hammingDist x c ≤ r then 1 else 0
 private def hits {n : ℕ} (C : Finset (W n)) (r : ℕ) (x : W n) := ∑ c ∈ C, hit r x c
@@ -234,7 +234,7 @@ public theorem lower_of_excess_with_surplus {n r e m extra : ℕ} (hr : 0 < r) (
       (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n)
     (rounding : ∀ M : ℤ, 0 ≤ M → (e:ℤ)*(3^n-M*volume n (r-1)) ≤
       (2*(n:ℤ)-r-extra)*(M*volume n r-3^n) → (m:ℤ) ≤ M) :
-    LowerBound n r m := by
+    LowerBound 3 n r m := by
   intro C hc
   have budget (D : Finset (W n)) (cover : IsCovering r D) (x : W n)
       (inside : ∃ c ∈ D, hammingDist x c ≤ r-1) :
@@ -261,7 +261,7 @@ public theorem lower_of_excess {n r e m : ℕ} (hr : 0 < r) (he : e ≤ r)
       (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n)
     (rounding : ∀ M : ℤ, 0 ≤ M → (e:ℤ)*(3^n-M*volume n (r-1)) ≤
       (2*(n:ℤ)-r)*(M*volume n r-3^n) → (m:ℤ) ≤ M) :
-    LowerBound n r m := by
+    LowerBound 3 n r m := by
   apply lower_of_excess_with_surplus (extra:=0) hr (by simpa using he) hin
     (fun i hi => by simpa using hin i (Nat.le_of_lt hi)) hout gap
   simpa using rounding
@@ -275,7 +275,7 @@ public theorem ternary_excess_bound {n r e m extra : ℕ} (hr : 2 ≤ r) (hn : r
       (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n)
     (rounding : ∀ M : ℤ, 0 ≤ M → (e:ℤ)*(3^n-M*volume n (r-1)) ≤
       (2*(n:ℤ)-r-extra)*(M*volume n r-3^n) → (m:ℤ) ≤ M) :
-    LowerBound n r m := by
+    LowerBound 3 n r m := by
   apply lower_of_excess_with_surplus (e:=e) (extra:=extra) (by omega) he
   · intro i h; rw [cap_formula n i (r-1) (by have := i.isLt; omega)]
     split_ifs <;> omega
@@ -329,77 +329,77 @@ private theorem extra_neighbour {n r} (x c d : W n)
     simp only [ite_eq_left xc,ite_eq_right dc,add_zero] at h; dsimp [z]; omega
 
 /-- The lower bound of Chen and Honkala for length 13 and radius 2. -/
-public theorem lower_13_2 : LowerBound 13 2 5062 := by
+public theorem lower_13_2 : LowerBound 3 13 2 5062 := by
   apply ternary_excess_bound (e:=2) (extra:=0) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 13 (2-1) = 27 ∧ volume 13 2 = 339 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 14 and radius 3. -/
-public theorem lower_14_3 : LowerBound 14 3 1553 := by
+public theorem lower_14_3 : LowerBound 3 14 3 1553 := by
   apply ternary_excess_bound (e:=2) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 14 (3-1) = 393 ∧ volume 14 3 = 3305 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound of Chen and Honkala for length 7 and radius 2. -/
-public theorem lower_7_2 : LowerBound 7 2 26 := by
+public theorem lower_7_2 : LowerBound 3 7 2 26 := by
   apply ternary_excess_bound (e:=2) (extra:=0) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 7 (2-1) = 15 ∧ volume 7 2 = 99 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound of Chen and Honkala for length 10 and radius 2. -/
-public theorem lower_10_2 : LowerBound 10 2 323 := by
+public theorem lower_10_2 : LowerBound 3 10 2 323 := by
   apply ternary_excess_bound (e:=2) (extra:=0) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 10 (2-1) = 21 ∧ volume 10 2 = 201 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound of Chen and Honkala for length 10 and radius 3. -/
-public theorem lower_10_3 : LowerBound 10 3 57 := by
+public theorem lower_10_3 : LowerBound 3 10 3 57 := by
   apply ternary_excess_bound (e:=2) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 10 (3-1) = 201 ∧ volume 10 3 = 1161 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound of Chen and Honkala for length 12 and radius 3. -/
-public theorem lower_12_3 : LowerBound 12 3 282 := by
+public theorem lower_12_3 : LowerBound 3 12 3 282 := by
   apply ternary_excess_bound (e:=2) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 12 (3-1) = 289 ∧ volume 12 3 = 2049 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 12 and radius 4. -/
-public theorem lower_12_4 : LowerBound 12 4 62 := by
+public theorem lower_12_4 : LowerBound 3 12 4 62 := by
   apply ternary_excess_bound (e:=4) (extra:=0) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 12 (4-1) = 2049 ∧ volume 12 4 = 9969 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 13 and radius 4. -/
-public theorem lower_13_4 : LowerBound 13 4 123 := by
+public theorem lower_13_4 : LowerBound 3 13 4 123 := by
   apply ternary_excess_bound (e:=2) (extra:=2) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 13 (4-1) = 2627 ∧ volume 13 4 = 14067 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 12 and radius 5. -/
-public theorem lower_12_5 : LowerBound 12 5 18 := by
+public theorem lower_12_5 : LowerBound 3 12 5 18 := by
   apply ternary_excess_bound (e:=4) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 12 (5-1) = 9969 ∧ volume 12 5 = 35313 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 13 and radius 5. -/
-public theorem lower_13_5 : LowerBound 13 5 32 := by
+public theorem lower_13_5 : LowerBound 3 13 5 32 := by
   apply ternary_excess_bound (e:=2) (extra:=3) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 13 (5-1) = 14067 ∧ volume 13 5 = 55251 := by decide
     rw [h.1,h.2]; norm_num; omega
 
 /-- The lower bound in Kéri’s tables for length 14 and radius 6. -/
-public theorem lower_14_6 : LowerBound 14 6 21 := by
+public theorem lower_14_6 : LowerBound 3 14 6 21 := by
   apply ternary_excess_bound (e:=5) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 14 (6-1) = 83385 ∧ volume 14 6 = 275577 := by decide
@@ -454,7 +454,7 @@ public theorem ternary_excess_positive {n r e m extra : ℕ} (hr : 2 ≤ r) (hn 
       (e:ℤ) ≤ 2*r+((r:ℤ)+1)*k-2*n)
     (rounding : ∀ M : ℤ, 0 ≤ M → (e:ℤ)*(3^n-M*volume n (r-1)) ≤
       (2*(n:ℤ)-r-extra)*(M*volume n r-3^n) → (m:ℤ) ≤ M) :
-    LowerBound n r m := by
+    LowerBound 3 n r m := by
   intro C hc
   have rows : Rows n r e extra := by
     refine ⟨?_,near_corner hr hn (by omega) ep,?_,gap⟩
@@ -465,7 +465,7 @@ public theorem ternary_excess_positive {n r e m extra : ℕ} (hr : 2 ≤ r) (hn 
   exact_mod_cast rounding C.card (by positivity) (total_excess (by omega) he rows C hc)
 
 /-- The lower bound of 1919 of Chen and Honkala for length twelve. -/
-public theorem lower_12_2 : LowerBound 12 2 1919 := by
+public theorem lower_12_2 : LowerBound 3 12 2 1919 := by
   apply ternary_excess_positive (e:=1) (extra:=1) (by decide) (by decide) (by decide) (by decide)
   · omega
   · have h : volume 12 (2-1) = 25 ∧ volume 12 2 = 289 := by decide

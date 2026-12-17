@@ -128,7 +128,7 @@
     A(26,8) >= 4104 is Henk van der Zee's, a personal communication to
     Brouwer (2012); no published construction was found.
 
-- constants: [ternary-covering-code-12-3, ternary-covering-code-13-4]
+- constants: [covering-code-3-12-3, covering-code-3-13-4]
   bound: upper
   reason: unpublished
   checked: 2026-12-04
@@ -138,7 +138,7 @@
     which is offline; the Wayback Machine has only its software installers,
     not the codes.
 
-- constants: [ternary-covering-code-10-3, ternary-covering-code-12-4]
+- constants: [covering-code-3-10-3, covering-code-3-12-4]
   bound: upper
   reason: unpublished
   checked: 2026-12-04
@@ -147,6 +147,31 @@
     were published only on their website toto1x2.it, which is offline. The
     Wayback Machine has its tables of system sizes and some system files
     from 2002, before these records, but not these codes.
+
+- constants: [covering-code-4-7-4, covering-code-4-10-5, covering-code-4-11-7, covering-code-5-7-4,
+    covering-code-5-8-2, covering-code-5-8-5, covering-code-5-9-2, covering-code-5-9-6]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-16
+  detail: >-
+    Rivas Soriano's records are known only from Kéri's tables, which cite no
+    paper for them. His ternary codes were on his QuiniWin website, now
+    offline (see the entry for covering-code-3-12-3 above); these codes
+    weren't found either. A search may still find codes of these sizes (see
+    notes/covering-code.md).
+
+- constants: [covering-code-2-14-2, covering-code-4-6-3, covering-code-4-7-1, covering-code-4-8-2,
+    covering-code-4-10-3, covering-code-4-11-2, covering-code-4-11-3, covering-code-4-11-1]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-16
+  detail: >-
+    The records of Bertolo, Di Pasquale, Santisi and coauthors (and Välinen's
+    K4(11,1) <= 131072, which they found independently) are known only from
+    Kéri's tables, which cite no paper for them. Their ternary codes were on
+    the website toto1x2.it, now offline (see the entry for
+    covering-code-3-10-3 above); these codes weren't found either. A search
+    may still find codes of these sizes (see notes/covering-code.md).
 
 - constants: [sphere-packing-2, sphere-packing-3, sphere-packing-4, sphere-packing-5,
     sphere-packing-6, sphere-packing-7, sphere-packing-8, sphere-packing-9, sphere-packing-10,

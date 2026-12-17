@@ -682,20 +682,20 @@ witness:
   - [-1, -2, -3, -4, -5, -6, -7, -8]   # add 11111111
 ```
 
-### Ternary covering codes: `ternary-covering-code-{n}-{R}`
+### Covering codes: `covering-code-{q}-{n}-{R}`
 
-Formal statements are in [`formal/LeapsInBounds/Statements/TernaryCoveringCode.lean`](../formal/LeapsInBounds/Statements/TernaryCoveringCode.lean). A ternary code of length `n` and covering radius `R` is a set of words in `{0, 1, 2}^n` such that every word of `{0, 1, 2}^n` differs from one of them in at most `R` coordinates.
+Formal statements are in [`formal/LeapsInBounds/Statements/CoveringCode.lean`](../formal/LeapsInBounds/Statements/CoveringCode.lean). A `q`-ary code of length `n` and covering radius `R` is a set of words in `{0, ..., q - 1}^n` such that every word of `{0, ..., q - 1}^n` differs from one of them in at most `R` coordinates.
 
-- `LowerBound n R k` means `K3(n, R) >= k`: every such code has at least `k` words.
-- `UpperBound n R k` means `K3(n, R) <= k`: some such code has at most `k` words.
+- `LowerBound q n R k` means `K_q(n, R) >= k`: every such code has at least `k` words.
+- `UpperBound q n R k` means `K_q(n, R) <= k`: some such code has at most `k` words.
 
-Witnesses can certify upper bounds only. A witness for `K3(n, R) <= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0`, `1` or `2`, separated by whitespace, such that every word is within distance `R` of one of them. For example, `K3(3, 1) <= 5`:
+Witnesses can certify upper bounds only. A witness for `K_q(n, R) <= k` uses `format: codewords`: exactly `k` distinct words of `n` symbols, separated by whitespace, such that every word is within distance `R` of one of them. The symbols are the digits `0` to `9` and then, for `q > 10`, the letters `a` to `z`, up to `q = 36`. For example, `K_3(3, 1) <= 5`:
 
 ```
 001 112 120 210 222
 ```
 
-A code can also be given as a union of cosets of a linear code over GF(3): seed words, and under `linear` the generators of a linear code `L`, for the code made of `s + L` for each seed `s`. The cosets of the seeds must be distinct, and the code then has the number of seeds times `3^dim L` words. The checker takes a parity-check matrix `H` of `L` and checks that the syndromes `Hs` of the seeds, plus the sums of at most `R` multiples of columns of `H`, give every syndrome, since `y` is within distance `R` of `s + L` exactly when `Hy = Hs + Hx` for some `x` of weight at most `R`. This is the matrix method, and with one seed `0` it gives a linear code. It needs `n - dim L <= 16`. For example, the ternary Hamming code of length 4, `K3(4, 1) <= 9`:
+For `q` prime, a code can also be given as a union of cosets of a linear code over GF(q): seed words, and under `linear` the generators of a linear code `L`, for the code made of `s + L` for each seed `s`. The cosets of the seeds must be distinct, and the code then has the number of seeds times `q^dim L` words. The checker takes a parity-check matrix `H` of `L` and checks that the syndromes `Hs` of the seeds, plus the sums of at most `R` multiples of columns of `H`, give every syndrome, since `y` is within distance `R` of `s + L` exactly when `Hy = Hs + Hx` for some `x` of weight at most `R`. This is the matrix method, and with one seed `0` it gives a linear code. The checker holds a boolean for each syndrome, so it needs `q^(n - dim L) <= 3^16`, and with no linear code `q^n <= 3^16`. For example, the ternary Hamming code of length 4, `K_3(4, 1) <= 9`:
 
 ```yaml
 witness:

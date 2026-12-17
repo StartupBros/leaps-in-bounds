@@ -1,0 +1,13 @@
+constant: covering-code-3-10-1
+bound: lower
+value: 2814
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringSlice
+  theorem: LeapsInBounds.Proofs.TernaryCoveringSlice.lower_10_1
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Formalized with OpenAI Codex by counting words in the first-coordinate
+  slice whose symbol occurs least often among the centers. This supplies
+  a Lean certificate for the historical lower bound 2814.

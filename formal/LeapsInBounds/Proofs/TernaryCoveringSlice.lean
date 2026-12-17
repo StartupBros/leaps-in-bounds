@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 namespace LeapsInBounds.Proofs.TernaryCoveringSlice
 
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 
 /-- In the slice with first symbol `a`, a center that disagrees at the first
 coordinate covers a radius-`R` ball in the tail. A center that agrees can
@@ -48,7 +48,7 @@ public theorem slice_bound {n R : ℕ} (C : Finset (Fin (n+1) → Fin 3))
 when the entire code has at most `m` centers. -/
 public theorem lower_of_slice {n R m : ℕ}
     (cut : m * volume n R + (m/3) * (n.choose (R+1) * 2^(R+1)) < 3^n) :
-    LowerBound (n+1) (R+1) (m+1) := by
+    LowerBound 3 (n+1) (R+1) (m+1) := by
   intro C hC
   by_contra! h
   have hm : C.card ≤ m := by omega
@@ -61,16 +61,16 @@ public theorem lower_of_slice {n R m : ℕ}
     (Nat.add_le_add (Nat.mul_le_mul_right _ hm) (Nat.mul_le_mul_right _ small))
   exact (Nat.not_lt_of_ge hbound) cut
 
-public theorem lower_5_2 : LowerBound 5 2 6 := lower_of_slice (by decide)
+public theorem lower_5_2 : LowerBound 3 5 2 6 := lower_of_slice (by decide)
 
-public theorem lower_6_2 : LowerBound 6 2 12 := lower_of_slice (by decide)
+public theorem lower_6_2 : LowerBound 3 6 2 12 := lower_of_slice (by decide)
 
-public theorem lower_7_1 : LowerBound 7 1 147 := lower_of_slice (by decide)
+public theorem lower_7_1 : LowerBound 3 7 1 147 := lower_of_slice (by decide)
 
-public theorem lower_10_1 : LowerBound 10 1 2814 := lower_of_slice (by decide)
+public theorem lower_10_1 : LowerBound 3 10 1 2814 := lower_of_slice (by decide)
 
-public theorem lower_13_3 : LowerBound 13 3 609 := lower_of_slice (by decide)
+public theorem lower_13_3 : LowerBound 3 13 3 609 := lower_of_slice (by decide)
 
-public theorem lower_13_6 : LowerBound 13 6 11 := lower_of_slice (by decide)
+public theorem lower_13_6 : LowerBound 3 13 6 11 := lower_of_slice (by decide)
 
 end LeapsInBounds.Proofs.TernaryCoveringSlice

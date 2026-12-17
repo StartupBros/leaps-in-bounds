@@ -1,0 +1,18 @@
+constant: covering-code-2-16-4
+bound: upper
+value: 64
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0111110111100000
+    1100000010000000
+  linear:
+  - '0111001101110000'
+  - '0010010101001000'
+  - '0000111011100100'
+  - '1000011110100010'
+  - '1101011111100001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by the matrix method: a union of 2 cosets of a linear [16, 5] code over GF(2) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 4 columns of a coset), run by Claude Opus 5.5.'

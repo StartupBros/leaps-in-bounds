@@ -1,0 +1,17 @@
+constant: covering-code-5-7-3
+bound: upper
+value: 100
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0334400
+    2442300
+    3312000
+    3233300
+  linear:
+  - '3114210'
+  - '2413101'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by the matrix method: a union of 4 cosets of a linear [7, 2] code over GF(5) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 3 columns of a coset), run by Claude Opus 5.5.'

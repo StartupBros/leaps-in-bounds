@@ -1,0 +1,13 @@
+constant: covering-code-3-10-1
+bound: lower
+value: 2818
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringTenMatches
+  theorem: LeapsInBounds.Proofs.TernaryCoveringTenMatches.lower_10_1
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >
+  Formalizes a lower bound of L. Habsieger (1994). Applying radial
+  weights to the covering inequalities on four-coordinate prefixes forces
+  at least 35 centres in each of 81 fibres if the code has size at most 2817.

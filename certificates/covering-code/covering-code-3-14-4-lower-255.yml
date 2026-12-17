@@ -1,0 +1,15 @@
+constant: covering-code-3-14-4
+bound: lower
+value: 255
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringHabsiegerFour
+  theorem: LeapsInBounds.Proofs.TernaryCoveringHabsiegerFour.lower_14_4
+submitted_by: Deldor14
+date: 2026-12-10
+source: habsieger-1996
+notes: >-
+  Formalized with OpenAI Codex after Theorem 17 of Laurent Habsieger,
+  Ternary covering codes (1996). Exact shell intersections supply two
+  local integer inequalities. Summation gives the historical lower bound
+  of 255, improving the previously certified 254.

@@ -8267,13 +8267,13 @@ hamming-1950:
   string: "R.W. Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29 (1950) 147-160."
   date: "1950-04"
   doi: "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
-  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for the shortened Hamming codes giving A(n,4) >= 2^(n-6) for n = 25 to 28."
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for the shortened Hamming codes giving A(n,4) >= 2^(n-6) for n = 25 to 28. Kéri's binary table keys K2(7,1) = 16 and K2(15,1) = 2048 as perfect codes, credited here."
   added_by: daniel-munro
 
 golay-1949:
   string: "M.J.E. Golay, Notes on digital coding, Proceedings of the IRE 37 (1949) 657."
   date: "1949-06"
-  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096, and for the perfect ternary codes that Kéri's table keys as perfect codes, K3(4,1) = 9 and K3(13,1) = 3^10 (Hamming codes) and K3(11,2) = 729 (the ternary Golay code), which this paper gives."
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096, and for the perfect ternary codes that Kéri's table keys as perfect codes, K3(4,1) = 9 and K3(13,1) = 3^10 (Hamming codes) and K3(11,2) = 729 (the ternary Golay code), which this paper gives. Kéri's quinary table keys K5(6,1) = 625 as a Hamming code, credited here too."
   added_by: daniel-munro
 
 karlin-1969:
@@ -8605,7 +8605,7 @@ keri-ternary-covering-table:
 taussky-todd-1948:
   string: "O. Taussky and J. Todd, Covering theorems for groups, Annales de la Société Polonaise de Mathématique 21 (1948) 303-305."
   date: "1948"
-  notes: "Not read. Kéri's table credits it with K3(3,1) = 5. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) credits K3(3,1) = 5 to Kalbfleisch and Stanton (1969) instead."
+  notes: "Not read. Kéri's table credits it with K3(3,1) = 5. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) credits K3(3,1) = 5 to Kalbfleisch and Stanton (1969) instead. Kéri's binary table credits it with K2(4,1) >= 4, K2(5,1) >= 7 and K2(5,1) <= 7."
   added_by: daniel-munro
 
 virtakallio-1947:
@@ -8648,7 +8648,7 @@ heikkonen-1967:
 kamps-van-lint-1970:
   string: "H.J.L. Kamps and J.H. van Lint, A covering problem, in: Combinatorial Theory and its Applications (Balatonfüred, 1969), Colloquia Mathematica Societatis János Bolyai 4 (1970) 679-685."
   date: "1970"
-  notes: "Not read. Blokhuis and Lam (1984), Wille (1987) and Östergård (1999, p. 56) credit it with K3(9,1) <= 2 * 3^6 = 1458, by what became the matrix method. The colloquium was held in 1969."
+  notes: "Not read. Blokhuis and Lam (1984), Wille (1987) and Östergård (1999, p. 56) credit it with K3(9,1) <= 2 * 3^6 = 1458, by what became the matrix method. The colloquium was held in 1969. Kéri's quaternary and quinary table credits it with K5(4,1) >= 46."
   added_by: daniel-munro
 
 himberg-1970:
@@ -8733,14 +8733,14 @@ hamalainen-rankinen-1991:
   string: "H. Hämäläinen and S. Rankinen, Upper bounds for football pool problems and mixed covering codes, Journal of Combinatorial Theory, Series A 56 (1991) 84-95."
   date: "1991"
   doi: "https://doi.org/10.1016/0097-3165(91)90024-B"
-  notes: "Read. Table I (pp. 91-93) gives upper bounds on K(t,b,R) for t + b <= 13 and R <= 3, most collected from Finnish and Swedish football pool magazines and books, with the originators listed in the note on pp. 93-94; constructions (a)-(i) are in Section 2 (pp. 86-89), and the magazine codes aren't listed. For ternary codes it gives K3(8,2) <= 81, K3(10,2) <= 558 (Östergård, unpublished), K3(6,3) <= 6, K3(7,3) <= 12, K3(8,3) <= 27, K3(10,3) <= 108 and K3(13,3) <= 1215 (Hämäläinen, unpublished) as its own or first published, and credits K3(5,2) <= 8 and K3(7,1) <= 189 to Himberg (1970), K3(6,2) <= 17 to Veikkaaja 1/1961, K3(7,2) <= 34 and K3(9,2) <= 219 to Östergård (Veikkaus-Lotto 1988 and 1989), K3(9,3) <= 54 to Rankinen (1986), K3(10,1) <= 3645 to Heikkonen (1967), K3(11,2) <= 729 to Virtakallio (1947), K3(11,3) <= 243 to Ericson (1974) and K3(12,1) <= 29889 to Veikkaaja 28/1949. Received 1987-09-04, but it cites magazine issues of 1989, so it's dated by publication."
+  notes: "Read. Table I (pp. 91-93) gives upper bounds on K(t,b,R) for t + b <= 13 and R <= 3, most collected from Finnish and Swedish football pool magazines and books, with the originators listed in the note on pp. 93-94; constructions (a)-(i) are in Section 2 (pp. 86-89), and the magazine codes aren't listed. For ternary codes it gives K3(8,2) <= 81, K3(10,2) <= 558 (Östergård, unpublished), K3(6,3) <= 6, K3(7,3) <= 12, K3(8,3) <= 27, K3(10,3) <= 108 and K3(13,3) <= 1215 (Hämäläinen, unpublished) as its own or first published, and credits K3(5,2) <= 8 and K3(7,1) <= 189 to Himberg (1970), K3(6,2) <= 17 to Veikkaaja 1/1961, K3(7,2) <= 34 and K3(9,2) <= 219 to Östergård (Veikkaus-Lotto 1988 and 1989), K3(9,3) <= 54 to Rankinen (1986), K3(10,1) <= 3645 to Heikkonen (1967), K3(11,2) <= 729 to Virtakallio (1947), K3(11,3) <= 243 to Ericson (1974) and K3(12,1) <= 29889 to Veikkaaja 28/1949. Received 1987-09-04, but it cites magazine issues of 1989, so it's dated by publication. Kéri's binary table credits it with K2(10,2) <= 30."
   added_by: daniel-munro
 
 ostergard-1991:
   string: "P.R.J. Östergård, Upper bounds for q-ary covering codes, IEEE Transactions on Information Theory 37 (1991) 660-664 (correction p. 1738)."
   date: "1991"
   doi: "https://doi.org/10.1109/18.79926"
-  notes: "Not read. Kéri's table credits 'Östergård, 1991 and 1992' with K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108, K3(13,3) <= 1215, K3(14,3) <= 2187, K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(13,4) <= 408, K3(14,4) <= 729, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,5) <= 54, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27. Östergård's own table (1999, Table I, unmarked entries) gives this paper K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27, and K3(13,4) <= 408 and K3(14,4) <= 729 to the 1992 paper (ostergard-1992); K3(12,5) <= 54 is Lahtinen's (1960). K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108 and K3(13,3) <= 1215 were already in Hämäläinen and Rankinen (1991) or the magazines it cites. Kéri and Östergård (2007, p. 76) confirm that Appendix A here proves K3(10,4) <= 36. K3(14,3) <= 2187 is left with this paper."
+  notes: "Not read. Kéri's table credits 'Östergård, 1991 and 1992' with K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108, K3(13,3) <= 1215, K3(14,3) <= 2187, K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(13,4) <= 408, K3(14,4) <= 729, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,5) <= 54, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27. Östergård's own table (1999, Table I, unmarked entries) gives this paper K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27, and K3(13,4) <= 408 and K3(14,4) <= 729 to the 1992 paper (ostergard-1992); K3(12,5) <= 54 is Lahtinen's (1960). K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108 and K3(13,3) <= 1215 were already in Hämäläinen and Rankinen (1991) or the magazines it cites. Kéri and Östergård (2007, p. 76) confirm that Appendix A here proves K3(10,4) <= 36. K3(14,3) <= 2187 is left with this paper. Kéri's quaternary and quinary table credits it with K4(5,2) <= 16, K4(7,3) <= 32, K4(8,3) <= 96, K4(8,4) <= 28, K4(8,5) <= 8, K4(9,3) <= 256, K4(9,4) <= 64, K4(9,5) <= 16, K5(5,2) <= 35, K5(6,2) <= 125 and K5(6,3) <= 25."
   added_by: daniel-munro
 
 koschnick-1993:
@@ -8814,7 +8814,7 @@ bhandari-durairajan-1996:
   string: "M.C. Bhandari and C. Durairajan, A note on bounds for q-ary covering codes, IEEE Transactions on Information Theory 42 (1996) 1640-1642."
   date: "1996"
   doi: "https://doi.org/10.1109/18.532916"
-  notes: "Not read. Kéri's table credits it with K3(12,7) >= 6 and K3(14,6) <= 81 (and K3(6,3) >= 6, credited here to Chen and Honkala 1990 as the Cohen-Litsyn-Lobstein-Mattson survey does), and Kéri and Östergård (2007, p. 77) with K3(13,6) <= 45. Östergård (1999) gives K3(13,6) <= 45 and K3(14,6) <= 81 too. Its inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) also gives K3(14,7) >= K3(7,3), noticed by Haas in 2007."
+  notes: "Not read. Kéri's table credits it with K3(12,7) >= 6 and K3(14,6) <= 81 (and K3(6,3) >= 6, credited here to Chen and Honkala 1990 as the Cohen-Litsyn-Lobstein-Mattson survey does), and Kéri and Östergård (2007, p. 77) with K3(13,6) <= 45. Östergård (1999) gives K3(13,6) <= 45 and K3(14,6) <= 81 too. Its inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) also gives K3(14,7) >= K3(7,3), noticed by Haas in 2007. Kéri's quaternary and quinary table credits it with K5(8,3) <= 325, K5(8,4) <= 65, K5(9,3) <= 1275, K5(9,4) <= 255 and K5(9,5) <= 55."
   added_by: daniel-munro
 
 ostergard-1997:
@@ -8832,14 +8832,14 @@ blass-litsyn-1998:
 ostergard-1999:
   string: "P.R.J. Östergård, New constructions for q-ary covering codes, Ars Combinatoria 52 (1999) 51-63."
   date: "1999"
-  notes: "Read (scan). Theorem 5 (p. 56): K3(n+7,R+3) <= 3 K_{4,3}(1,n;R), giving K3(13,5) <= 108 (from Östergård-Hämäläinen's K_{4,3}(1,6;2) <= 36) and K3(13,6) <= 45 (from a 15-word mixed code listed there). The matrix method (Section 3) gives K3(14,5) <= 243 and K3(14,6) <= 81, with M and S listed in the Appendix (p. 61); a (3,14,3^5)5 code had been found earlier by G. Kennedy (personal communication). Table I (p. 60) gives upper bounds on K3(n,R) with sources (key p. 59), crediting K3(12,5) <= 54 to A. Lahtinen (1960) and K3(13,4) <= 408 and K3(14,4) <= 729 to Östergård 1992. The Cohen-Litsyn-Lobstein-Mattson survey cites it as submitted to Discrete Math."
+  notes: "Read (scan). Theorem 5 (p. 56): K3(n+7,R+3) <= 3 K_{4,3}(1,n;R), giving K3(13,5) <= 108 (from Östergård-Hämäläinen's K_{4,3}(1,6;2) <= 36) and K3(13,6) <= 45 (from a 15-word mixed code listed there). The matrix method (Section 3) gives K3(14,5) <= 243 and K3(14,6) <= 81, with M and S listed in the Appendix (p. 61); a (3,14,3^5)5 code had been found earlier by G. Kennedy (personal communication). Table I (p. 60) gives upper bounds on K3(n,R) with sources (key p. 59), crediting K3(12,5) <= 54 to A. Lahtinen (1960) and K3(13,4) <= 408 and K3(14,4) <= 729 to Östergård 1992. The Cohen-Litsyn-Lobstein-Mattson survey cites it as submitted to Discrete Math. Kéri's quaternary and quinary table credits it with K4(6,2) <= 52, K4(7,2) <= 128, K4(8,1) <= 3456, K4(9,1) <= 12288, K4(9,2) <= 1024, K4(10,4) <= 208 and K5(7,2) <= 525."
   added_by: daniel-munro
 
 habsieger-plagne-2000:
   string: "L. Habsieger and A. Plagne, New lower bounds for covering codes, Discrete Mathematics 222 (2000) 125-149."
   date: "1999-03-18"
   doi: "https://doi.org/10.1016/S0012-365X(00)00011-X"
-  notes: "Read. Table 2 (p. 133): K3(8,1) >= 398, K3(11,1) >= 7832 and K3(14,1) >= 166610, improving 397, 7822 and 166526. Haas (2002) found K3(8,1) >= 398 independently. Dated by its received date."
+  notes: "Read. Table 2 (p. 133): K3(8,1) >= 398, K3(11,1) >= 7832 and K3(14,1) >= 166610, improving 397, 7822 and 166526. Haas (2002) found K3(8,1) >= 398 independently. Dated by its received date. Kéri's binary, quaternary and quinary tables credit it with K2(10,2) >= 24, K2(11,2) >= 37, K2(12,2) >= 62, K2(15,2) >= 310, K2(16,3) >= 115, K2(17,3) >= 187, K2(18,6) >= 12, K2(19,1) >= 26309, K2(20,1) >= 52618, K2(20,2) >= 5330, K2(22,2) >= 17336, K2(22,3) >= 2544 and K5(9,3) >= 330."
   added_by: daniel-munro
 
 haas-2000:
@@ -8865,7 +8865,7 @@ ostergard-wassermann-2002:
 keri-ostergard-2003:
   string: "G. Kéri and P.R.J. Östergård, On the covering radius of small codes, Studia Scientiarum Mathematicarum Hungarica 40 (2003) 243-256."
   date: "2003"
-  notes: "Not read. Kéri's table credits it with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement."
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(8,5) >= 8, K4(10,6) >= 8 and K4(11,7) >= 8, and his ternary table with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement."
   added_by: daniel-munro
 
 di-pasquale-ostergard-2003:
@@ -8879,13 +8879,13 @@ bertolo-ostergard-weakley-2004:
   string: "R. Bertolo, P.R.J. Östergård and W.D. Weakley, An updated table of binary/ternary mixed covering codes, Journal of Combinatorial Designs 12 (2004) 157-176."
   date: "2003-02-19"
   doi: "https://doi.org/10.1002/jcd.20008"
-  notes: "Read. Tables I-III (pp. 168-170) give bounds on K_{2,3}(b,t,R) for b + t <= 13, R <= 3; for ternary codes (b = 0) the new ones are K3(6,2) >= 15 and K3(7,3) >= 10 (computational, Section 2.B) and K3(10,2) <= 555 (Example 3.5, p. 167: a 183-word near-covering of length 7 and its subnorms; the 186-word code it comes from is listed in the Appendix, p. 173). It says 555 was first obtained, unpublished, by F. D'Agostino in 1996. Its table gives K3(9,3) >= 25 and K3(11,3) >= 115 as known before. Dated by its received date (revised 2003-10-02)."
+  notes: "Read. Tables I-III (pp. 168-170) give bounds on K_{2,3}(b,t,R) for b + t <= 13, R <= 3; for ternary codes (b = 0) the new ones are K3(6,2) >= 15 and K3(7,3) >= 10 (computational, Section 2.B) and K3(10,2) <= 555 (Example 3.5, p. 167: a 183-word near-covering of length 7 and its subnorms; the 186-word code it comes from is listed in the Appendix, p. 173). It says 555 was first obtained, unpublished, by F. D'Agostino in 1996. Its table gives K3(9,3) >= 25 and K3(11,3) >= 115 as known before. Dated by its received date (revised 2003-10-02). Kéri's binary table credits it with K2(10,1) >= 107."
   added_by: daniel-munro
 
 keri-ostergard-2007:
   string: "G. Kéri and P.R.J. Östergård, Further results on the covering radius of small codes, Discrete Mathematics 307 (2007) 69-77."
   date: "2003-10-16"
-  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Dated by its received date (revised 2006-02-20)."
+  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Kéri and Östergård (2008) say this paper proved K2(2R+4,R) >= 9 for all R, which gives K2(16,6), K2(18,7), K2(20,8) and K2(22,9) >= 9, keyed the same way in Kéri's binary table. Dated by its received date (revised 2006-02-20)."
   added_by: daniel-munro
 
 rivas-soriano-2005:
@@ -8931,7 +8931,7 @@ haas-2006:
 lang-quistorff-schneider-2006:
   string: "W. Lang, J. Quistorff and E. Schneider, Integer programming for covering codes, Journal of Combinatorial Mathematics and Combinatorial Computing 66 (2008) 279-288."
   date: "2006-11-29"
-  notes: "Read (scan). Table 1 (p. 284): K3(11,3) >= 116 by integer programming, improving 115; Table 3 (p. 287): K3(9,3) >= 27, K3(11,3) >= 117 and K3(13,3) >= 612, improving 25, 116 and 611. Kéri's update of 2006-11-29 announced 27, 117 and 612, which dates the paper here; it shows no received date."
+  notes: "Read (scan). Table 1 (p. 284): K3(11,3) >= 116 by integer programming, improving 115; Table 3 (p. 287): K3(9,3) >= 27, K3(11,3) >= 117 and K3(13,3) >= 612, improving 25, 116 and 611. Kéri's update of 2006-11-29 announced 27, 117 and 612, which dates the paper here; it shows no received date. Kéri's binary, quaternary and quinary tables credit it with K2(14,2) >= 159, K4(9,1) >= 9368, K4(9,2) >= 751 and K5(8,2) >= 821."
   added_by: daniel-munro
 
 haas-2007:
@@ -8963,7 +8963,7 @@ haas-halupczok-schlage-puchta-2009:
   string: "W. Haas, I. Halupczok and J.-C. Schlage-Puchta, Lower bounds for q-ary codes with large covering radius, Electronic Journal of Combinatorics 16 (2009) #R133."
   date: "2009-01-13"
   doi: "https://doi.org/10.37236/222"
-  notes: "Read. Table 1: K3(10,4) >= 17, K3(11,4) >= 30, K3(11,5) >= 11, K3(13,5) >= 33 and K3(13,6) >= 13, improving 16, 28, 10, 32 and 11 from Kéri's table. Dated by Kéri's update of 2009-01-13, which announced them; the paper was submitted 2009-01-12 and published 2009-11-07."
+  notes: "Read. Table 1: K3(10,4) >= 17, K3(11,4) >= 30, K3(11,5) >= 11, K3(13,5) >= 33 and K3(13,6) >= 13, improving 16, 28, 10, 32 and 11 from Kéri's table. Dated by Kéri's update of 2009-01-13, which announced them; the paper was submitted 2009-01-12 and published 2009-11-07. Kéri's quaternary and quinary table credits it with K4(7,2) >= 84, K4(7,3) >= 19, K4(8,3) >= 44, K4(9,3) >= 110, K4(9,4) >= 26, K4(9,5) >= 10, K4(10,4) >= 59, K4(10,5) >= 18, K4(11,5) >= 36, K4(11,6) >= 14, K5(5,2) >= 22, K5(6,2) >= 71, K5(6,3) >= 16, K5(7,2) >= 225, K5(7,3) >= 38, K5(7,4) >= 12, K5(8,3) >= 109, K5(8,4) >= 25, K5(9,4) >= 64 and K5(9,5) >= 19."
   added_by: daniel-munro
 
 rivas-soriano-2009:
@@ -8974,7 +8974,7 @@ rivas-soriano-2009:
 colbourn-et-al-2009:
   string: "C.J. Colbourn, G. Kéri, P.P. Rivas Soriano and J.-C. Schlage-Puchta, Covering and radius-covering arrays: constructions and classification, Discrete Applied Mathematics 158 (2010) 1158-1180."
   date: "2009-10-06"
-  notes: "Not read. Kéri's update of 2009-10-06 gives K3(9,4) >= 11 as a computational result of these authors, which dates it; the table keys it u (Kéri, 2008-2009). That it's in this paper wasn't checked."
+  notes: "Not read. Kéri's update of 2009-10-06 gives K3(9,4) >= 11 as a computational result of these authors, which dates it; the table keys it u (Kéri, 2008-2009). That it's in this paper wasn't checked. Kéri's binary table credits it with K2(13,4) >= 12."
   added_by: daniel-munro
 
 keri-2009:
@@ -8991,7 +8991,7 @@ gijswijt-polak-2025:
   string: "D. Gijswijt and S. Polak, Semidefinite lower bounds for covering codes, arXiv:2504.01932."
   date: "2025-04-02"
   url: "https://arxiv.org/abs/2504.01932"
-  notes: "Read v1 (2025-04-02) and v2 (2026-06-19), whose ternary bounds agree. Table 2: K3(8,1) >= 403, K3(9,1) >= 1064, K3(7,2) >= 27, K3(8,2) >= 58, K3(9,2) >= 132, K3(14,2) >= 12323, K3(8,3) >= 16, K3(9,3) >= 31, K3(10,3) >= 61, K3(11,3) >= 129, K3(13,3) >= 640, K3(10,4) >= 18, K3(11,4) >= 34, K3(12,4) >= 65, K3(13,4) >= 130, K3(14,4) >= 273, K3(11,5) >= 12, K3(12,5) >= 21, K3(13,5) >= 37, K3(14,5) >= 69, K3(13,6) >= 14 and K3(14,6) >= 24. These are rounded up from semidefinite programs solved numerically with SDPA-GMP at high precision, not rigorously verified (for example 17.9976 for K3(10,4)). Code at https://github.com/CoveringCodes."
+  notes: "Read v1 (2025-04-02) and v2 (2026-06-19), whose ternary bounds agree. Table 2: K3(8,1) >= 403, K3(9,1) >= 1064, K3(7,2) >= 27, K3(8,2) >= 58, K3(9,2) >= 132, K3(14,2) >= 12323, K3(8,3) >= 16, K3(9,3) >= 31, K3(10,3) >= 61, K3(11,3) >= 129, K3(13,3) >= 640, K3(10,4) >= 18, K3(11,4) >= 34, K3(12,4) >= 65, K3(13,4) >= 130, K3(14,4) >= 273, K3(11,5) >= 12, K3(12,5) >= 21, K3(13,5) >= 37, K3(14,5) >= 69, K3(13,6) >= 14 and K3(14,6) >= 24. These are rounded up from semidefinite programs solved numerically with SDPA-GMP at high precision, not rigorously verified (for example 17.9976 for K3(10,4)). Code at https://github.com/CoveringCodes. Tables 1 and 3 (v1 and v2) also give binary, quaternary and quinary bounds; those with n <= 22, 11 and 9 are K2(12,3) >= 19, K2(13,1) >= 607, K2(13,2) >= 101, K2(14,1) >= 1185, K2(14,2) >= 170, K2(15,4) >= 23, K2(16,4) >= 34, K2(16,5) >= 14, K2(17,1) >= 7426, K2(17,2) >= 889, K2(17,5) >= 20, K2(18,5) >= 28, K2(18,6) >= 13, K2(19,6) >= 17, K2(21,1) >= 96477, K2(21,6) >= 34, K2(21,7) >= 15, K2(22,1) >= 191501, K2(22,7) >= 21, K4(6,2) >= 33, K4(7,1) >= 776, K4(7,2) >= 88, K4(8,2) >= 251, K4(8,3) >= 46, K4(9,2) >= 775, K4(9,3) >= 116, K4(9,4) >= 27, K4(10,2) >= 2460, K4(10,4) >= 62, K4(11,1) >= 124941, K4(11,2) >= 8072, K4(11,3) >= 885, K4(11,4) >= 150, K4(11,5) >= 37, K5(5,1) >= 162, K5(7,1) >= 2765, K5(7,2) >= 236, K5(8,1) >= 12134, K5(8,2) >= 861, K5(8,3) >= 111, K5(9,1) >= 53896 and K5(9,3) >= 354. Their K2(18,1) >= 14665 is below Wu and Chen's 14666 (2022), which they cite."
   added_by: daniel-munro
 
 hashimoto-2026-cap-set:
@@ -9015,8 +9015,337 @@ hashimoto-2026-covering-codes:
   date: "2026-12-05"
   doi: "https://doi.org/10.5281/zenodo.24867073"
   url: "https://github.com/ramuza0113-sketch/covering-codes-lean4"
-  notes: "Not peer reviewed. Theorem 4.4 formalizes iterated shell-convolution Chvatal-Gomory rounding on local distance distributions, and Theorem 5.1 embeds proof-carrying multi-round Chvatal-Gomory derivation DAGs alongside sphere covering into the block-diagonal Terwilliger algebra of ([q]^n, d_H) with exact rational complete-diagonal-pivot LDL^T dual certificates. Table 2 establishes nine lower-bound improvements across q in {3, 4, 6, 8, 9}, including three ternary covering bounds: K3(9,2) >= 133 (rational cube-root bound 132.042424, improving 132 from Gijswijt-Polak 2025), K3(10,4) >= 19 (18.004093, improving 18 from Gijswijt-Polak 2025), and K3(12,3) >= 283 (282.814751, improving 282 from Chen-Honkala 1990), while Table 3 provides exact rational LDL^T certificates for ternary bounds from Gijswijt-Polak 2025. Accompanied by 65 Lean 4 declarations (0 sorry, 0 native_decide) and standalone zero-float Python verifiers archived at doi:10.5281/zenodo.24867132. Developed with Google DeepMind Antigravity under the author's direction."
+  notes: "Not peer reviewed. Theorem 4.4 formalizes iterated shell-convolution Chvatal-Gomory rounding on local distance distributions, and Theorem 5.1 embeds proof-carrying multi-round Chvatal-Gomory derivation DAGs alongside sphere covering into the block-diagonal Terwilliger algebra of ([q]^n, d_H) with exact rational complete-diagonal-pivot LDL^T dual certificates. Table 2 establishes nine lower-bound improvements across q in {3, 4, 6, 8, 9}, including three ternary covering bounds: K3(9,2) >= 133 (rational cube-root bound 132.042424, improving 132 from Gijswijt-Polak 2025), K3(10,4) >= 19 (18.004093, improving 18 from Gijswijt-Polak 2025), and K3(12,3) >= 283 (282.814751, improving 282 from Chen-Honkala 1990), while Table 3 provides exact rational LDL^T certificates for ternary bounds from Gijswijt-Polak 2025. Accompanied by 65 Lean 4 declarations (0 sorry, 0 native_decide) and standalone zero-float Python verifiers archived at doi:10.5281/zenodo.24867132. Developed with Google DeepMind Antigravity under the author's direction. The quaternary improvements in Table 2, as listed in the repository README: K4(6,1) >= 229, K4(10,3) >= 314 and K4(11,4) >= 152."
   added_by: ramuza0113-sketch
+
+# Covering codes K_q(n,R) for q = 2, 4 and 5
+
+brualdi-pless-1990:
+  string: "R.A. Brualdi and V.S. Pless, On the length of codes with a given covering radius, in Coding Theory and Design Theory, Part I (Springer, 1990)."
+  date: "1990"
+  doi: "https://doi.org/10.1007/978-1-4613-8994-1_2"
+  notes: "Read. Its table of the length function gives l(9,3) <= 18, from Kibler's construction (a private communication), so a linear [18,9] code with covering radius 3 and K2(18,3) <= 512."
+  added_by: daniel-munro
+
+mollard-1981:
+  string: "M. Mollard, Les invariants du n-cube, thesis, Université Scientifique et Médicale de Grenoble (1981)."
+  date: "1981"
+  url: "https://theses.hal.science/tel-00295196"
+  notes: "Read. The theorem on p. 80 gives K2(2n+1,1) <= 2^n K2(n,1), from the words (x, c + x, parity of x). With K2(10,1) <= 120 this is K2(21,1) <= 122880, as Kéri's table credits it; the thesis doesn't state the number."
+  added_by: daniel-munro
+
+keri-ostergard-2008:
+  string: "G. Kéri and P.R.J. Östergård, On the minimum size of binary codes with length 2R + 4 and covering radius R, Designs, Codes and Cryptography 48 (2008) 165-169."
+  date: "2007-12-20"
+  doi: "https://doi.org/10.1007/s10623-007-9156-4"
+  notes: "Read. Proves K2(10,3) = 12 (Theorem 6), K2(12,4) >= 11 (Theorem 7), K2(14,5) >= 10 (Theorem 8) and K2(11,3) >= 15 (Theorem 10), announced earlier in Kéri's tables and credited there (ostergard-2005, ostergard-2005-b, keri-2006-b, keri-2006). Says K2(2R+4,R) >= 9 was proved in Kéri and Östergård, Discrete Mathematics 307 (2007). Dated by its online publication."
+  added_by: daniel-munro
+
+keri-binary-covering-table:
+  string: "G. Kéri, Tables for bounds on covering codes: Bounds on K(n,R), http://www.sztaki.hu/~keri/codes/2_tables.pdf (last updated 2011-11-21), retrieved 2026-12-16."
+  date: "2011-11-21"
+  url: "http://www.sztaki.hu/~keri/codes/2_tables.pdf"
+  notes: "Lower and upper bounds on binary covering codes K(n,R) for n <= 33 and R <= 10, with a letter key to the sources, a bibliography (biblio.pdf) and a list of updates since 2004-12-20 on the index page (http://www.sztaki.hu/~keri/codes/index.htm, now at old.sztaki.hu). Unmarked bounds are trivial; the unmarked upper bounds here follow from K(n+1,R) <= 2K(n,R). Only the current bounds were taken from it; earlier versions weren't compared. The values taken agree with two independent transcriptions, in the repositories of Marosi (arXiv:2608.19872) and florath/covering-codes-lean (reference-data/keri)."
+  added_by: daniel-munro
+
+keri-quaternary-quinary-covering-table:
+  string: "G. Kéri, Tables for bounds on covering codes: Bounds on K4(n,R) and K5(n,R), http://www.sztaki.hu/~keri/codes/4-5_tables.pdf (last updated 2011-11-21), retrieved 2026-12-16."
+  date: "2011-11-21"
+  url: "http://www.sztaki.hu/~keri/codes/4-5_tables.pdf"
+  notes: "Lower and upper bounds on K4(n,R) and K5(n,R) for n <= 11 and R <= 8, with a letter key to the sources and the bibliography and update list of the binary table. Bounds keyed 'y, improved sphere-covering bound', 'v, amalgamated direct sum' and 'h, Hamming code' for q = 4 have no source named, and unmarked bounds are trivial. Only the current bounds were taken from it; earlier versions weren't compared."
+  added_by: daniel-munro
+
+stanton-kalbfleisch-1968:
+  string: "R.G. Stanton and J.G. Kalbfleisch, Covering problems for dichotomized matchings, Aequationes Mathematicae 1 (1968) 94-103."
+  date: "1968"
+  notes: "Not read. Kéri's binary table credits it with K2(6,1) >= 12, K2(6,1) <= 12 and K2(8,1) >= 32. Kéri's key for these lower bounds also names Kalbfleisch and Stanton (1969)."
+  added_by: daniel-munro
+
+kalbfleisch-stanton-1969:
+  string: "J.G. Kalbfleisch and R.G. Stanton, A combinatorial theorem of matching, Journal of the London Mathematical Society (1) 44 (1969) 60-64; and (2) 1 (1969) 398."
+  date: "1969"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(3,1) >= 8, K4(3,1) <= 8, K4(4,1) >= 24, K5(3,1) >= 13 and K5(3,1) <= 13."
+  added_by: daniel-munro
+
+stanton-horton-kalbfleisch-1969:
+  string: "R.G. Stanton, J.D. Horton and J.G. Kalbfleisch, Covering theorems for vectors with special reference to the case of four and five components, Journal of the London Mathematical Society (2) 1 (1969) 493-499."
+  date: "1969"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(4,1) <= 24, K5(4,1) <= 51 and K5(5,1) <= 184."
+  added_by: daniel-munro
+
+graham-sloane-1985:
+  string: "R.L. Graham and N.J.A. Sloane, On the covering radius of codes, IEEE Transactions on Information Theory 31 (1985) 385-401."
+  date: "1985"
+  notes: "Not read. Kéri's binary table credits it with K2(9,2) <= 16, K2(11,3) <= 16, K2(13,2) <= 128, K2(13,4) <= 16, K2(14,3) <= 64, K2(15,5) <= 16, K2(17,6) <= 16, K2(19,2) <= 4096, K2(19,5) <= 64, K2(19,7) <= 16, K2(21,6) <= 64 and K2(21,8) <= 16."
+  added_by: daniel-munro
+
+cohen-lobstein-sloane-1986:
+  string: "G.D. Cohen, A.C. Lobstein and N.J.A. Sloane, Further results on the covering radius of codes, IEEE Transactions on Information Theory 32 (1986) 680-694."
+  date: "1986"
+  notes: "Not read. Kéri's binary table credits it with K2(6,2) >= 4, K2(7,2) >= 7, K2(7,2) <= 7, K2(8,2) <= 12, K2(8,3) >= 4, K2(9,3) >= 7, K2(9,3) <= 7, K2(10,3) <= 12, K2(10,4) >= 4, K2(11,1) <= 192, K2(11,4) >= 7, K2(11,4) <= 7, K2(12,4) <= 12, K2(12,5) >= 4, K2(13,1) >= 598, K2(13,5) >= 7, K2(13,5) <= 7, K2(14,5) <= 12, K2(14,6) >= 4, K2(15,6) >= 7, K2(15,6) <= 7, K2(16,6) <= 12, K2(16,7) >= 4, K2(17,2) >= 859, K2(17,7) >= 7, K2(17,7) <= 7, K2(18,7) <= 12, K2(18,8) >= 4, K2(19,8) >= 7, K2(19,8) <= 7, K2(20,8) <= 12, K2(20,9) >= 4, K2(21,1) >= 96125, K2(21,9) >= 7, K2(21,9) <= 7, K2(22,9) <= 12 and K2(22,10) >= 4. The bounds K(2R+3,R) = 7 and K(2R+4,R) <= 12 hold for all R."
+  added_by: daniel-munro
+
+van-wee-1988:
+  string: "G.J.M. van Wee, Improved sphere bounds on the covering radius of codes, IEEE Transactions on Information Theory 34 (1988) 237-245."
+  date: "1988"
+  notes: "Not read. Kéri's binary table credits it with K2(12,1) >= 342, K2(16,1) >= 4096, K2(18,1) >= 14564 and K2(22,1) >= 190651."
+  added_by: daniel-munro
+
+honkala-hamalainen-1988:
+  string: "I.S. Honkala and H.O. Hämäläinen, A new construction for covering codes, IEEE Transactions on Information Theory 34 (1988) 1343-1344."
+  date: "1988"
+  notes: "Not read. Kéri's binary table credits it with K2(11,2) <= 44, K2(15,3) <= 112, K2(17,4) <= 112 and K2(21,4) <= 896."
+  added_by: daniel-munro
+
+wille-1990:
+  string: "L.T. Wille, Improved binary code coverings by simulated annealing, Congressus Numerantium 73 (1990) 53-58."
+  date: "1990"
+  notes: "Not read. Kéri's binary table credits it with K2(9,1) <= 62, K2(10,1) <= 120 and K2(12,1) <= 380. Kéri's key names 'Wille, 1990 and 1996', also citing Wille, New binary covering codes obtained by simulated annealing, IEEE Transactions on Information Theory 42 (1996) 300-302; which paper gives which bound wasn't checked."
+  added_by: daniel-munro
+
+honkala-1991:
+  string: "I.S. Honkala, Modified bounds for covering codes, IEEE Transactions on Information Theory 37 (1991) 351-365."
+  date: "1991"
+  notes: "Not read. Kéri's binary table credits it with K2(13,2) >= 97, K2(16,5) >= 13 and K2(21,3) >= 1475."
+  added_by: daniel-munro
+
+zhang-1991:
+  string: "Z. Zhang, Linear inequalities for covering codes: Part I - Pair covering inequalities, IEEE Transactions on Information Theory 37 (1991) 573-582."
+  date: "1991"
+  notes: "Not read. Kéri's binary table credits it with K2(16,2) >= 512, K2(18,2) >= 1702 and K2(18,4) >= 83."
+  added_by: daniel-munro
+
+zhang-lo-1992:
+  string: "Z. Zhang and C. Lo, Linear inequalities for covering codes: Part II - Triple covering inequalities, IEEE Transactions on Information Theory 38 (1992) 1648-1662."
+  date: "1992"
+  notes: "Not read. Kéri's binary table credits it with K2(12,3) >= 18, K2(15,4) >= 22, K2(16,4) >= 33, K2(17,5) >= 19, K2(18,3) >= 316, K2(18,5) >= 27, K2(19,5) >= 40, K2(19,6) >= 16 and K2(21,7) >= 14."
+  added_by: daniel-munro
+
+etzion-greenberg-1993:
+  string: "T. Etzion and G. Greenberg, Constructions for perfect mixed codes and other covering codes, IEEE Transactions on Information Theory 39 (1993) 209-214."
+  date: "1993-01"
+  notes: "Read. Theorems 16 and 17 give K2(21,2) <= 7 * 2^11 = 14336 and K2(22,2) <= 3 * 2^13 = 24576. Received 1991-11-15."
+  added_by: daniel-munro
+
+hamalainen-honkala-kaikkonen-litsyn-1993:
+  string: "H.O. Hämäläinen, I.S. Honkala, M.K. Kaikkonen and S.N. Litsyn, Bounds for binary multiple covering codes, Designs, Codes and Cryptography 3 (1993) 251-275."
+  date: "1993"
+  notes: "Not read. Kéri's binary table credits it with K2(12,3) <= 28, K2(13,3) <= 42 and K2(14,4) <= 28."
+  added_by: daniel-munro
+
+li-chen-1994:
+  string: "D. Li and W. Chen, New lower bounds for binary covering codes, IEEE Transactions on Information Theory 40 (1994) 1122-1129."
+  date: "1994"
+  notes: "Not read. Kéri's binary table credits it with K2(13,3) >= 28, K2(14,3) >= 44, K2(15,3) >= 70, K2(17,4) >= 52, K2(19,1) <= 31744, K2(19,4) >= 128, K2(20,4) >= 208, K2(20,5) >= 62, K2(21,4) >= 336, K2(21,5) >= 95, K2(21,6) >= 33, K2(22,4) >= 553, K2(22,5) >= 150, K2(22,6) >= 49 and K2(22,7) >= 20."
+  added_by: daniel-munro
+
+habsieger-1997:
+  string: "L. Habsieger, Binary codes with covering radius one: some new lower bounds, Discrete Mathematics 176 (1997) 115-130."
+  date: "1997"
+  notes: "Not read. Kéri's binary table credits it with K2(14,1) >= 1172."
+  added_by: daniel-munro
+
+cohen-honkala-litsyn-lobstein-1997:
+  string: "G. Cohen, I. Honkala, S. Litsyn and A. Lobstein, Covering Codes, North-Holland, Amsterdam, 1997."
+  date: "1997"
+  notes: "Not read. Kéri's binary, quaternary and quinary tables credit it with K2(16,5) <= 28, K2(18,4) <= 192, K2(18,6) <= 28, K2(20,7) <= 28, K2(22,8) <= 28 and K4(4,2) >= 7."
+  added_by: daniel-munro
+
+ostergard-kaikkonen-1998:
+  string: "P.R.J. Östergård and M.K. Kaikkonen, New upper bounds for binary covering codes, Discrete Mathematics 178 (1998) 165-179."
+  date: "1998"
+  notes: "Not read. Kéri's binary table credits it with K2(15,2) <= 384, K2(15,4) <= 32, K2(17,3) <= 320, K2(17,5) <= 32, K2(18,2) <= 2944, K2(19,4) <= 256, K2(19,6) <= 32, K2(21,3) <= 3072, K2(21,7) <= 32 and K2(22,4) <= 1536."
+  added_by: daniel-munro
+
+blass-litsyn-1998-b:
+  string: "U. Blass and S. Litsyn, Several new lower bounds on the size of codes with covering radius one, IEEE Transactions on Information Theory 44 (1998) 1998-2002."
+  date: "1998"
+  notes: "Not read. Kéri's binary table credits it with K2(11,1) >= 180."
+  added_by: daniel-munro
+
+bhandari-chanduka-lal-1998:
+  string: "M.C. Bhandari, K.K.P. Chanduka and A.K. Lal, On lower bounds for covering codes, Designs, Codes and Cryptography 15 (1998) 237-243."
+  date: "1998-12"
+  doi: "https://doi.org/10.1023/A:1008364924033"
+  notes: "Read. Corollary 2 gives K2(19,3) >= 513, K2(14,4) >= 16 and K2(20,6) >= 24. Received 1997-07-30."
+  added_by: daniel-munro
+
+ostergard-weakley-1999:
+  string: "P.R.J. Östergård and W.D. Weakley, Constructing covering codes with given automorphisms, Designs, Codes and Cryptography 16 (1999) 65-73."
+  date: "1999"
+  notes: "Not read. Kéri's binary table credits it with K2(13,1) <= 704."
+  added_by: daniel-munro
+
+blass-litsyn-1999:
+  string: "U. Blass and S. Litsyn, The smallest covering code of length 8 and radius 2 has 12 words, Ars Combinatoria 52 (1999) 309-318."
+  date: "1999"
+  notes: "Not read. Kéri's binary table credits it with K2(8,2) >= 12."
+  added_by: daniel-munro
+
+ostergard-weakley-2000:
+  string: "P.R.J. Östergård and W.D. Weakley, Classification of binary covering codes, Journal of Combinatorial Designs 8 (2000) 391-401."
+  date: "2000"
+  notes: "Not read. Kéri's binary table credits it with K2(9,2) >= 16."
+  added_by: daniel-munro
+
+ostergard-blass-2001:
+  string: "P.R.J. Östergård and U. Blass, On the size of optimal binary codes of length 9 and covering radius 1, IEEE Transactions on Information Theory 47 (2001) 2556-2557."
+  date: "2001"
+  notes: "Not read. Kéri's binary table credits it with K2(9,1) >= 62."
+  added_by: daniel-munro
+
+quistorff-2001:
+  string: "J. Quistorff, On codes with given minimum distance and covering radius, Beiträge zur Algebra und Geometrie 42 (2001) 601-611."
+  date: "2001"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K5(5,1) >= 160. Kéri's key names 'Quistorff, 2001', and his update of 2006-04-20 lists the bound under Quistorff (2001); that it's in this paper, the only one of that year in his bibliography, wasn't checked."
+  added_by: daniel-munro
+
+valinen-2002:
+  string: "K. Välinen, K4(11,1) <= 131072, reported in Kéri's tables for covering codes (update of 2004-12-20)."
+  date: "2002"
+  notes: "Kéri's update of 2004-12-20 dates it to 2002 and says Bertolo, di Nasso, Di Pasquale, Jurcovich and Santisi found it independently in 2004. No paper found."
+  added_by: daniel-munro
+
+gommard-plagne-2003:
+  string: "R.L.G. Gommard and A. Plagne, K5(7,3) <= 100, Journal of Combinatorial Theory, Series A 104 (2003) 365-370."
+  date: "2003"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K5(7,3) <= 100."
+  added_by: daniel-munro
+
+bertolo-2004:
+  string: "R. Bertolo, R. di Nasso, F. Di Pasquale, A. Jurcovich and F. Santisi, K4(6,3) <= 14, K4(10,3) <= 832 and K4(11,3) <= 2048, reported in Kéri's tables for covering codes (update of 2005-01-19)."
+  date: "2005-01-19"
+  notes: "Kéri's update list dates the bounds to 2004."
+  added_by: daniel-munro
+
+bertolo-2005-c:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K4(8,2) <= 352, reported in Kéri's tables for covering codes (update of 2005-01-31)."
+  date: "2005-01-31"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(8,2) <= 352."
+  added_by: daniel-munro
+
+gijswijt-2005:
+  string: "D. Gijswijt, Matrix Algebras and Semidefinite Programming Techniques for Codes, PhD thesis, University of Amsterdam, 2005."
+  date: "2005-09-22"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(7,1) >= 762, K4(10,2) >= 2412, K4(11,1) >= 123846, K5(7,1) >= 2722, K5(8,1) >= 11945 and K5(9,1) >= 53138. Dated by Kéri's update of 2005-09-22, which announced the bounds."
+  added_by: daniel-munro
+
+ostergard-2005:
+  string: "P.R.J. Östergård, K2(10,3) = 12, reported in Kéri's tables for covering codes (update of 2005-10-17)."
+  date: "2005-10-17"
+  notes: "Kéri and Östergård (2008) prove it as Theorem 6, with the 11481 inequivalent optimal codes."
+  added_by: daniel-munro
+
+ostergard-2005-b:
+  string: "P.R.J. Östergård, K2(12,4) >= 11, reported in Kéri's tables for covering codes (update of 2005-10-27)."
+  date: "2005-10-27"
+  notes: "See ostergard-2005. Kéri and Östergård (2008) prove it as Theorem 7."
+  added_by: daniel-munro
+
+keri-2006:
+  string: "G. Kéri, K2(11,3) >= 15, reported in his tables for covering codes (update of 2006-01-17)."
+  date: "2006-01-17"
+  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'. Kéri and Östergård (2008) prove it as Theorem 10."
+  added_by: daniel-munro
+
+bertolo-2006-d:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K2(14,2) <= 248, reported in Kéri's tables for covering codes (update of 2006-05-15)."
+  date: "2006-05-15"
+  notes: "Not read. Kéri's binary table credits it with K2(14,2) <= 248."
+  added_by: daniel-munro
+
+haas-2006-b:
+  string: "W. Haas, K4(5,2) >= 14 and K4(6,2) >= 32, reported in Kéri's tables for covering codes (update of 2006-07-28)."
+  date: "2006-07-28"
+  notes: "Kéri's bibliography lists Haas, Lower bounds for quaternary covering codes, as submitted. K4(5,2) >= 14 was later improved to K4(5,2) = 16, so only K4(6,2) >= 32 has a row."
+  added_by: daniel-munro
+
+bertolo-2006-b:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K4(7,1) <= 992, reported in Kéri's tables for covering codes (update of 2006-08-16)."
+  date: "2006-08-16"
+  notes: "Kéri's update list dates the bound to 2005."
+  added_by: daniel-munro
+
+rivas-soriano-2006-b:
+  string: "P.P. Rivas Soriano, K5(7,4) <= 21, reported in Kéri's tables for covering codes (update of 2006-09-13)."
+  date: "2006-09-13"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K5(7,4) <= 21."
+  added_by: daniel-munro
+
+rivas-soriano-2006-c:
+  string: "P.P. Rivas Soriano, K5(8,2) <= 1625 and K5(9,2) <= 6375, reported in Kéri's tables for covering codes (update of 2006-09-19)."
+  date: "2006-09-19"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K5(8,2) <= 1625 and K5(9,2) <= 6375."
+  added_by: daniel-munro
+
+bertolo-2006-c:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K4(11,2) <= 15872, reported in Kéri's tables for covering codes (update of 2006-09-22)."
+  date: "2006-09-22"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(11,2) <= 15872."
+  added_by: daniel-munro
+
+keri-2006-b:
+  string: "G. Kéri, K2(14,5) >= 10, reported in his tables for covering codes (update of 2006-11-02)."
+  date: "2006-11-02"
+  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'. Kéri and Östergård (2008) prove it as Theorem 8."
+  added_by: daniel-munro
+
+rivas-soriano-2006-d:
+  string: "P.P. Rivas Soriano, K4(7,4) <= 10, K4(10,5) <= 54 and K4(11,7) <= 11, reported in Kéri's tables for covering codes (update of 2006-11-07)."
+  date: "2006-11-07"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(7,4) <= 10, K4(10,5) <= 54 and K4(11,7) <= 11."
+  added_by: daniel-munro
+
+haas-2007-c:
+  string: "W. Haas, Lower bounds for binary codes of covering radius one, IEEE Transactions on Information Theory 53 (2007) 2880-2881."
+  date: "2007-03-01"
+  notes: "Not read. Kéri's binary table credits it with K2(17,1) >= 7419. Dated by Kéri's update of 2007-03-01, which announced it; the citation is from Wu and Chen (2022)."
+  added_by: daniel-munro
+
+haas-schlage-puchta-quistorff-2008:
+  string: "W. Haas, J.-C. Schlage-Puchta and J. Quistorff, Lower bounds on covering codes via partition matrices, Journal of Combinatorial Theory, Series A 116 (2009) 478-484."
+  date: "2008-01-22"
+  doi: "https://doi.org/10.1016/j.jcta.2008.06.008"
+  notes: "Read. Received 2007-12-22; dated by Kéri's update of 2008-01-22, which announced its results. Theorem 9 proves K5(5,3) = 9, and Table 1 gives K5(9,6) >= 9 (from 8). It announces K5(4,2) = 11 without a proof. K5(8,5) >= 11, which Kéri's table keys 'Haas-Schlage-Puchta-Quistorff, 2008-2009', isn't in it, but is credited here as the update's 'five more new lower bounds for quinary codes'."
+  added_by: daniel-munro
+
+keri-2008-b:
+  string: "G. Kéri, K4(8,4) >= 13, reported in his tables for covering codes (update of 2008-12-05)."
+  date: "2008-12-05"
+  notes: "A computer-aided result, with K4(5,2) >= 15 (later improved)."
+  added_by: daniel-munro
+
+rivas-soriano-2008:
+  string: "P.P. Rivas Soriano, K5(8,5) <= 15 and K5(9,6) <= 12, reported in Kéri's tables for covering codes (update of 2008-12-04)."
+  date: "2008-12-04"
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K5(8,5) <= 15 and K5(9,6) <= 12."
+  added_by: daniel-munro
+
+haas-2009:
+  string: "W. Haas, K2(19,2) >= 2898, K2(21,2) >= 9900, K2(20,3) >= 892 and other binary lower bounds, reported in Kéri's tables for covering codes (update of 2009-01-28)."
+  date: "2009-01-28"
+  notes: "The table keys them 'Haas, 2007-2008'. No paper found."
+  added_by: daniel-munro
+
+haas-schlage-puchta-quistorff-2009:
+  string: "W. Haas, J. Quistorff and J.-C. Schlage-Puchta, K4(5,2) = 16, K4(6,3) >= 11, K4(7,4) >= 9 and K5(9,6) >= 10, reported in Kéri's tables for covering codes (update of 2009-10-06)."
+  date: "2009-10-06"
+  notes: "The table keys them 'Haas-Schlage-Puchta-Quistorff, 2008-2009'. See haas-schlage-puchta-quistorff-2008 for their paper."
+  added_by: daniel-munro
+
+keri-2009-b:
+  string: "G. Kéri, binary lower bounds reported in his tables for covering codes (2009)."
+  date: "2009"
+  notes: "Kéri's binary table credits it with K2(15,5) >= 12, K2(17,6) >= 11, K2(19,7) >= 10, K2(20,7) >= 12, K2(21,8) >= 10 and K2(22,8) >= 11. The table keys them 'Kéri, 2009'; they aren't in the update list. Kéri's update of 2009-10-06 credits K(13,4) >= 12, keyed the same way, to Colbourn, Kéri, Rivas Soriano and Schlage-Puchta, so these may be from the same work."
+  added_by: daniel-munro
+
+wu-chen-2022:
+  string: "Y.-S. Wu and J.-Y. Chen, Improved lower bounds on the domination number of hypercubes and binary codes with covering radius one, Discrete Mathematics 347 (2024) 113752; arXiv:2203.16901."
+  date: "2022-03-31"
+  doi: "https://doi.org/10.1016/j.disc.2023.113752"
+  url: "https://arxiv.org/abs/2203.16901"
+  notes: "Read v6 (2023-10-20). Theorem 2: K2(n,1) >= (n-2)2^n/(n^2-2n-2) for n divisible by 6; Corollary 1: K2(12,1) >= 348, K2(18,1) >= 14666, K2(24,1) >= 701709 and K2(30,1) >= 35876816, improving 342, 14564, 699051 and 35791395 (van Wee 1988). v1 (2022-03-31), which dates them, already has 348 and 14666."
+  added_by: daniel-munro
 
 hashimoto-2026-binary-codes:
   string: "K. Hashimoto, Integer-Congruent Quadruple-Distance Semidefinite Bounds, Fiber-Projected Cutting Planes, and Pure-Kernel Formal Certificates for Binary Codes, preprint, December 2026."

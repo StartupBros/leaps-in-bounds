@@ -1,0 +1,16 @@
+constant: covering-code-3-12-1
+bound: lower
+value: 21554
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit
+  theorem: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit.neighboring_12_1
+submitted_by: cyanseek
+date: 2026-12-15
+notes: >-
+  Found and formalized with OpenAI Codex. The argument combines
+  the shell identities in the formalization of Habsieger (1996) with
+  first-shell parity to redistribute excess over neighboring words.
+  The resulting inequality holds at every length divisible by three
+  from twelve onward. At length twelve it gives 6904 times the size
+  of the code at least 280 times 3^12.

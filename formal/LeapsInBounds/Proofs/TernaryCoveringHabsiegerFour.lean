@@ -9,7 +9,7 @@ import Mathlib.Tactic
 integer coefficients using the shell intersection volumes already in the
 registry and sum the resulting pointwise inequalities. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringHabsiegerFour
-open Finset TernaryCoveringShellCG TernaryCoveringCode
+open Finset TernaryCoveringShellCG CoveringCode
 private def coef (L : List ℕ) (i : ℕ) := L.getD i 0
 private def dot (n : ℕ) (L : List ℕ) (X : ℕ → ℕ) := ∑ i ∈ range (n+1), coef L i * X i
 private def Valid {n : ℕ} (C : Finset (Word3 n)) (L : List ℕ) (β : ℕ) : Prop :=
@@ -53,7 +53,7 @@ private theorem apply_shell {n : ℕ} (C : Finset (Word3 n)) {L : List ℕ} {β 
 
 private theorem finish {n R k : ℕ} (L : List ℕ) (β : ℕ)
     (valid : ∀ C : Finset (Word3 n), IsCovering R C → Valid C L β)
-    (strict : (k-1)*dot n L (sphereVol3 n) < β*3^n) : LowerBound n R k := by
+    (strict : (k-1)*dot n L (sphereVol3 n) < β*3^n) : LowerBound 3 n R k := by
   intro C hc
   have H := card_mul_ge_of_linear_ineq3 C (coef L) β (valid C hc)
   change β*3^n ≤ C.card * dot n L (sphereVol3 n) at H
@@ -64,7 +64,7 @@ private theorem finish {n R k : ℕ} (L : List ℕ) (β : ℕ)
 /-- Habsieger's fourteen-coordinate covering bound of 255 at radius four
 (Theorem 17). The second shell first gives a nonnegative integer cut.
 Taking its first shell supplies the final residue condition modulo 35. -/
-public theorem lower_14_4 : LowerBound 14 4 255 := by
+public theorem lower_14_4 : LowerBound 3 14 4 255 := by
   let L : List ℕ := [1,1,1,1,1]
   let S : List ℕ := [28,28,28,28,8,5]
   let T : List ℕ := [364,364,364,144,104,30,15]

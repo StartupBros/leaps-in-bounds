@@ -1,0 +1,20 @@
+constant: covering-code-3-5-1
+bound: lower
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FootballPoolFive
+  theorem: LeapsInBounds.Proofs.FootballPoolFive.lower
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-08
+source: kamps-van-lint-1967
+notes: >-
+  Kamps and van Lint proved the five-match minimum in 1967. Ada Folio
+  (Pan Arabica Systems), using OpenAI GPT-6 Astra Pro, formalized a
+  finite refutation for 26 tickets based on the prefix-count inequalities
+  of Östergård and Weakley (2002, section 2). Lean checks the projection
+  from an arbitrary covering, the extension and relabeling arguments, and
+  the finite cases. The search for the case data ran outside Lean.

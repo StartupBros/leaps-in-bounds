@@ -1,0 +1,47 @@
+constant: covering-code-3-13-6
+bound: upper
+value: 36
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000001111
+    0001111112222
+    0002222220000
+    0000000222222
+    1120000001111
+    1121111112222
+    1122222220000
+    1120000222222
+    2210000001111
+    2211111112222
+    2212222220000
+    2210000222222
+    0220000010000
+    0221111121111
+    0222222202222
+    0221111000000
+    1010000010000
+    1011111121111
+    1012222202222
+    1011111000000
+    2100000010000
+    2101111121111
+    2102222202222
+    2101111000000
+    0110000100000
+    0111111211111
+    0112222022222
+    0112222111111
+    1200000100000
+    1201111211111
+    1202222022222
+    1202222111111
+    2020000100000
+    2021111211111
+    2022222022222
+    2022222111111
+submitted_by: daniel-munro
+date: 2026-12-04
+source: keri-ostergard-2007
+notes: 'Kéri and Östergård (2007), Theorem 15 with t = 3: the code C = C0 ⊕ D0 ∪ C1 ⊕ D1 ∪ C2 ⊕ D2 of length 10 and covering radius 4 printed there, which is normal with respect to its last coordinate, amalgamated with the repetition code {0000, 1111, 2222} of covering radius 2; that is, each word of C with its last value repeated three more times.'

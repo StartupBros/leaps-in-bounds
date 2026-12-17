@@ -1,0 +1,20 @@
+constant: covering-code-3-14-2
+bound: upper
+value: 19683
+kind: witness
+witness:
+  format: codewords
+  data: '00000000000000'
+  linear:
+  - '20121100000000'
+  - '02012110000000'
+  - '00201211000000'
+  - '00020121100000'
+  - '00002012110000'
+  - '00000201211000'
+  - '00000000000100'
+  - '00000000000010'
+  - '00000000000001'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The ternary Golay code of length 11 with 3 more coordinates that are arbitrary: a linear [14, 9] code of covering radius 2.'

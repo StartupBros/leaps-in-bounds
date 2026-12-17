@@ -1,0 +1,14 @@
+constant: covering-code-2-22-10
+bound: upper
+value: 4
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000000000000000000
+    0111111111111111111111
+    1000000000000000000000
+    1111111111111111111111
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K2(21,10) <= 2: the 2 constant words of length 21; and all of GF(2) (a free coordinate). Combined by Claude Opus 5.5.'

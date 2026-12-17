@@ -1,0 +1,16 @@
+constant: covering-code-3-13-3
+bound: lower
+value: 611
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringHigherRadius
+  theorem: LeapsInBounds.Proofs.TernaryCoveringHigherRadius.lower_13_3
+submitted_by: Deldor14
+date: 2026-12-10
+source: habsieger-1996
+notes: >-
+  Formalized with OpenAI Codex. Habsieger reported this lower bound in
+  Theorem 16 (1996). This proof projects onto three ternary coordinates.
+  A nonnegative weighted sum forces at least 22 centers per triple.
+  With at most 610 centers the remaining mass is at most 16, contradicting
+  the 27-point obstruction used for the seven-match problem.

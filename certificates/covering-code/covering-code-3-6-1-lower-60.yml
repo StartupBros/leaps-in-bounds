@@ -1,0 +1,15 @@
+constant: covering-code-3-6-1
+bound: lower
+value: 60
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringSixMatches
+  theorem: LeapsInBounds.Proofs.TernaryCoveringSixMatches.lower_6_1
+submitted_by: Deldor14
+date: 2026-12-10
+source: habsieger-1994
+notes: >-
+  Formalized with OpenAI Codex. Laurent Habsieger published this lower
+  bound in 1994. For a hypothetical cover of size 59, choose a least
+  frequent symbol in each coordinate. Projections onto three and four
+  coordinates force three distinct codewords to agree in all six.

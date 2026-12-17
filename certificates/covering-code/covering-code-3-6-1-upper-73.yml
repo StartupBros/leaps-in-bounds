@@ -1,0 +1,11 @@
+constant: covering-code-3-6-1
+bound: upper
+value: 73
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-3-6-1-upper-73.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: van-laarhoven-et-al-1989
+notes: Transcribed in Florath's CoveringCodes library (CoveringCodes/Database/Sources/VanLaarhoven1989), as numbers whose base-3 digits, least significant first, are the coordinates. The paper found the code by simulated annealing.

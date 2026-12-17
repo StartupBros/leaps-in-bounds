@@ -16,9 +16,9 @@ public section
 
 namespace LeapsInBounds.Proofs.FootballPoolFive
 
-open LeapsInBounds.TernaryCoveringCode FootballFibers TernaryPoolSearch
+open LeapsInBounds.CoveringCode FootballFibers TernaryPoolSearch
 
-theorem lower : LowerBound 5 1 27 := by
+theorem lower : LowerBound 3 5 1 27 := by
   intro C hc
   by_contra hsmall
   obtain ⟨D, _, hcover, hsize⟩ := pad C hc (by omega)

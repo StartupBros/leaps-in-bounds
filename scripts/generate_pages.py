@@ -301,6 +301,12 @@ for path in pathlib.Path("pages/constants").glob("*.md"):
     if path.stem not in constants:
         path.unlink()
 
+# Former IDs of renamed constants, whose old pages redirect to the new ones
+with open("constants/redirects.yml", "r") as file:
+    former_ids: dict[str, list[str]] = {}
+    for old_id, new_id in (yaml.safe_load(file) or {}).items():
+        former_ids.setdefault(new_id, []).append(old_id)
+
 for id, constant in constants.items():
     fname = f"pages/constants/{id}.md"
     with open(fname, "w") as file:
@@ -310,6 +316,10 @@ for id, constant in constants.items():
         file.write(f"plain_title: {json.dumps(plain_text(constant['name']), ensure_ascii=False)}\n")
         file.write(f"permalink: /constants/{id}/\n")
         file.write(f"id: {id}\n")
+        if id in former_ids:
+            file.write("redirect_from:\n")
+            for old_id in former_ids[id]:
+                file.write(f"  - /constants/{old_id}/\n")
         file.write("---\n")
 
 with open("_data/families.yml", "r") as file:

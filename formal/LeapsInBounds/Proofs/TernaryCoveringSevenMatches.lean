@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -962,7 +962,7 @@ private theorem fresh_bound (C : Finset W) {J : Finset I} (x : W) {i : I}
 /-- A point not covered internally must come from changing one of the
 four fixed coordinates. Its projection is then a fresh point. -/
 private theorem fresh_cover {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
+    (cov : CoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
     (tile J x).image some ⊆ (oldPoints C J x).image some ∪
       (univ \ J).biUnion (fresh C J x) := by
   intro p hp
@@ -1005,7 +1005,7 @@ private theorem fixed_directions {J : Finset I} (hJ : J.card = 3) :
   simp [I]
 
 private theorem projected_sum {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
+    (cov : CoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
     (x : W) (hm : (sectionCode C J x).card ≤ 1) :
     24 ≤ ∑ i ∈ univ \ J, (projected C J x i).card := by
   have hb := (card_le_card (fresh_cover cov J x)).trans (card_union_le _ _)
@@ -1033,7 +1033,7 @@ private theorem score_eq (S : Finset W) (i : I) :
   unfold charge loss
   split <;> omega
 
-private theorem charge_sum {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem charge_sum {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {J : Finset I} (hJ : J.card = 3) (x : W) :
     0 ≤ ∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i) := by
   have e : (∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i)) =
@@ -1098,7 +1098,7 @@ private theorem reindex (f : Finset I → I → ℤ) :
   · rintro ⟨F, i⟩ ht
     simp only [insert_erase (mem_sigma.mp ht).2]
 
-private theorem scores_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C) :
+private theorem scores_nonneg {C : Finset W} (cov : CoveringCode.IsCovering 1 C) :
     0 ≤ ∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i := by
   have h : (∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i) =
       ∑ F ∈ directions 4, ∑ i ∈ F, ∑ x : W, score (sectionCode C F x) i := by
@@ -1118,7 +1118,7 @@ a ternary radius-one cover in dimension seven has at least 162 words. -/
 theorem from_faces
     (loc : ∀ (F : Finset I) (S : Finset W), F.card = 4 → Inside F S →
       ∑ i ∈ F, score S i ≤ 4 * ((S.card : ℤ) - 6)) :
-    LeapsInBounds.TernaryCoveringCode.LowerBound 7 1 162 := by
+    LeapsInBounds.CoveringCode.LowerBound 3 7 1 162 := by
   intro C cov
   have hu : 0 ≤ ∑ F ∈ directions 4, ∑ x : W, 4 * (((sectionCode C F x).card : ℤ) - 6) :=
     (scores_nonneg cov).trans (sum_le_sum fun F hF =>
@@ -1142,7 +1142,7 @@ theorem from_faces
 end
 
 /-- Lower bound for the seven-match football pools problem. -/
-public theorem lower_7_1 : LeapsInBounds.TernaryCoveringCode.LowerBound 7 1 162 :=
+public theorem lower_7_1 : LeapsInBounds.CoveringCode.LowerBound 3 7 1 162 :=
   from_faces face_bound
 
 end LeapsInBounds.Proofs.TernaryCoveringSevenMatches

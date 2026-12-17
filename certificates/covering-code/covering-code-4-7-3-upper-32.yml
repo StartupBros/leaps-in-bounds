@@ -1,0 +1,42 @@
+constant: covering-code-4-7-3
+bound: upper
+value: 32
+kind: witness
+witness:
+  format: codewords
+  data: |
+    2211130
+    3020311
+    0103202
+    1332023
+    3202010
+    2033231
+    1110322
+    0321103
+    3310200
+    2121021
+    1002132
+    0233313
+    1131210
+    0300031
+    3223122
+    2012303
+    0030120
+    1201301
+    2322212
+    3113033
+    1023000
+    0212221
+    3331332
+    2100113
+    2303320
+    3132101
+    0011012
+    1220233
+    0122330
+    1313111
+    2230002
+    3001223
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by the matrix method: a union of 8 cosets of a linear [7, 1] code over GF(4) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 3 columns of a coset), run by Claude Opus 5.5. The code is listed word by word, as the checker takes linear codes only over prime fields.'

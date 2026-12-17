@@ -1,0 +1,15 @@
+constant: covering-code-3-8-2
+bound: upper
+value: 81
+kind: witness
+witness:
+  format: codewords
+  data: '00000000'
+  linear:
+  - '22100000'
+  - '12010000'
+  - '00002210'
+  - '00001201'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The direct sum of two ternary Hamming codes of length 4: a linear [8, 4] code. A word is within distance 1 of the first code in its first four coordinates and of the second in its last four.'

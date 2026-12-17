@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -1207,7 +1207,7 @@ theorem fresh_bound (C : Finset W) {J : Finset I} (x : W) {i : I}
 /-- A point not covered internally must come from changing one of the
 fixed coordinates. Its projection is then a fresh point. -/
 theorem fresh_cover {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
+    (cov : CoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
     (tile J x).image some ⊆ (oldPoints C J x).image some ∪
       (univ \ J).biUnion (fresh C J x) := by
   intro p hp
@@ -1250,7 +1250,7 @@ theorem fixed_directions {J : Finset I} (hJ : J.card = 3) :
   simp [I]
 
 theorem projected_sum {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
+    (cov : CoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
     (x : W) (hm : (sectionCode C J x).card ≤ 1) :
     27 + (sectionCode C J x).card ≤ (∑ i ∈ univ \ J, (projected C J x i).card) := by
   have hb := (card_le_card (fresh_cover cov J x)).trans (card_union_le _ _)
@@ -1301,7 +1301,7 @@ end
 
 section
 
-theorem far_sum {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+theorem far_sum {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {J : Finset I} (hJ : J.card = 3) {x u : W} (hu : sectionCode C J x = {u}) :
     8 ≤ ∑ i ∈ univ \ J, (far (sectionCode C (insert i J) x) u).card := by
   let D (i : I) := far (sectionCode C (insert i J) x) u
@@ -1368,7 +1368,7 @@ theorem score_eq (S : Finset W) (i : I) :
 
 /-- Empty sections need 27 distinct projected points in total. A
 singleton needs 28, and its eight antipodes require distance-four words. -/
-theorem charge_sum {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+theorem charge_sum {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {J : Finset I} (hJ : J.card = 3) (x : W) :
     0 ≤ ∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i) := by
   have e : (∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i)) =
@@ -1447,7 +1447,7 @@ theorem reindex (f : Finset I → I → ℤ) :
   · rintro ⟨F, i⟩ ht
     simp only [insert_erase (mem_sigma.mp ht).2]
 
-theorem scores_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C) :
+theorem scores_nonneg {C : Finset W} (cov : CoveringCode.IsCovering 1 C) :
     0 ≤ ∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i := by
   have h : (∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i) =
       ∑ F ∈ directions 4, ∑ i ∈ F, ∑ x : W, score (sectionCode C F x) i := by
@@ -1494,7 +1494,7 @@ theorem seven_axes {F : Finset I} (hf : F.card = 4) : (univ \ F).card = 7 := by
   rw [card_sdiff_of_subset (subset_univ _), hf, card_univ]
   simp [I]
 
-theorem demand {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+theorem demand {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {F : Finset I} (hf : F.card = 4) (x : W) :
     81 ≤ 2 * (sectionCode C F x).card +
       ∑ i ∈ univ \ F, (sectionCode C (insert i F) x).card := by
@@ -1529,7 +1529,7 @@ theorem combined_bill (S : Finset W) (i : I) : 0 ≤ ∑ a, layerBill S i a := b
   exact three_bills _ _ _ _ h
 
 theorem bill_total (C : Finset W) (x : W) {F : Finset I} (hf : F.card = 4)
-    (cov : TernaryCoveringCode.IsCovering 1 C) :
+    (cov : CoveringCode.IsCovering 1 C) :
     (∑ i ∈ univ \ F, layerBill (sectionCode C (insert i F) x) i (x i))
       ≤ 7 * debit (sectionCode C F x).card := by
   have h : (∑ i ∈ univ \ F, layerBill (sectionCode C (insert i F) x) i (x i)) =
@@ -1558,7 +1558,7 @@ theorem bill_nonneg (C : Finset W) {F : Finset I} {i : I} (hi : i ∈ F) :
   change (3 : ℤ) * _ = _ at e
   omega
 
-theorem debit_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+theorem debit_nonneg {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {F : Finset I} (hf : F.card = 4) :
     0 ≤ ∑ x : W, debit (sectionCode C F x).card := by
   have h := sum_le_sum (s := (univ : Finset W)) (fun x _ => bill_total C x hf cov)
@@ -1569,7 +1569,7 @@ theorem debit_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
 
 end
 
-public theorem lower_11_1 : LeapsInBounds.TernaryCoveringCode.LowerBound 11 1 7844 := by
+public theorem lower_11_1 : LeapsInBounds.CoveringCode.LowerBound 3 11 1 7844 := by
   intro C cov
   have hb : 0 ≤ ∑ F ∈ directions 4, ∑ x : W, ((∑ i ∈ F, score (sectionCode C F x) i)
       + 5 * debit (sectionCode C F x).card) := by

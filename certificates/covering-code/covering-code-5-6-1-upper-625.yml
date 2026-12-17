@@ -1,0 +1,15 @@
+constant: covering-code-5-6-1
+bound: upper
+value: 625
+kind: witness
+witness:
+  format: codewords
+  data: '000000'
+  linear:
+  - '441000'
+  - '340100'
+  - '240010'
+  - '140001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The Hamming code over GF(5) of length 6, a linear [6, 4] code.'

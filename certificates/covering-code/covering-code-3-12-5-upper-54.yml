@@ -1,0 +1,16 @@
+constant: covering-code-3-12-5
+bound: upper
+value: 54
+kind: witness
+witness:
+  format: codewords
+  data: |
+    001122220000
+    100221020000
+  linear:
+  - '200121112100'
+  - '111101021010'
+  - '021112122001'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'A union of 2 cosets of a linear [12, 3] code: the words whose syndromes, under a 9 x 12 parity-check matrix H, lie in a set S of 2 syndromes such that every syndrome is a syndrome of S plus a sum of at most 5 multiples of columns of H (the matrix method). H and S were found by simulated annealing, run by Claude Opus 5.5.'

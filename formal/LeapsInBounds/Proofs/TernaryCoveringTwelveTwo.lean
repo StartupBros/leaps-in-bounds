@@ -12,7 +12,7 @@ draw on three additional incidence counts. Their sums cancel by symmetry.
 -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringTwelveTwo
-open Finset TernaryCoveringShellCG TernaryCoveringCode TernaryCoveringSphere
+open Finset TernaryCoveringShellCG CoveringCode TernaryCoveringSphere
 open TernaryCoveringVanWee
 
 private abbrev W := Word3 12
@@ -798,7 +798,7 @@ private lemma compare {C : Finset W} (cover : IsCovering 2 C) :
   omega
 
 /-- Every ternary radius-two covering of length twelve has at least 1,924 words. -/
-public theorem lower_12_2 : LowerBound 12 2 1924 := by
+public theorem lower_12_2 : LowerBound 3 12 2 1924 := by
   intro C cover
   have h := compare cover
   rw [total_slack,total_excess] at h

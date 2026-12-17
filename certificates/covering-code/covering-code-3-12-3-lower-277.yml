@@ -1,0 +1,10 @@
+constant: covering-code-3-12-3
+bound: lower
+value: 277
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringShellCG
+  theorem: LeapsInBounds.Proofs.TernaryCoveringShellCG.lower_12_3
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+notes: 'Two-round shell-convolution Chvatal-Gomory excess bound (improving the sphere-covering bound 260 to 277) with Round-1 divisor D1 = 4 and Round-2 divisor D2 = 15. Formalized in Lean 4 with AI assistance (Google DeepMind Antigravity).'

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 each coordinate. Its three- and four-coordinate multiplicities cannot all
 hold in a set of distinct words. Habsieger published the bound 60 in 1994. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringSixMatches
-open Finset TernaryCoveringCode TernaryCoveringHabsieger
+open Finset CoveringCode TernaryCoveringHabsieger
 private abbrev F := Fin 3
 private abbrev P := F × F × F
 private abbrev Pos := Fin 6
@@ -232,7 +232,7 @@ private theorem impossible {I : Type*} [Fintype I] (f : I → Word) (inj : Funct
   omega
 
 /-- The historical six-match lower bound of 60 (Habsieger, 1994). -/
-public theorem lower_6_1 : LowerBound 6 1 60 := by
+public theorem lower_6_1 : LowerBound 3 6 1 60 := by
   classical
   intro S hS
   by_contra! hsmall

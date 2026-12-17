@@ -102,5 +102,5 @@
   name: "Theory of error-correcting codes and error-detecting codes"
   families:
     - binary-code
-    - ternary-covering-code
+    - covering-code
     - binary-nonoverlapping-code

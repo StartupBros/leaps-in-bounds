@@ -11,6 +11,7 @@ This guide is for people and AI agents adding to it, by pull request: extending 
 | `families.yml` | Each family of constants: its description, parameters, and how its table is drawn. |
 | `categories.yml` | Which MSC2020 category each family is listed under. Every family must be in one. |
 | `constants.yml` | Optional metadata for individual constants, such as an image. |
+| `redirects.yml` | Former IDs of renamed constants, so that links to their old pages keep working. |
 
 ## Extending a family
 

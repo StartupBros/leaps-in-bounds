@@ -1,0 +1,22 @@
+constant: covering-code-2-15-1
+bound: upper
+value: 2048
+kind: witness
+witness:
+  format: codewords
+  data: '000000000000000'
+  linear:
+  - '111000000000000'
+  - '100110000000000'
+  - '010101000000000'
+  - '110100100000000'
+  - '100000011000000'
+  - '010000010100000'
+  - '110000010010000'
+  - '000100010001000'
+  - '100100010000100'
+  - '010100010000010'
+  - '110100010000001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The binary Hamming code of length 15, a linear [15, 11] code.'

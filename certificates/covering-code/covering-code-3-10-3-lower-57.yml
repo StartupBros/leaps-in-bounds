@@ -1,0 +1,13 @@
+constant: covering-code-3-10-3
+bound: lower
+value: 57
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringVanWee
+  theorem: LeapsInBounds.Proofs.TernaryCoveringVanWee.lower_10_3
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >
+  Certifies the lower bound reported in W. Chen and I. S. Honkala (1990), doi:10.1109/18.54887.
+  An integer excess inequality counts inward neighbours and uses the
+  residue of the local excess at a word covered by exactly one centre.

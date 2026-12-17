@@ -12,7 +12,7 @@ its whole slice. This gives cutoffs on the possible column partitions. -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringFiveTwo
 
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 
 private abbrev Row := Fin 7
 private abbrev Digit := Fin 3
@@ -409,7 +409,7 @@ private theorem no_seven (vcheck : entries.all (fun e => decide e.Valid) = true)
 
 /-- Seven ternary words of length five leave a word outside their radius-two balls.
 The eight-word construction, separately certified in the registry, is optimal. -/
-public theorem lower : LowerBound 5 2 8 := by
+public theorem lower : LowerBound 3 5 2 8 := by
   classical
   intro C hC
   by_contra! hsmall

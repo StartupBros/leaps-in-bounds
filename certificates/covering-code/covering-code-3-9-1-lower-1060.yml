@@ -1,0 +1,15 @@
+constant: covering-code-3-9-1
+bound: lower
+value: 1060
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringExcess
+  theorem: LeapsInBounds.Proofs.TernaryCoveringExcess.lower_9_1
+submitted_by: Deldor14
+date: 2026-12-10
+source: habsieger-1996
+notes: >-
+  Formalized with OpenAI Codex after Laurent Habsieger, Ternary covering
+  codes (1996), Theorem 9. The general inequality is proved for every
+  ternary length divisible by three and at least three. Its specialization
+  to nine coordinates gives the historical lower bound of 1060.

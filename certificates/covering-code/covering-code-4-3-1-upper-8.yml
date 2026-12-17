@@ -1,0 +1,18 @@
+constant: covering-code-4-3-1
+bound: upper
+value: 8
+kind: witness
+witness:
+  format: codewords
+  data: |
+    033
+    123
+    211
+    020
+    202
+    301
+    312
+    130
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by simulated annealing on the codewords (pick an uncovered word, move a random codeword into its ball, Metropolis on the number of uncovered words), run by Claude Opus 5.5.'

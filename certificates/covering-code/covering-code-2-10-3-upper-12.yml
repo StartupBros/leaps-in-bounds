@@ -1,0 +1,22 @@
+constant: covering-code-2-10-3
+bound: upper
+value: 12
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0111010001
+    1011011100
+    1000001101
+    0000001110
+    0110101101
+    0001110111
+    1100000000
+    0001110000
+    0111011010
+    1010100011
+    1101111010
+    1111110111
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by simulated annealing on the codewords (pick an uncovered word, move a random codeword into its ball, Metropolis on the number of uncovered words), run by Claude Opus 5.5.'

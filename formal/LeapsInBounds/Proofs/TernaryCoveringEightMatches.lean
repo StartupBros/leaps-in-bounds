@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -1462,7 +1462,7 @@ private theorem pointwise_bound {a b : ℤ} (ha : a = 0 ∨ a = 1) (hb : 1 ≤ b
 
 /-- A cover of multiplicity at most three needs at least 409 codewords. -/
 theorem bounded_multiplicity (C : Finset W)
-    (cov : TernaryCoveringCode.IsCovering 1 C)
+    (cov : CoveringCode.IsCovering 1 C)
     (hmax : ∀ x : W, (C.filter fun c => hammingDist x c ≤ 1).card ≤ 3) :
     409 ≤ C.card := by
   have h : 0 ≤ ∑ x, (496 * multiplicity C x - 432 * indicator C x - 498) := by
@@ -1489,7 +1489,7 @@ theorem bounded_multiplicity (C : Finset W)
   omega
 
 theorem spectral_contradiction (C : Finset W)
-    (cov : TernaryCoveringCode.IsCovering 1 C) (hC : C.card = 405)
+    (cov : CoveringCode.IsCovering 1 C) (hC : C.card = 405)
     (hmax : ∀ x : W, (C.filter fun c => hammingDist x c ≤ 1).card ≤ 3) : False := by
   have := bounded_multiplicity C cov hmax
   omega
@@ -1661,7 +1661,7 @@ private theorem fresh_bound (C : Finset W) {J : Finset I} (x : W) {i : I}
 /-- A point not covered internally must come from changing one of the
 five fixed coordinates. Its projection is then a fresh point. -/
 private theorem fresh_cover {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
+    (cov : CoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
     (tile J x).image some ⊆ (oldPoints C J x).image some ∪
       (univ \ J).biUnion (fresh C J x) := by
   intro p hp
@@ -1704,7 +1704,7 @@ private theorem fixed_directions {J : Finset I} (hJ : J.card = 3) :
   simp [I]
 
 private theorem projected_sum {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
+    (cov : CoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
     (x : W) (hm : (sectionCode C J x).card ≤ 1) :
     25 ≤ ∑ i ∈ univ \ J, (projected C J x i).card := by
   have hb := (card_le_card (fresh_cover cov J x)).trans (card_union_le _ _)
@@ -1732,7 +1732,7 @@ private theorem score_eq (S : Finset W) (i : I) :
   unfold charge loss
   split <;> omega
 
-private theorem charge_sum {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem charge_sum {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {J : Finset I} (hJ : J.card = 3) (x : W) :
     0 ≤ ∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i) := by
   have e : (∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i)) =
@@ -1798,7 +1798,7 @@ private theorem reindex (f : Finset I → I → ℤ) :
   · rintro ⟨F, i⟩ ht
     simp only [insert_erase (mem_sigma.mp ht).2]
 
-private theorem scores_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C) :
+private theorem scores_nonneg {C : Finset W} (cov : CoveringCode.IsCovering 1 C) :
     0 ≤ ∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i := by
   have h : (∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i) =
       ∑ F ∈ directions 4, ∑ i ∈ F, ∑ x : W, score (sectionCode C F x) i := by
@@ -1818,7 +1818,7 @@ a ternary radius-one cover in dimension eight has at least 405 words. -/
 theorem from_faces
     (loc : ∀ (F : Finset I) (S : Finset W), F.card = 4 → Inside F S →
       ∑ i ∈ F, score S i ≤ 4 * ((S.card : ℤ) - 5)) :
-    LeapsInBounds.TernaryCoveringCode.LowerBound 8 1 405 := by
+    LeapsInBounds.CoveringCode.LowerBound 3 8 1 405 := by
   intro C cov
   have hu : 0 ≤ ∑ F ∈ directions 4, ∑ x : W, 4 * (((sectionCode C F x).card : ℤ) - 5) :=
     (scores_nonneg cov).trans (sum_le_sum fun F hF =>
@@ -1863,7 +1863,7 @@ private theorem total_bound_eq_zero {C : Finset W} (hC : C.card = 405)
   decide
 
 private theorem equality_scores (loc : LocalBound) {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (hC : C.card = 405) :
+    (cov : CoveringCode.IsCovering 1 C) (hC : C.card = 405) :
     (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0 ∧
     ∀ F : Finset I, F.card = 4 → ∀ x, faceScore C F x = faceBound C F x := by
   have h (F : Finset I) (hF : F ∈ directions 4) (x : W) (_ : x ∈ univ) :
@@ -1882,7 +1882,7 @@ private theorem equality_scores (loc : LocalBound) {C : Finset W}
 private def sliceCharge (C : Finset W) (J : Finset I) (x : W) : ℤ :=
   ∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i)
 
-private theorem equality_charges {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem equality_charges {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     (hz : (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0)
     {J : Finset I} (hJ : J.card = 3) (x : W) : sliceCharge C J x = 0 := by
   have e : (∑ F ∈ directions 4, ∑ x, faceScore C F x) =
@@ -1905,7 +1905,7 @@ private theorem equality_charges {C : Finset W} (cov : TernaryCoveringCode.IsCov
 
 /-- For an empty three-face there is no internal contribution, and all
 27 projected words are needed. This gives strict positive charge. -/
-private theorem no_empty {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem no_empty {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     (hz : (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0)
     {J : Finset I} (hJ : J.card = 3) (x : W) : (sectionCode C J x).Nonempty := by
   rw [← card_pos]
@@ -1927,7 +1927,7 @@ private theorem no_empty {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 
     fixed_directions hJ, nsmul_eq_mul] at e
   omega
 
-private theorem all_symbols {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem all_symbols {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     (hz : (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0)
     {F : Finset I} (hF : F.card = 4) (x : W) {i : I} (hi : i ∈ F) (a : A) :
     (slice (sectionCode C F x) i a).Nonempty := by
@@ -1950,7 +1950,7 @@ private theorem many_low {S : Finset W} {i : I}
     slice_sum, sum_boole, filter_mem_eq_inter, univ_inter, Nat.cast_id] at hsum
   omega
 
-private theorem at_least_five {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem at_least_five {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     (hz : (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0)
     {F : Finset I} (hF : F.card = 4) (x : W)
     (he : faceScore C F x = faceBound C F x) : 5 ≤ (sectionCode C F x).card := by
@@ -1969,7 +1969,7 @@ private theorem at_least_five {C : Finset W} (cov : TernaryCoveringCode.IsCoveri
   change S.card < 5 at hs
   omega
 
-private theorem five_words {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem five_words {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     (hC : C.card = 405) (hz : (∑ F ∈ directions 4, ∑ x, faceScore C F x) = 0)
     {F : Finset I} (hF : F.card = 4) (he : ∀ x, faceScore C F x = faceBound C F x)
     (x : W) : (sectionCode C F x).card = 5 := by
@@ -2059,7 +2059,7 @@ private theorem no_four_near {S T : Finset W} {F : Finset I} (x : W)
   exact hvu (low_injective hS hs hi ha (ht hvt) hus (e.trans (output_self hus hua).symm))
 
 private theorem equality_multiplicity (loc : LocalBound) {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (hC : C.card = 405) (x : W) :
+    (cov : CoveringCode.IsCovering 1 C) (hC : C.card = 405) (x : W) :
     (C.filter fun c => hammingDist x c ≤ 1).card ≤ 3 := by
   obtain ⟨hz, he⟩ := equality_scores loc cov hC
   by_contra! h
@@ -2089,7 +2089,7 @@ out by the quadratic inequality for the ball operator. -/
 theorem from_faces_strict
     (loc : ∀ (F : Finset I) (S : Finset W), F.card = 4 → Inside F S →
       ∑ i ∈ F, score S i ≤ 4 * ((S.card : ℤ) - 5)) :
-    LeapsInBounds.TernaryCoveringCode.LowerBound 8 1 406 := by
+    LeapsInBounds.CoveringCode.LowerBound 3 8 1 406 := by
   intro C cov
   have h := from_faces loc C cov
   by_contra! ht
@@ -2099,7 +2099,7 @@ theorem from_faces_strict
 end
 
 /-- Lower bound for the eight-match football pools problem. -/
-public theorem lower_8_1 : LeapsInBounds.TernaryCoveringCode.LowerBound 8 1 406 :=
+public theorem lower_8_1 : LeapsInBounds.CoveringCode.LowerBound 3 8 1 406 :=
   from_faces_strict face_bound
 
 end LeapsInBounds.Proofs.TernaryCoveringEightMatches

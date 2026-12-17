@@ -1,0 +1,16 @@
+constant: covering-code-3-6-3
+bound: upper
+value: 6
+kind: witness
+witness:
+  format: codewords
+  data: |
+    020012
+    022020
+    101101
+    210220
+    212210
+    212222
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: Found by simulated annealing on the codewords, run by Claude Opus 5.5.

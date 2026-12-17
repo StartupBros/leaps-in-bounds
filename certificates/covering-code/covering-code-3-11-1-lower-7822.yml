@@ -1,0 +1,16 @@
+constant: covering-code-3-11-1
+bound: lower
+value: 7822
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringExcess
+  theorem: LeapsInBounds.Proofs.TernaryCoveringExcess.lower_11_1
+submitted_by: Deldor14
+date: 2026-12-10
+source: habsieger-1996
+notes: >-
+  Formalized with OpenAI Codex after Habsieger (1996), Theorem 11.
+  The distance-three packing bound on the isolated codewords is proved
+  in Lean by splitting off one ternary coordinate into a constant mode
+  and two orthogonal contrasts. At length eleven at most 7029 codewords
+  can be isolated, which implies the covering lower bound of 7822.

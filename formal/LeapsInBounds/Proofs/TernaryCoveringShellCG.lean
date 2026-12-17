@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 public import LeapsInBounds.Proofs.TernaryCoveringSphere
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Nat.Choose.Basic
@@ -13,8 +13,8 @@ We formalize two-point Hamming sphere intersection volumes `shellInterVol`, inte
 Chvátal–Gomory ceiling rounding `chvatal_gomory_round`, and the iterated shell-convolution
 hierarchy `shell_convolution_cg_step` / `lowerBound_of_twoRoundCG` over `Fin n → Fin 3`.
 Combined with `TernaryCoveringSphere.lowerBound_of_volume`, this module certifies pure-kernel
-lower bounds (`0 sorry`, `0 native_decide`) for all 48 remaining constants in
-`ternary-covering-code`.
+lower bounds (`0 sorry`, `0 native_decide`) for all 48 remaining constants of
+`covering-code` with `q = 3`.
 -/
 
 @[expose] public section
@@ -23,7 +23,7 @@ set_option maxHeartbeats 2000000
 
 namespace LeapsInBounds.Proofs.TernaryCoveringShellCG
 
-open LeapsInBounds.TernaryCoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere Finset
+open LeapsInBounds.CoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere Finset
 
 abbrev Word3 (n : ℕ) := Fin n → Fin 3
 
@@ -628,7 +628,7 @@ theorem lowerBound_of_twoRoundCG3 {n R k s₁ s₂ D₁ D₂ : ℕ}
     (w₁ w₂ : ℕ → ℕ) (hD₁ : 1 ≤ D₁) (hD₂ : 1 ≤ D₂)
     (h : (k - 1) * (∑ i ∈ range (n + 1), twoRoundCoeff3 n R s₁ s₂ D₁ D₂ w₁ w₂ i * sphereVol3 n i) <
           twoRoundRHS3 n s₁ s₂ D₁ D₂ w₁ w₂ * 3 ^ n) :
-    LowerBound n R k := by
+    LowerBound 3 n R k := by
   intro C hC
   have hv₀ : ∀ v : Word3 n, 1 ≤ ∑ j ∈ range (n + 1), sphereInd3 R j * sphereCount3 C v j := by
     intro v
@@ -664,221 +664,221 @@ theorem lowerBound_of_twoRoundCG3 {n R k s₁ s₂ D₁ D₂ : ℕ}
 
 
 /-- `K₃(5, 1) ≥ 23`. -/
-theorem lower_5_1 : LowerBound 5 1 23 := lowerBound_of_volume (by decide)
+theorem lower_5_1 : LowerBound 3 5 1 23 := lowerBound_of_volume (by decide)
 
 /-- `K₃(6, 1) ≥ 58`. -/
-theorem lower_6_1 : LowerBound 6 1 58 :=
+theorem lower_6_1 : LowerBound 3 6 1 58 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 1 | 2 => 1 | _ => 0) (fun | 0 => 2 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(7, 1) ≥ 146`. -/
-theorem lower_7_1 : LowerBound 7 1 146 := lowerBound_of_volume (by decide)
+theorem lower_7_1 : LowerBound 3 7 1 146 := lowerBound_of_volume (by decide)
 
 /-- `K₃(8, 1) ≥ 390`. -/
-theorem lower_8_1 : LowerBound 8 1 390 :=
+theorem lower_8_1 : LowerBound 3 8 1 390 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 3 | 2 => 1 | _ => 0) (fun | 0 => 2 | 1 => 3 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(9, 1) ≥ 1043`. -/
-theorem lower_9_1 : LowerBound 9 1 1043 :=
+theorem lower_9_1 : LowerBound 3 9 1 1043 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 2) (D₁ := 3) (D₂ := 5)
     (fun | 0 => 1 | 2 => 2 | _ => 0) (fun | 0 => 3 | 1 => 3 | 2 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(10, 1) ≥ 2812`. -/
-theorem lower_10_1 : LowerBound 10 1 2812 := lowerBound_of_volume (by decide)
+theorem lower_10_1 : LowerBound 3 10 1 2812 := lowerBound_of_volume (by decide)
 
 /-- `K₃(11, 1) ≥ 7741`. -/
-theorem lower_11_1 : LowerBound 11 1 7741 :=
+theorem lower_11_1 : LowerBound 3 11 1 7741 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 6) (D₂ := 4)
     (fun | 1 => 3 | 2 => 2 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(12, 1) ≥ 21344`. -/
-theorem lower_12_1 : LowerBound 12 1 21344 :=
+theorem lower_12_1 : LowerBound 3 12 1 21344 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 1 | 2 => 1 | _ => 0) (fun | 0 => 2 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(14, 1) ≥ 165409`. -/
-theorem lower_14_1 : LowerBound 14 1 165409 :=
+theorem lower_14_1 : LowerBound 3 14 1 165409 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 3 | 2 => 1 | _ => 0) (fun | 0 => 2 | 1 => 3 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(5, 2) ≥ 5`. -/
-theorem lower_5_2 : LowerBound 5 2 5 := lowerBound_of_volume (by decide)
+theorem lower_5_2 : LowerBound 3 5 2 5 := lowerBound_of_volume (by decide)
 
 /-- `K₃(6, 2) ≥ 11`. -/
-theorem lower_6_2 : LowerBound 6 2 11 :=
+theorem lower_6_2 : LowerBound 3 6 2 11 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 3) (D₂ := 8)
     (fun | 0 => 1 | 1 => 2 | _ => 0) (fun | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(7, 2) ≥ 25`. -/
-theorem lower_7_2 : LowerBound 7 2 25 :=
+theorem lower_7_2 : LowerBound 3 7 2 25 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 2 | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(8, 2) ≥ 52`. -/
-theorem lower_8_2 : LowerBound 8 2 52 :=
+theorem lower_8_2 : LowerBound 3 8 2 52 :=
   lowerBound_of_twoRoundCG3 (s₁ := 3) (s₂ := 0) (D₁ := 10) (D₂ := 1)
     (fun | 0 => 1 | 1 => 3 | 2 => 3 | 3 => 2 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(9, 2) ≥ 129`. -/
-theorem lower_9_2 : LowerBound 9 2 129 :=
+theorem lower_9_2 : LowerBound 3 9 2 129 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 3) (D₂ := 16)
     (fun | 0 => 1 | 1 => 2 | _ => 0) (fun | 0 => 1 | 1 => 2 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(10, 2) ≥ 318`. -/
-theorem lower_10_2 : LowerBound 10 2 318 :=
+theorem lower_10_2 : LowerBound 3 10 2 318 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 3) (D₂ := 5)
     (fun | 0 => 2 | 1 => 1 | _ => 0) (fun | 0 => 1 | 1 => 3 | 2 => 2 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(12, 2) ≥ 1912`. -/
-theorem lower_12_2 : LowerBound 12 2 1912 :=
+theorem lower_12_2 : LowerBound 3 12 2 1912 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 3) (D₂ := 16)
     (fun | 0 => 1 | 1 => 2 | _ => 0) (fun | 0 => 1 | 1 => 2 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 2) ≥ 5043`. -/
-theorem lower_13_2 : LowerBound 13 2 5043 :=
+theorem lower_13_2 : LowerBound 3 13 2 5043 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 3) (D₂ := 4)
     (fun | 0 => 2 | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(14, 2) ≥ 12176`. -/
-theorem lower_14_2 : LowerBound 14 2 12176 :=
+theorem lower_14_2 : LowerBound 3 14 2 12176 :=
   lowerBound_of_twoRoundCG3 (s₁ := 3) (s₂ := 0) (D₁ := 5) (D₂ := 1)
     (fun | 0 => 3 | 1 => 4 | 2 => 3 | 3 => 2 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(6, 3) ≥ 4`. -/
-theorem lower_6_3 : LowerBound 6 3 4 := lowerBound_of_volume (by decide)
+theorem lower_6_3 : LowerBound 3 6 3 4 := lowerBound_of_volume (by decide)
 
 /-- `K₃(7, 3) ≥ 7`. -/
-theorem lower_7_3 : LowerBound 7 3 7 :=
+theorem lower_7_3 : LowerBound 3 7 3 7 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 20) (D₂ := 6)
     (fun | 1 => 1 | 2 => 2 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(8, 3) ≥ 13`. -/
-theorem lower_8_3 : LowerBound 8 3 13 :=
+theorem lower_8_3 : LowerBound 3 8 3 13 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 0) (D₁ := 4) (D₂ := 1)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(9, 3) ≥ 25`. -/
-theorem lower_9_3 : LowerBound 9 3 25 :=
+theorem lower_9_3 : LowerBound 3 9 3 25 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 0) (D₁ := 10) (D₂ := 1)
     (fun | 0 => 3 | 1 => 3 | 2 => 1 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(10, 3) ≥ 56`. -/
-theorem lower_10_3 : LowerBound 10 3 56 :=
+theorem lower_10_3 : LowerBound 3 10 3 56 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 4) (D₂ := 5)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 1 | 1 => 2 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(11, 3) ≥ 115`. -/
-theorem lower_11_3 : LowerBound 11 3 115 :=
+theorem lower_11_3 : LowerBound 3 11 3 115 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 0) (D₁ := 20) (D₂ := 1)
     (fun | 1 => 1 | 2 => 2 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(12, 3) ≥ 277`. -/
-theorem lower_12_3 : LowerBound 12 3 277 :=
+theorem lower_12_3 : LowerBound 3 12 3 277 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 4) (D₂ := 15)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 2 | 1 => 1 | 2 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 3) ≥ 607`. -/
-theorem lower_13_3 : LowerBound 13 3 607 := lowerBound_of_volume (by decide)
+theorem lower_13_3 : LowerBound 3 13 3 607 := lowerBound_of_volume (by decide)
 
 /-- `K₃(14, 3) ≥ 1533`. -/
-theorem lower_14_3 : LowerBound 14 3 1533 :=
+theorem lower_14_3 : LowerBound 3 14 3 1533 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 4) (D₂ := 10)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 1 | 1 => 4 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(8, 4) ≥ 5`. -/
-theorem lower_8_4 : LowerBound 8 4 5 :=
+theorem lower_8_4 : LowerBound 3 8 4 5 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 5) (D₂ := 21)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 4 | 2 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(9, 4) ≥ 8`. -/
-theorem lower_9_4 : LowerBound 9 4 8 :=
+theorem lower_9_4 : LowerBound 3 9 4 8 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 0) (D₁ := 15) (D₂ := 1)
     (fun | 1 => 3 | 2 => 1 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(10, 4) ≥ 15`. -/
-theorem lower_10_4 : LowerBound 10 4 15 :=
+theorem lower_10_4 : LowerBound 3 10 4 15 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 5) (D₂ := 6)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(11, 4) ≥ 28`. -/
-theorem lower_11_4 : LowerBound 11 4 28 :=
+theorem lower_11_4 : LowerBound 3 11 4 28 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 5) (D₂ := 168)
     (fun | 0 => 3 | 1 => 4 | _ => 0) (fun | 0 => 3 | 1 => 2 | 2 => 2 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(12, 4) ≥ 60`. -/
-theorem lower_12_4 : LowerBound 12 4 60 :=
+theorem lower_12_4 : LowerBound 3 12 4 60 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 0) (D₁ := 5) (D₂ := 1)
     (fun | 0 => 2 | 1 => 1 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 4) ≥ 121`. -/
-theorem lower_13_4 : LowerBound 13 4 121 :=
+theorem lower_13_4 : LowerBound 3 13 4 121 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 5) (D₂ := 21)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 1 | 1 => 4 | 2 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(14, 4) ≥ 254`. -/
-theorem lower_14_4 : LowerBound 14 4 254 :=
+theorem lower_14_4 : LowerBound 3 14 4 254 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 0) (D₁ := 15) (D₂ := 1)
     (fun | 2 => 1 | _ => 0) (fun | 0 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(9, 5) ≥ 4`. -/
-theorem lower_9_5 : LowerBound 9 5 4 :=
+theorem lower_9_5 : LowerBound 3 9 5 4 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 2) (D₁ := 6) (D₂ := 94)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 2 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(10, 5) ≥ 6`. -/
-theorem lower_10_5 : LowerBound 10 5 6 :=
+theorem lower_10_5 : LowerBound 3 10 5 6 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 6) (D₂ := 7)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(11, 5) ≥ 9`. -/
-theorem lower_11_5 : LowerBound 11 5 9 := lowerBound_of_volume (by decide)
+theorem lower_11_5 : LowerBound 3 11 5 9 := lowerBound_of_volume (by decide)
 
 /-- `K₃(12, 5) ≥ 17`. -/
-theorem lower_12_5 : LowerBound 12 5 17 :=
+theorem lower_12_5 : LowerBound 3 12 5 17 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 6) (D₂ := 7)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 5) ≥ 31`. -/
-theorem lower_13_5 : LowerBound 13 5 31 :=
+theorem lower_13_5 : LowerBound 3 13 5 31 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 6) (D₂ := 7)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 2 | 1 => 3 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(14, 5) ≥ 59`. -/
-theorem lower_14_5 : LowerBound 14 5 59 :=
+theorem lower_14_5 : LowerBound 3 14 5 59 :=
   lowerBound_of_twoRoundCG3 (s₁ := 2) (s₂ := 1) (D₁ := 7) (D₂ := 12)
     (fun | 0 => 1 | 1 => 3 | 2 => 1 | _ => 0) (fun | 0 => 4 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(11, 6) ≥ 4`. -/
-theorem lower_11_6 : LowerBound 11 6 4 := lowerBound_of_volume (by decide)
+theorem lower_11_6 : LowerBound 3 11 6 4 := lowerBound_of_volume (by decide)
 
 /-- `K₃(12, 6) ≥ 7`. -/
-theorem lower_12_6 : LowerBound 12 6 7 :=
+theorem lower_12_6 : LowerBound 3 12 6 7 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 7) (D₂ := 8)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 6) ≥ 10`. -/
-theorem lower_13_6 : LowerBound 13 6 10 := lowerBound_of_volume (by decide)
+theorem lower_13_6 : LowerBound 3 13 6 10 := lowerBound_of_volume (by decide)
 
 /-- `K₃(14, 6) ≥ 20`. -/
-theorem lower_14_6 : LowerBound 14 6 20 :=
+theorem lower_14_6 : LowerBound 3 14 6 20 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 7) (D₂ := 8)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 3 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(12, 7) ≥ 4`. -/
-theorem lower_12_7 : LowerBound 12 7 4 :=
+theorem lower_12_7 : LowerBound 3 12 7 4 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 8) (D₂ := 9)
     (fun | 0 => 1 | 1 => 1 | _ => 0) (fun | 0 => 1 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(13, 7) ≥ 5`. -/
-theorem lower_13_7 : LowerBound 13 7 5 := lowerBound_of_volume (by decide)
+theorem lower_13_7 : LowerBound 3 13 7 5 := lowerBound_of_volume (by decide)
 
 /-- `K₃(14, 7) ≥ 8`. -/
-theorem lower_14_7 : LowerBound 14 7 8 :=
+theorem lower_14_7 : LowerBound 3 14 7 8 :=
   lowerBound_of_twoRoundCG3 (s₁ := 1) (s₂ := 1) (D₁ := 8) (D₂ := 9)
     (fun | 1 => 1 | _ => 0) (fun | 0 => 2 | 1 => 1 | _ => 0) (by decide) (by decide) (by decide)
 
 /-- `K₃(14, 8) ≥ 4`. -/
-theorem lower_14_8 : LowerBound 14 8 4 := lowerBound_of_volume (by decide)
+theorem lower_14_8 : LowerBound 3 14 8 4 := lowerBound_of_volume (by decide)
 
 end LeapsInBounds.Proofs.TernaryCoveringShellCG

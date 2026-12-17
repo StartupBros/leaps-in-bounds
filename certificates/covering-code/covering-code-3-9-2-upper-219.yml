@@ -1,0 +1,11 @@
+constant: covering-code-3-9-2
+bound: upper
+value: 219
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-3-9-2-upper-219.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: ostergard-hamalainen-1993
+notes: 'Östergård and Hämäläinen (1997), Table 2, construction b2 (Theorem 13): the ternary Hamming code {0000, 1110, 2220, 0121, 1201, 2011, 0212, 1022, 2102}, punctured in its first coordinate and split into three classes by the value there, combined blockwise with the 73-word code of length 6 and covering radius 1 listed in their Table 3 (in their compressed notation), split into three classes by the partition string given for it in their Table 5: class a of the Hamming code is paired with class a of the 73 words.'

@@ -1,0 +1,12 @@
+constant: covering-code-3-13-5
+bound: upper
+value: 108
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-3-13-5-upper-108.txt
+submitted_by:
+  github: weiwenlan
+  name: Wenlan Wei
+date: 2026-12-10
+notes: 'A blockwise direct sum in the form of Östergård (1999), Theorem 5: the union over a in Z_4 of A_a x B_a. A_a = s_a + <1111111>, with s = 0000000, 0010200, 0000210, 0020120: four cosets of the repetition code of length 7, a 12-word code with covering radius 3 whose classes each have covering radius 4. B_a are 9 words of length 6 each, forming a mixed Z_4 x GF(3)^6 code {(a, y) : y in B_a} of 36 words and covering radius 2: B_0 = {002020, 011202, 020021, 102100, 111012, 120101, 202210, 211122, 220211}, B_1 = {001111, 010110, 022112, 100222, 112221, 121220, 200002, 212001, 221000}, B_2 = {002200, 011022, 020201, 102010, 111102, 120011, 202120, 211212, 220121}, B_3 = {000112, 012111, 021110, 101221, 110220, 122222, 201001, 210000, 222002}. Then for any (x, y), take a with d(x, A_a) <= 3; if d(y, B_a) > 2 some b has d(y, B_b) <= 1, and d(x, A_b) <= 4. The A_a and B_a were found by Claude Fable 5.2 (an AI model, via Microsoft 365 Copilot), by a small search over the cosets and by simulated annealing respectively; the code was then checked by brute force over all 3^13 words with an independent program, run by GitHub Copilot.'

@@ -1,0 +1,38 @@
+constant: covering-code-2-12-3
+bound: upper
+value: 28
+kind: witness
+witness:
+  format: codewords
+  data: |
+    111011000011
+    001000010011
+    110101101100
+    101101101011
+    111011011100
+    000110100011
+    111110111111
+    001010111000
+    101110000000
+    110001110001
+    010011111111
+    100111011001
+    011001100110
+    000010001101
+    110100000111
+    111100110010
+    010110010100
+    001101010101
+    100111110110
+    000100101100
+    000001000000
+    011000011001
+    101000100101
+    001111001110
+    010101011010
+    100000011110
+    110010101010
+    011110100001
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by simulated annealing on the codewords (moves replace a codeword by one that covers a word not yet covered; the cost is the number of words not covered), run by Claude Opus 5.5.'

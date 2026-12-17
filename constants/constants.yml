@@ -3072,130 +3072,445 @@ binary-code-22-10:
     generated: binary-code-22-10.svg
     alt_text: "Binary code of 64 words of length 22, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
 
-ternary-covering-code-3-1:
+covering-code-3-3-1:
   image:
-    generated: ternary-covering-code-3-1.svg
+    generated: covering-code-3-3-1.svg
     alt_text: "Ternary code of 5 words of length 3, every word of length 3 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-4-1:
+covering-code-3-4-1:
   image:
-    generated: ternary-covering-code-4-1.svg
+    generated: covering-code-3-4-1.svg
     alt_text: "Ternary code of 9 words of length 4, every word of length 4 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-5-1:
+covering-code-3-5-1:
   image:
-    generated: ternary-covering-code-5-1.svg
+    generated: covering-code-3-5-1.svg
     alt_text: "Ternary code of 27 words of length 5, every word of length 5 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-5-2:
+covering-code-3-5-2:
   image:
-    generated: ternary-covering-code-5-2.svg
+    generated: covering-code-3-5-2.svg
     alt_text: "Ternary code of 8 words of length 5, every word of length 5 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-6-1:
+covering-code-3-6-1:
   image:
-    generated: ternary-covering-code-6-1.svg
+    generated: covering-code-3-6-1.svg
     alt_text: "Ternary code of 73 words of length 6, every word of length 6 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-6-2:
+covering-code-3-6-2:
   image:
-    generated: ternary-covering-code-6-2.svg
+    generated: covering-code-3-6-2.svg
     alt_text: "Ternary code of 17 words of length 6, every word of length 6 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-6-3:
+covering-code-3-6-3:
   image:
-    generated: ternary-covering-code-6-3.svg
+    generated: covering-code-3-6-3.svg
     alt_text: "Ternary code of 6 words of length 6, every word of length 6 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-7-1:
+covering-code-3-7-1:
   image:
-    generated: ternary-covering-code-7-1.svg
+    generated: covering-code-3-7-1.svg
     alt_text: "Ternary code of 186 words of length 7, every word of length 7 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-7-2:
+covering-code-3-7-2:
   image:
-    generated: ternary-covering-code-7-2.svg
+    generated: covering-code-3-7-2.svg
     alt_text: "Ternary code of 34 words of length 7, every word of length 7 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-7-3:
+covering-code-3-7-3:
   image:
-    generated: ternary-covering-code-7-3.svg
+    generated: covering-code-3-7-3.svg
     alt_text: "Ternary code of 12 words of length 7, every word of length 7 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-8-2:
+covering-code-3-8-2:
   image:
-    generated: ternary-covering-code-8-2.svg
+    generated: covering-code-3-8-2.svg
     alt_text: "Ternary code of 81 words of length 8, every word of length 8 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-8-3:
+covering-code-3-8-3:
   image:
-    generated: ternary-covering-code-8-3.svg
+    generated: covering-code-3-8-3.svg
     alt_text: "Ternary code of 27 words of length 8, every word of length 8 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-8-4:
+covering-code-3-8-4:
   image:
-    generated: ternary-covering-code-8-4.svg
+    generated: covering-code-3-8-4.svg
     alt_text: "Ternary code of 9 words of length 8, every word of length 8 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-9-2:
+covering-code-3-9-2:
   image:
-    generated: ternary-covering-code-9-2.svg
+    generated: covering-code-3-9-2.svg
     alt_text: "Ternary code of 219 words of length 9, every word of length 9 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-9-4:
+covering-code-3-9-4:
   image:
-    generated: ternary-covering-code-9-4.svg
+    generated: covering-code-3-9-4.svg
     alt_text: "Ternary code of 18 words of length 9, every word of length 9 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-9-5:
+covering-code-3-9-5:
   image:
-    generated: ternary-covering-code-9-5.svg
+    generated: covering-code-3-9-5.svg
     alt_text: "Ternary code of 6 words of length 9, every word of length 9 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-10-4:
+covering-code-3-10-4:
   image:
-    generated: ternary-covering-code-10-4.svg
+    generated: covering-code-3-10-4.svg
     alt_text: "Ternary code of 36 words of length 10, every word of length 10 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-11-4:
+covering-code-3-11-4:
   image:
-    generated: ternary-covering-code-11-4.svg
+    generated: covering-code-3-11-4.svg
     alt_text: "Ternary code of 81 words of length 11, every word of length 11 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-11-5:
+covering-code-3-11-5:
   image:
-    generated: ternary-covering-code-11-5.svg
+    generated: covering-code-3-11-5.svg
     alt_text: "Ternary code of 27 words of length 11, every word of length 11 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-11-6:
+covering-code-3-11-6:
   image:
-    generated: ternary-covering-code-11-6.svg
+    generated: covering-code-3-11-6.svg
     alt_text: "Ternary code of 9 words of length 11, every word of length 11 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-12-5:
+covering-code-3-12-5:
   image:
-    generated: ternary-covering-code-12-5.svg
+    generated: covering-code-3-12-5.svg
     alt_text: "Ternary code of 54 words of length 12, every word of length 12 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-13-6:
+covering-code-3-13-6:
   image:
-    generated: ternary-covering-code-13-6.svg
+    generated: covering-code-3-13-6.svg
     alt_text: "Ternary code of 36 words of length 13, every word of length 13 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-14-6:
+covering-code-3-14-6:
   image:
-    generated: ternary-covering-code-14-6.svg
+    generated: covering-code-3-14-6.svg
     alt_text: "Ternary code of 81 words of length 14, every word of length 14 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-14-7:
+covering-code-3-14-7:
   image:
-    generated: ternary-covering-code-14-7.svg
+    generated: covering-code-3-14-7.svg
     alt_text: "Ternary code of 27 words of length 14, every word of length 14 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
-ternary-covering-code-14-8:
+covering-code-3-14-8:
   image:
-    generated: ternary-covering-code-14-8.svg
+    generated: covering-code-3-14-8.svg
     alt_text: "Ternary code of 9 words of length 14, every word of length 14 within 8 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-4-1:
+  image:
+    generated: covering-code-2-4-1.svg
+    alt_text: "Binary code of 4 words of length 4, every word of length 4 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-5-1:
+  image:
+    generated: covering-code-2-5-1.svg
+    alt_text: "Binary code of 7 words of length 5, every word of length 5 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-6-1:
+  image:
+    generated: covering-code-2-6-1.svg
+    alt_text: "Binary code of 12 words of length 6, every word of length 6 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-6-2:
+  image:
+    generated: covering-code-2-6-2.svg
+    alt_text: "Binary code of 4 words of length 6, every word of length 6 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-7-1:
+  image:
+    generated: covering-code-2-7-1.svg
+    alt_text: "Binary code of 16 words of length 7, every word of length 7 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-7-2:
+  image:
+    generated: covering-code-2-7-2.svg
+    alt_text: "Binary code of 7 words of length 7, every word of length 7 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-8-1:
+  image:
+    generated: covering-code-2-8-1.svg
+    alt_text: "Binary code of 32 words of length 8, every word of length 8 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-8-2:
+  image:
+    generated: covering-code-2-8-2.svg
+    alt_text: "Binary code of 12 words of length 8, every word of length 8 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-8-3:
+  image:
+    generated: covering-code-2-8-3.svg
+    alt_text: "Binary code of 4 words of length 8, every word of length 8 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-9-1:
+  image:
+    generated: covering-code-2-9-1.svg
+    alt_text: "Binary code of 62 words of length 9, every word of length 9 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-9-2:
+  image:
+    generated: covering-code-2-9-2.svg
+    alt_text: "Binary code of 16 words of length 9, every word of length 9 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-9-3:
+  image:
+    generated: covering-code-2-9-3.svg
+    alt_text: "Binary code of 7 words of length 9, every word of length 9 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-10-1:
+  image:
+    generated: covering-code-2-10-1.svg
+    alt_text: "Binary code of 120 words of length 10, every word of length 10 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-10-2:
+  image:
+    generated: covering-code-2-10-2.svg
+    alt_text: "Binary code of 30 words of length 10, every word of length 10 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-10-3:
+  image:
+    generated: covering-code-2-10-3.svg
+    alt_text: "Binary code of 12 words of length 10, every word of length 10 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-10-4:
+  image:
+    generated: covering-code-2-10-4.svg
+    alt_text: "Binary code of 4 words of length 10, every word of length 10 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-11-2:
+  image:
+    generated: covering-code-2-11-2.svg
+    alt_text: "Binary code of 44 words of length 11, every word of length 11 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-11-3:
+  image:
+    generated: covering-code-2-11-3.svg
+    alt_text: "Binary code of 16 words of length 11, every word of length 11 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-11-4:
+  image:
+    generated: covering-code-2-11-4.svg
+    alt_text: "Binary code of 7 words of length 11, every word of length 11 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-12-2:
+  image:
+    generated: covering-code-2-12-2.svg
+    alt_text: "Binary code of 78 words of length 12, every word of length 12 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-12-3:
+  image:
+    generated: covering-code-2-12-3.svg
+    alt_text: "Binary code of 28 words of length 12, every word of length 12 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-12-4:
+  image:
+    generated: covering-code-2-12-4.svg
+    alt_text: "Binary code of 12 words of length 12, every word of length 12 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-12-5:
+  image:
+    generated: covering-code-2-12-5.svg
+    alt_text: "Binary code of 4 words of length 12, every word of length 12 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-13-2:
+  image:
+    generated: covering-code-2-13-2.svg
+    alt_text: "Binary code of 128 words of length 13, every word of length 13 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-13-3:
+  image:
+    generated: covering-code-2-13-3.svg
+    alt_text: "Binary code of 42 words of length 13, every word of length 13 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-13-4:
+  image:
+    generated: covering-code-2-13-4.svg
+    alt_text: "Binary code of 16 words of length 13, every word of length 13 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-14-3:
+  image:
+    generated: covering-code-2-14-3.svg
+    alt_text: "Binary code of 64 words of length 14, every word of length 14 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-14-5:
+  image:
+    generated: covering-code-2-14-5.svg
+    alt_text: "Binary code of 12 words of length 14, every word of length 14 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-14-6:
+  image:
+    generated: covering-code-2-14-6.svg
+    alt_text: "Binary code of 4 words of length 14, every word of length 14 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-15-5:
+  image:
+    generated: covering-code-2-15-5.svg
+    alt_text: "Binary code of 16 words of length 15, every word of length 15 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-16-4:
+  image:
+    generated: covering-code-2-16-4.svg
+    alt_text: "Binary code of 64 words of length 16, every word of length 16 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-16-6:
+  image:
+    generated: covering-code-2-16-6.svg
+    alt_text: "Binary code of 12 words of length 16, every word of length 16 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-16-7:
+  image:
+    generated: covering-code-2-16-7.svg
+    alt_text: "Binary code of 4 words of length 16, every word of length 16 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-17-6:
+  image:
+    generated: covering-code-2-17-6.svg
+    alt_text: "Binary code of 16 words of length 17, every word of length 17 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-18-5:
+  image:
+    generated: covering-code-2-18-5.svg
+    alt_text: "Binary code of 64 words of length 18, every word of length 18 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-18-7:
+  image:
+    generated: covering-code-2-18-7.svg
+    alt_text: "Binary code of 12 words of length 18, every word of length 18 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-18-8:
+  image:
+    generated: covering-code-2-18-8.svg
+    alt_text: "Binary code of 4 words of length 18, every word of length 18 within 8 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-19-7:
+  image:
+    generated: covering-code-2-19-7.svg
+    alt_text: "Binary code of 16 words of length 19, every word of length 19 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-20-6:
+  image:
+    generated: covering-code-2-20-6.svg
+    alt_text: "Binary code of 64 words of length 20, every word of length 20 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-20-9:
+  image:
+    generated: covering-code-2-20-9.svg
+    alt_text: "Binary code of 4 words of length 20, every word of length 20 within 9 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-22-7:
+  image:
+    generated: covering-code-2-22-7.svg
+    alt_text: "Binary code of 64 words of length 22, every word of length 22 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-2-22-10:
+  image:
+    generated: covering-code-2-22-10.svg
+    alt_text: "Binary code of 4 words of length 22, every word of length 22 within 10 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-3-1:
+  image:
+    generated: covering-code-4-3-1.svg
+    alt_text: "Quaternary code of 8 words of length 3, every word of length 3 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-4-1:
+  image:
+    generated: covering-code-4-4-1.svg
+    alt_text: "Quaternary code of 24 words of length 4, every word of length 4 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-4-2:
+  image:
+    generated: covering-code-4-4-2.svg
+    alt_text: "Quaternary code of 7 words of length 4, every word of length 4 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-5-1:
+  image:
+    generated: covering-code-4-5-1.svg
+    alt_text: "Quaternary code of 64 words of length 5, every word of length 5 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-5-2:
+  image:
+    generated: covering-code-4-5-2.svg
+    alt_text: "Quaternary code of 16 words of length 5, every word of length 5 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-6-1:
+  image:
+    generated: covering-code-4-6-1.svg
+    alt_text: "Quaternary code of 256 words of length 6, every word of length 6 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-6-2:
+  image:
+    generated: covering-code-4-6-2.svg
+    alt_text: "Quaternary code of 52 words of length 6, every word of length 6 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-7-3:
+  image:
+    generated: covering-code-4-7-3.svg
+    alt_text: "Quaternary code of 32 words of length 7, every word of length 7 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-8-5:
+  image:
+    generated: covering-code-4-8-5.svg
+    alt_text: "Quaternary code of 8 words of length 8, every word of length 8 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-9-4:
+  image:
+    generated: covering-code-4-9-4.svg
+    alt_text: "Quaternary code of 64 words of length 9, every word of length 9 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-9-5:
+  image:
+    generated: covering-code-4-9-5.svg
+    alt_text: "Quaternary code of 16 words of length 9, every word of length 9 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-10-6:
+  image:
+    generated: covering-code-4-10-6.svg
+    alt_text: "Quaternary code of 16 words of length 10, every word of length 10 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-4-11-5:
+  image:
+    generated: covering-code-4-11-5.svg
+    alt_text: "Quaternary code of 128 words of length 11, every word of length 11 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-3-1:
+  image:
+    generated: covering-code-5-3-1.svg
+    alt_text: "Quinary code of 13 words of length 3, every word of length 3 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-4-2:
+  image:
+    generated: covering-code-5-4-2.svg
+    alt_text: "Quinary code of 11 words of length 4, every word of length 4 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-5-1:
+  image:
+    generated: covering-code-5-5-1.svg
+    alt_text: "Quinary code of 184 words of length 5, every word of length 5 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-5-2:
+  image:
+    generated: covering-code-5-5-2.svg
+    alt_text: "Quinary code of 35 words of length 5, every word of length 5 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-5-3:
+  image:
+    generated: covering-code-5-5-3.svg
+    alt_text: "Quinary code of 9 words of length 5, every word of length 5 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-6-2:
+  image:
+    generated: covering-code-5-6-2.svg
+    alt_text: "Quinary code of 125 words of length 6, every word of length 6 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-6-3:
+  image:
+    generated: covering-code-5-6-3.svg
+    alt_text: "Quinary code of 25 words of length 6, every word of length 6 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+covering-code-5-7-3:
+  image:
+    generated: covering-code-5-7-3.svg
+    alt_text: "Quinary code of 100 words of length 7, every word of length 7 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
 
 binary-nonoverlapping-code-3:
   image:

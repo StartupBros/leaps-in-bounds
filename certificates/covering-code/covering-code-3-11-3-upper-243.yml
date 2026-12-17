@@ -1,0 +1,16 @@
+constant: covering-code-3-11-3
+bound: upper
+value: 243
+kind: witness
+witness:
+  format: codewords
+  data: '00000000000'
+  linear:
+  - '11021010000'
+  - '12202101000'
+  - '21020200100'
+  - '00012000010'
+  - '21201200001'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: A linear [11, 5] code. Its parity-check matrix was found by simulated annealing, run by Claude Opus 5.5.

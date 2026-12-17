@@ -1,0 +1,26 @@
+constant: covering-code-4-10-6
+bound: upper
+value: 16
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000000
+    0111111111
+    0222222222
+    0333333333
+    1000000000
+    1111111111
+    1222222222
+    1333333333
+    2000000000
+    2111111111
+    2222222222
+    2333333333
+    3000000000
+    3111111111
+    3222222222
+    3333333333
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K4(9,6) <= 4: the 4 constant words of length 9; and all of GF(4) (a free coordinate). Combined by Claude Opus 5.5.'

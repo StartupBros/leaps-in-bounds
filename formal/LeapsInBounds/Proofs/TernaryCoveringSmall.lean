@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Tactic
 
@@ -12,7 +12,7 @@ combined with any third column to disagree with every row at least twice. -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringSmall
 
-open Finset TernaryCoveringCode
+open Finset CoveringCode
 
 private abbrev Row := Fin 5
 private abbrev Symbol := Fin 3
@@ -201,7 +201,7 @@ private theorem select_pairs {ι : Type*} [DecidableEq ι] (cols : ι → Column
 `2m` from all five. At least six centers are therefore needed at radius
 `2m-1` whenever `m ≥ 2`. -/
 public theorem lower_three_mul {n : ℕ} (m : ℕ) (hm : 2 ≤ m) (hn : 3*m ≤ n) :
-    LowerBound n (2*m-1) 6 := by
+    LowerBound 3 n (2*m-1) 6 := by
   classical
   intro C hC
   by_contra! hsmall
@@ -238,10 +238,10 @@ public theorem lower_three_mul {n : ℕ} (m : ℕ) (hm : 2 ≤ m) (hn : 3*m ≤ 
   rw [eval] at far
   omega
 
-public theorem lower_6_3 : LowerBound 6 3 6 := lower_three_mul 2 (by decide) (by decide)
-public theorem lower_9_5 : LowerBound 9 5 6 := lower_three_mul 3 (by decide) (by decide)
-public theorem lower_12_7 : LowerBound 12 7 6 := lower_three_mul 4 (by decide) (by decide)
+public theorem lower_6_3 : LowerBound 3 6 3 6 := lower_three_mul 2 (by decide) (by decide)
+public theorem lower_9_5 : LowerBound 3 9 5 6 := lower_three_mul 3 (by decide) (by decide)
+public theorem lower_12_7 : LowerBound 3 12 7 6 := lower_three_mul 4 (by decide) (by decide)
 
-public theorem lower_13_7 : LowerBound 13 7 6 := lower_three_mul 4 (by decide) (by decide)
+public theorem lower_13_7 : LowerBound 3 13 7 6 := lower_three_mul 4 (by decide) (by decide)
 
 end LeapsInBounds.Proofs.TernaryCoveringSmall

@@ -1,0 +1,13 @@
+constant: covering-code-3-5-2
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringSlice
+  theorem: LeapsInBounds.Proofs.TernaryCoveringSlice.lower_5_2
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Formalized with OpenAI Codex. Among five centers, at most one starts
+  with the least frequent symbol. In that slice at most 33 + 4 * 9 = 69
+  of the 81 tails can be covered. This certifies an intermediate lower bound.

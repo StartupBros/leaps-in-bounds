@@ -1,0 +1,13 @@
+constant: covering-code-3-6-3
+bound: lower
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringSmall
+  theorem: LeapsInBounds.Proofs.TernaryCoveringSmall.lower_6_3
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Formalized with OpenAI Codex. For any five centers, group coordinates
+  into triples using the singleton and pair classes in each column.
+  A word can disagree with every center at least twice per triple.

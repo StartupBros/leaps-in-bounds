@@ -1,0 +1,20 @@
+constant: covering-code-3-13-2
+bound: lower
+value: 5063
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringThirteenTwo
+  theorem: LeapsInBounds.Proofs.TernaryCoveringThirteenTwo.lower_13_2
+submitted_by: cyanseek
+date: 2026-12-15
+notes: >-
+  Found and formalized with OpenAI Codex. We looked for a second
+  congruence in the neighbour-excess argument of van Wee and
+  Chen–Honkala. Writing h_i for the number of centres at distance i,
+  applying the adjacency operator minus the identity to
+  h_3 + 2 h_2 + 10 (h_0 + h_1) - 10 gives a fixed residue modulo
+  four at distance two from the code. Around an isolated centre,
+  grouping the 26 neighbours into thirteen pairs gives a weighted
+  counting argument on two-coordinate faces. The low-cost exceptions
+  form a matching on each face. Centres with a partner within distance
+  three are accounted for separately by the original excess.

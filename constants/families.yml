@@ -726,21 +726,22 @@ binary-code:
   parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
   added_by: daniel-munro
 
-ternary-covering-code:
-  name: "Ternary covering codes"
-  description: "$K_3(n,R)$ is the fewest words of length $n$ over the alphabet $\\{0,1,2\\}$ such that every word of length $n$ differs from one of them in at most $R$ coordinates: a ternary code of covering radius $R$. The case $R = 1$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments and exhaustive search. The table follows Kéri's, for $n \\le 14$, leaving out the trivial cells: $K_3(n,R) = 1$ when $R \\ge n$, and $K_3(n,R) = 3$, from the three constant words, when $\\lfloor 2n/3 \\rfloor \\le R < n$."
+covering-code:
+  name: "Covering codes"
+  description: "$K_q(n,R)$ is the fewest words of length $n$ over an alphabet of $q$ symbols such that every word of length $n$ differs from one of them in at most $R$ coordinates: a $q$-ary code of covering radius $R$. The binary case $K_2(n,1)$ is the domination number of the hypercube, and the ternary case $K_3(n,1)$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments, semidefinite programming and exhaustive search. The table covers $q = 2$ to $5$ for $q^n \\le 3^{14}$, so lengths $n \\le 22$, $14$, $11$ and $9$, following Kéri's tables, and leaves out the trivial cells: $K_q(n,R) = 1$ when $R \\ge n$, and $K_q(n,R) = q$, from the $q$ constant words, when $n - \\lceil n/q \\rceil \\le R < n$."
   external_ids:
     msc: 94B75
     wikipedia_en: Covering_code
   display_type: grid
-  display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-  display_columns: [1, 2, 3, 4, 5, 6, 7, 8]
-  representative_image: ternary-covering-code-4-1
-  id_template: "ternary-covering-code-{n}-{R}"
-  name_template: "Ternary covering codes $K_3({n},{R})$"
-  description_template: "The fewest ternary words of length ${n}$ such that every ternary word of length ${n}$ is within Hamming distance ${R}$ of one of them."
-  parameters: [n, R]
-  parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
+  display_rows: [[2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [2, 15], [2, 16], [2, 17], [2, 18], [2, 19], [2, 20], [2, 21], [2, 22], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14], [4, 3], [4, 4], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [4, 11], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9]]
+  display_row_label: "({q}, {n})"
+  display_columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  representative_image: covering-code-3-4-1
+  id_template: "covering-code-{q}-{n}-{R}"
+  name_template: "Covering codes $K_{{{q}}}({n},{R})$"
+  description_template: "The fewest words of length ${n}$ over ${q}$ symbols such that every word of length ${n}$ over ${q}$ symbols is within Hamming distance ${R}$ of one of them."
+  parameters: [q, n, R]
+  parameter_values: [[2, [4, 22], 1], [2, [6, 22], 2], [2, [8, 22], 3], [2, [10, 22], 4], [2, [12, 22], 5], [2, [14, 22], 6], [2, [16, 22], 7], [2, [18, 22], 8], [2, [20, 22], 9], [2, 22, 10], [3, [3, 14], 1], [3, [5, 14], 2], [3, [6, 14], 3], [3, [8, 14], 4], [3, [9, 14], 5], [3, [11, 14], 6], [3, [12, 14], 7], [3, 14, 8], [4, [3, 11], 1], [4, [4, 11], 2], [4, [6, 11], 3], [4, [7, 11], 4], [4, [8, 11], 5], [4, [10, 11], 6], [4, 11, 7], [5, [3, 9], 1], [5, [4, 9], 2], [5, [5, 9], 3], [5, [7, 9], 4], [5, [8, 9], 5], [5, 9, 6]]
   added_by: daniel-munro
 
 binary-nonoverlapping-code:

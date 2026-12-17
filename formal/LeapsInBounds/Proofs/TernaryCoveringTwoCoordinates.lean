@@ -8,7 +8,7 @@ import Mathlib.Tactic
 
 namespace LeapsInBounds.Proofs.TernaryCoveringTwoCoordinates
 
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 
 @[expose] public section
 
@@ -81,7 +81,7 @@ covering with at most 53 centers, each second-coordinate symbol occurs at
 least 17 and at most 19 times. Choose a first-coordinate symbol occurring
 at most 17 times. Within that row a cell has at most five centers, giving
 only 725 available words for a slice of size 729. -/
-theorem lower_8_2 : LowerBound 8 2 54 := by
+theorem lower_8_2 : LowerBound 3 8 2 54 := by
   intro C hc
   by_contra! hsmall
   have proj (a b : Symbol) :

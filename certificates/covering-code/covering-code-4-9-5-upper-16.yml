@@ -1,0 +1,26 @@
+constant: covering-code-4-9-5
+bound: upper
+value: 16
+kind: witness
+witness:
+  format: codewords
+  data: |
+    230010300
+    101333001
+    322121202
+    013202103
+    101231110
+    230112211
+    013300012
+    322023313
+    322322020
+    013001321
+    230213122
+    101130223
+    013103230
+    322220131
+    101032332
+    230311033
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by the matrix method: linear [9, 2] code over GF(4) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 5 columns of a coset), run by Claude Opus 5.5. The code is listed word by word, as the checker takes linear codes only over prime fields.'

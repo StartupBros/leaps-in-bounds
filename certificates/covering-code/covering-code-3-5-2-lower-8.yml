@@ -1,0 +1,15 @@
+constant: covering-code-3-5-2
+bound: lower
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringFiveTwo
+  theorem: LeapsInBounds.Proofs.TernaryCoveringFiveTwo.lower
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Formalized with OpenAI Codex. The lower bound is due to Östergård and
+  Hämäläinen (1993). A prefix of any hypothetical seven-word covering
+  must leave enough Hamming-ball volume in its remaining coordinates.
+  Eight two-coordinate prefix patterns survive up to symmetry. The Lean
+  kernel checks that none can extend to a five-coordinate covering.

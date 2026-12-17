@@ -1,0 +1,40 @@
+constant: covering-code-5-8-1
+bound: upper
+value: 15625
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000
+    01000000
+    02000000
+    03000000
+    04000000
+    10000000
+    11000000
+    12000000
+    13000000
+    14000000
+    20000000
+    21000000
+    22000000
+    23000000
+    24000000
+    30000000
+    31000000
+    32000000
+    33000000
+    34000000
+    40000000
+    41000000
+    42000000
+    43000000
+    44000000
+  linear:
+  - '00441000'
+  - '00340100'
+  - '00240010'
+  - '00140001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K5(6,1) <= 625: The Hamming code over GF(5) of length 6, a linear [6, 4] code; and all of GF(5)^2 (free coordinates). Combined by Claude Opus 5.5.'

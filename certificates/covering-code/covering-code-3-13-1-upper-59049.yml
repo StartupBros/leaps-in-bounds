@@ -1,0 +1,21 @@
+constant: covering-code-3-13-1
+bound: upper
+value: 59049
+kind: witness
+witness:
+  format: codewords
+  data: '0000000000000'
+  linear:
+  - '2210000000000'
+  - '1201000000000'
+  - '2000210000000'
+  - '1000201000000'
+  - '0200200100000'
+  - '2200200010000'
+  - '1200200001000'
+  - '0100200000100'
+  - '2100200000010'
+  - '1100200000001'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The ternary Hamming code of length 13, a linear [13, 10, 3] code with parity-check matrix whose columns are the 13 points of the projective plane over GF(3): a perfect code.'

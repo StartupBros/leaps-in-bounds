@@ -1,0 +1,16 @@
+constant: covering-code-3-8-1
+bound: lower
+value: 406
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringEightMatches
+  theorem: LeapsInBounds.Proofs.TernaryCoveringEightMatches.lower_8_1
+submitted_by: cyanseek
+date: 2026-12-15
+notes: >-
+  Found and formalized with OpenAI Codex. A search over four-face
+  configurations suggested how to strengthen the projection-loss
+  method for seven matches. A counting proof gives 405, with equality
+  forcing multiplicity at most three everywhere. An integer quadratic
+  inequality for the ball operator rules this out. No enumeration
+  certificate, semidefinite solver or floating-point result is needed.

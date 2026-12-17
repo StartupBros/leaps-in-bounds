@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import all LeapsInBounds.Proofs.TernaryCoveringExcess
 import all LeapsInBounds.Proofs.TernaryCoveringVanWee
 import Mathlib.Tactic
@@ -30,7 +30,7 @@ gives 156 M ≤ 96 S + 2 E for a covering of size M.
 -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringThirteenTwo
-open Finset TernaryCoveringShellCG TernaryCoveringCode TernaryCoveringExcess
+open Finset TernaryCoveringShellCG CoveringCode TernaryCoveringExcess
 
 /-! ## Two convolutions on the ternary cube -/
 
@@ -992,7 +992,7 @@ private theorem total_price {C : Code} (cov : IsCovering 2 C) :
   exact lower.trans (by linarith only [upper])
 
 /-- A radius-two covering of the ternary 13-cube needs at least 5063 words. -/
-public theorem lower_13_2 : LowerBound 13 2 5063 := by
+public theorem lower_13_2 : LowerBound 3 13 2 5063 := by
   intro C cov
   have le := total_price cov
   obtain ⟨u,v⟩ := total_slack C

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 K₃(13,3) ≥ 611 (Habsieger, 1996). We use the radius-three capacities of
 the remaining ten coordinates and the 27-point obstruction for radius one. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringHigherRadius
-open Finset TernaryCoveringCode TernaryCoveringSphere TernaryCoveringHabsieger
+open Finset CoveringCode TernaryCoveringSphere TernaryCoveringHabsieger
 private abbrev P := Fin 3 × Fin 3 × Fin 3
 private def byShell (a : Fin 4 → ℕ) (x y : P) :=
   a (Fin.ofNat 4 (prefixDistance x y))
@@ -31,7 +31,7 @@ private theorem twenty_two (N : P → ℕ) (small : ∑ x, N x ≤ 610)
 
 /-- After removing 22 centers per triple, at most 16 units remain. Every
 unoccupied triple must receive at least six units from its neighbors. -/
-public theorem lower_13_3 : LowerBound 13 3 611 := by
+public theorem lower_13_3 : LowerBound 3 13 3 611 := by
   intro C hc
   by_contra! hsmall
   obtain ⟨N,card,capacity⟩ := three_coordinate_ball_counts (k := 10) (R := 3) C hc

@@ -17,7 +17,7 @@ public section
 
 namespace LeapsInBounds.Proofs.FootballFibers
 
-open Finset LeapsInBounds.TernaryCoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere
+open Finset LeapsInBounds.CoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere
 
 abbrev Word (n : Nat) := Fin n → Fin 3
 

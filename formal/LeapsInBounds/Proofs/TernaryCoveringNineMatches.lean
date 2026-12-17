@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -931,7 +931,7 @@ private theorem fresh_bound (C : Finset W) {J : Finset I} (x : W) {i : I}
 /-- A point not covered internally must come from changing one of the
 six fixed coordinates. Its projection is then a fresh point. -/
 private theorem fresh_cover {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
+    (cov : CoveringCode.IsCovering 1 C) (J : Finset I) (x : W) :
     (tile J x).image some ⊆ (oldPoints C J x).image some ∪
       (univ \ J).biUnion (fresh C J x) := by
   intro p hp
@@ -974,7 +974,7 @@ private theorem fixed_directions {J : Finset I} (hJ : J.card = 3) :
   simp [I]
 
 private theorem projected_sum {C : Finset W}
-    (cov : TernaryCoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
+    (cov : CoveringCode.IsCovering 1 C) {J : Finset I} (hJ : J.card = 3)
     (x : W) (hm : (sectionCode C J x).card ≤ 1) :
     27 ≤ (∑ i ∈ univ \ J, (projected C J x i).card) + (sectionCode C J x).card := by
   have hb := (card_le_card (fresh_cover cov J x)).trans (card_union_le _ _)
@@ -1004,7 +1004,7 @@ private theorem score_eq (S : Finset W) (i : I) :
   unfold charge loss
   split_ifs <;> norm_num
 
-private theorem charge_sum {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C)
+private theorem charge_sum {C : Finset W} (cov : CoveringCode.IsCovering 1 C)
     {J : Finset I} (hJ : J.card = 3) (x : W) :
     0 ≤ ∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i) := by
   have e : (∑ i ∈ univ \ J, charge (sectionCode C (insert i J) x) i (x i)) =
@@ -1075,7 +1075,7 @@ private theorem reindex (f : Finset I → I → ℤ) :
   · rintro ⟨F, i⟩ ht
     simp only [insert_erase (mem_sigma.mp ht).2]
 
-private theorem scores_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCovering 1 C) :
+private theorem scores_nonneg {C : Finset W} (cov : CoveringCode.IsCovering 1 C) :
     0 ≤ ∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i := by
   have h : (∑ F ∈ directions 4, ∑ x : W, ∑ i ∈ F, score (sectionCode C F x) i) =
       ∑ F ∈ directions 4, ∑ i ∈ F, ∑ x : W, score (sectionCode C F x) i := by
@@ -1089,7 +1089,7 @@ private theorem scores_nonneg {C : Finset W} (cov : TernaryCoveringCode.IsCoveri
     exact sum_congr rfl fun _ _ => score_sum C (mem_insert_self _ _)
   rw [hs, sum_comm]
   exact mul_nonneg (by decide) (sum_nonneg fun x _ => charge_sum cov (mem_directions.mp hJ) x)
-public theorem lower_9_1 : LeapsInBounds.TernaryCoveringCode.LowerBound 9 1 1070 := by
+public theorem lower_9_1 : LeapsInBounds.CoveringCode.LowerBound 3 9 1 1070 := by
   intro C cov
   have hu : 0 ≤ ∑ F ∈ directions 4, ∑ x : W, (20 * ((sectionCode C F x).card : ℤ) - 88) :=
     (scores_nonneg cov).trans (sum_le_sum fun F hF =>

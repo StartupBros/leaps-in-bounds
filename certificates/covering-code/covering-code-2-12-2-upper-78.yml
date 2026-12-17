@@ -1,0 +1,51 @@
+constant: covering-code-2-12-2
+bound: upper
+value: 78
+kind: witness
+witness:
+  format: codewords
+  data: |
+    111010011010
+    000100100000
+    011101001010
+    110110001000
+    011010110100
+    100010100110
+    110100110010
+    111011001100
+    001011011110
+    001001100100
+    101011110010
+    010000101110
+    010000011100
+    001010101000
+    000101110110
+    011100111100
+    001100010000
+    011111110000
+    000110111010
+    010011010000
+    011110000110
+    110111011010
+    110011111100
+    101101111000
+    101111000010
+    101000111110
+    011001111010
+    000000000010
+    111000100000
+    111111101110
+    010011100010
+    101110110100
+    110101000100
+    111001010110
+    100001011000
+    100010010100
+    101100001110
+    000111001100
+    100001101010
+  linear:
+  - '110111111101'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'Found by the matrix method: a union of 39 cosets of a linear [12, 1] code over GF(2) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 2 columns of a coset), run by Claude Opus 5.5.'

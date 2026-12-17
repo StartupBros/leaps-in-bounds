@@ -1,0 +1,15 @@
+constant: covering-code-3-14-2
+bound: lower
+value: 12186
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringShellBounds
+  theorem: LeapsInBounds.Proofs.TernaryCoveringShellBounds.lower_14_2
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  OpenAI Codex found the nonnegative shell weights 6, 1, 2, 3 and the
+  rounding divisor 15 while checking higher-radius inequalities. Applying
+  the registry's existing ternary shell-convolution lemma improves its Lean
+  lower bound from 12176 to 12186. This is intermediate evidence below the
+  literature values 12193, 12204 and 12323 listed for this constant.

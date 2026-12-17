@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Ring
@@ -28,7 +28,7 @@ alphabet. That library is Copyright (c) 2026, Andreas Florath, under the BSD
 
 namespace LeapsInBounds.Proofs.TernaryCoveringSphere
 
-open LeapsInBounds.TernaryCoveringCode Finset
+open LeapsInBounds.CoveringCode Finset
 
 /-- The number of ternary words within distance `R` of a given word of length
 `n`: `∑_{i ≤ R} C(n, i) 2^i`. -/
@@ -162,7 +162,7 @@ theorem sphere_covering {n R : ℕ} (C : Finset (Fin n → Fin 3)) (hC : IsCover
 
 /-- `K₃(n, R) ≥ k` whenever `(k - 1) · V(n, R) < 3ⁿ`. -/
 theorem lowerBound_of_volume {n R k : ℕ} (h : (k - 1) * volume n R < 3 ^ n) :
-    LowerBound n R k := by
+    LowerBound 3 n R k := by
   intro C hC
   have := sphere_covering C hC
   by_contra hk
@@ -170,12 +170,12 @@ theorem lowerBound_of_volume {n R k : ℕ} (h : (k - 1) * volume n R < 3 ^ n) :
   omega
 
 /-- `K₃(4, 1) ≥ 9`. -/
-theorem lower_4_1 : LowerBound 4 1 9 := lowerBound_of_volume (by decide)
+theorem lower_4_1 : LowerBound 3 4 1 9 := lowerBound_of_volume (by decide)
 
 /-- `K₃(13, 1) ≥ 59049`. -/
-theorem lower_13_1 : LowerBound 13 1 59049 := lowerBound_of_volume (by decide)
+theorem lower_13_1 : LowerBound 3 13 1 59049 := lowerBound_of_volume (by decide)
 
 /-- `K₃(11, 2) ≥ 729`. -/
-theorem lower_11_2 : LowerBound 11 2 729 := lowerBound_of_volume (by decide)
+theorem lower_11_2 : LowerBound 3 11 2 729 := lowerBound_of_volume (by decide)
 
 end LeapsInBounds.Proofs.TernaryCoveringSphere

@@ -1,0 +1,13 @@
+constant: covering-code-3-8-4
+bound: upper
+value: 9
+kind: witness
+witness:
+  format: codewords
+  data: '00000000'
+  linear:
+  - '11110000'
+  - '00001111'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The direct sum of two repetition codes of length 4, each of covering radius 2: a linear [8, 2] code.'

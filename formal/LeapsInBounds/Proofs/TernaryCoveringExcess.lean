@@ -8,7 +8,7 @@ L. Habsieger, *Some new lower bounds for ternary covering codes* (1996),
 Theorems 9 and 11. Shell intersection numbers come from the registry's existing
 ternary Hamming scheme. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringExcess
-open Finset TernaryCoveringShellCG TernaryCoveringCode
+open Finset TernaryCoveringShellCG CoveringCode
 private abbrev W := Word3
 private def K {n : ℕ} (r : ℕ) (x y : W n) : ℤ := if hammingDist x y = r then 1 else 0
 private def sh {n : ℕ} (r : ℕ) (f : W n → ℤ) (x : W n) : ℤ := ∑ y, K r x y * f y
@@ -267,14 +267,14 @@ public theorem habsieger_multiple_three {n : ℕ} (hn : 3 ≤ n) (hm : 3 ∣ n)
   exact count_excess hn (rows_all n) (k:ℤ) (by exact_mod_cast hk) v₁ v₂ C hc
 
 /-- Habsieger's lower bound of 1060 for nine ternary coordinates and radius one. -/
-public theorem lower_9_1 : LowerBound 9 1 1060 := by
+public theorem lower_9_1 : LowerBound 3 9 1 1060 := by
   intro C hc
   have h := habsieger_multiple_three (n := 9) (by decide) (by decide) C hc
   norm_num at h
   omega
 
 /-- The twelve-coordinate specialization of the same ternary excess bound. -/
-public theorem lower_12_1 : LowerBound 12 1 21531 := by
+public theorem lower_12_1 : LowerBound 3 12 1 21531 := by
   intro C hc
   have h := habsieger_multiple_three (n := 12) (by decide) (by decide) C hc
   norm_num at h
@@ -355,7 +355,7 @@ public theorem habsieger_two_mod_three {n : ℕ} (hm : n % 3 = 2)
 
 /-- At eight coordinates the trivial upper bound on the number of isolated
 centers suffices to obtain Habsieger's historical lower bound of 397. -/
-public theorem lower_8_1 : LowerBound 8 1 397 := by
+public theorem lower_8_1 : LowerBound 3 8 1 397 := by
   classical
   intro C hc
   have h := habsieger_two_mod_three (n := 8) (by decide) C hc
@@ -516,7 +516,7 @@ private theorem isolated_ratio {n : ℕ} (hm : n % 3 = 2) (C : Finset (Word3 n))
 
 /-- At eleven coordinates the spectral packing bound permits at most 7029
 isolated centers, giving the historical covering lower bound of 7822. -/
-public theorem lower_11_1 : LowerBound 11 1 7822 := by
+public theorem lower_11_1 : LowerBound 3 11 1 7822 := by
   intro C hc
   have p := isolated_ratio (n := 11) (by decide) C
   have h := habsieger_two_mod_three (n := 11) (by decide) C hc
@@ -525,7 +525,7 @@ public theorem lower_11_1 : LowerBound 11 1 7822 := by
 
 /-- The distance-three packing bound allows at most 153527 isolated centers
 at length fourteen. Substitution gives Habsieger's bound of 166526. -/
-public theorem lower_14_1 : LowerBound 14 1 166526 := by
+public theorem lower_14_1 : LowerBound 3 14 1 166526 := by
   intro C hc
   have p := isolated_ratio (n := 14) (by decide) C
   have h := habsieger_two_mod_three (n := 14) (by decide) C hc

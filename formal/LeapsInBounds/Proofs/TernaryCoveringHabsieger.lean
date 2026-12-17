@@ -7,7 +7,7 @@ import Mathlib.Tactic
 problem (1996). We use the integer multiplicities of the 27 projected
 prefixes and nonnegative linear combinations of their covering inequalities. -/
 namespace LeapsInBounds.Proofs.TernaryCoveringHabsieger
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 private abbrev F := Fin 3
 private abbrev P := F × F × F
 private abbrev W (n : ℕ) := Fin n → F
@@ -335,7 +335,7 @@ public theorem no_small_residual_cover (d : (Fin 3 × Fin 3 × Fin 3) → ℕ)
   impossible d ⟨small,covered⟩
 
 /-- Laurent Habsieger's 1996 lower bound for seven ternary matches. -/
-public theorem lower_7_1 : LowerBound 7 1 153 := by
+public theorem lower_7_1 : LowerBound 3 7 1 153 := by
   intro C hC
   by_contra! h
   have projections (x : P) : 81 ≤ score 9 (counts C) x :=

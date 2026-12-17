@@ -1,0 +1,18 @@
+constant: covering-code-3-14-4
+bound: upper
+value: 729
+kind: witness
+witness:
+  format: codewords
+  data: '00000000000000'
+  linear:
+  - '00000001221102'
+  - '00000010210212'
+  - '00000100212120'
+  - '00001000222011'
+  - '00010000011111'
+  - '11100000102112'
+submitted_by: daniel-munro
+date: 2026-12-04
+source: ostergard-hamalainen-1993
+notes: 'The construction of Theorem 13 of Östergård and Hämäläinen (1997), due to Honkala, with the repetition code {0000, 1111, 2222} of covering radius 2 as code A: its words punctured in the first coordinate, aaa, paired with the words of the ternary Golay code (generator matrix as printed in that paper) whose coordinates sum to a mod 3, the paper''s (3, 2)-subnormal partition. This is the linear [14, 6] code {(a, a, a, c) : c in the Golay code, sum(c) = a mod 3}. The bound itself is credited to Östergård (1991, 1992), which wasn''t read; Claude Opus 5.5 applied the theorem to this pair of codes and checked the result.'

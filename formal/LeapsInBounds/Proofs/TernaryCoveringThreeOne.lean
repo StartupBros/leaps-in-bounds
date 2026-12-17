@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 public import LeapsInBounds.Proofs.TernaryCoveringSphere
 import Mathlib.Tactic.FinCases
 import Mathlib.Combinatorics.Pigeonhole
@@ -22,7 +22,7 @@ public section
 
 namespace LeapsInBounds.Proofs.TernaryCoveringThreeOne
 
-open LeapsInBounds.TernaryCoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere Finset
+open LeapsInBounds.CoveringCode LeapsInBounds.Proofs.TernaryCoveringSphere Finset
 
 lemma dist_le_one {x y : Fin 3 → Fin 3} (j : Fin 3) (h : ∀ i, i ≠ j → x i = y i) :
     hammingDist x y ≤ 1 := by
@@ -74,7 +74,7 @@ lemma card_ball_one (a : Fin 3 → Fin 3) : (ball a 1).card = 7 := by
   rw [card_ball]; decide
 
 /-- `K₃(3, 1) ≥ 5`. -/
-theorem lower : LowerBound 3 1 5 := by
+theorem lower : LowerBound 3 3 1 5 := by
   intro C hC
   by_contra hlt
   have hsphere := sphere_covering C hC

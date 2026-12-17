@@ -11,7 +11,7 @@ needs more matches than there are remaining columns is omitted. The number
 of rows and the number of match tiers are parameters of the verifier. -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringGame
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 
 private abbrev Digit := Fin 3
 variable {M : ℕ}
@@ -1274,7 +1274,7 @@ private theorem minimum_profile {b t : ℕ} (hb₁ : 1 ≤ b) (ht : b+1 ≤ t) (
   exact ⟨m,by omega,hv,fun i => Fin.tail (g i),need,hn,fun k a => hbg k.succ a,hct,hprof⟩
 
 private theorem lower_of_game {b n R M : ℕ} (hn : R+(b+1) ≤ n)
-    (hno : ∀ f : Family M n, Covers f (fun _ => b+1) → False) : LowerBound n R (M+1) := by
+    (hno : ∀ f : Family M n, Covers f (fun _ => b+1) → False) : LowerBound 3 n R (M+1) := by
   classical
   intro C hC
   by_contra! hsmall
@@ -1297,7 +1297,7 @@ private theorem lower_of_game {b n R M : ℕ} (hn : R+(b+1) ≤ n)
   exact ⟨i,by simpa [hi] using (show hammingDist w c + (b+1) ≤ n by omega)⟩
 
 /-- The historical lower bound for ternary length 10 and radius 4, from Haas et al., Table 1. -/
-public theorem lower_10_4 : LowerBound 10 4 17 := by
+public theorem lower_10_4 : LowerBound 3 10 4 17 := by
   apply lower_of_game (b := 5) (M := 16) (by decide)
   intro f hc
   obtain ⟨m,hmax,hv,hr⟩ := minimum_profile (b := 5) (t := 9) (by decide) (by decide) f hc
@@ -1316,7 +1316,7 @@ public theorem lower_10_4 : LowerBound 10 4 17 := by
     exact excluded_10_5 (H ▸ hr)
 
 /-- The historical lower bound for ternary length 11 and radius 5, from Haas et al., Table 1. -/
-public theorem lower_11_5 : LowerBound 11 5 11 := by
+public theorem lower_11_5 : LowerBound 3 11 5 11 := by
   apply lower_of_game (b := 5) (M := 10) (by decide)
   intro f hc
   obtain ⟨m,hmax,hv,hr⟩ := minimum_profile (b := 5) (t := 10) (by decide) (by decide) f hc
@@ -1335,7 +1335,7 @@ public theorem lower_11_5 : LowerBound 11 5 11 := by
     exact excluded_11_3 (H ▸ hr)
 
 /-- The historical lower bound for ternary length 13 and radius 6, from Haas et al., Table 1. -/
-public theorem lower_13_6 : LowerBound 13 6 13 := by
+public theorem lower_13_6 : LowerBound 3 13 6 13 := by
   apply lower_of_game (b := 6) (M := 12) (by decide)
   intro f hc
   obtain ⟨m,hmax,hv,hr⟩ := minimum_profile (b := 6) (t := 12) (by decide) (by decide) f hc

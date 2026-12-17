@@ -1,0 +1,11 @@
+constant: covering-code-3-13-1
+bound: lower
+value: 59049
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringSphere
+  theorem: LeapsInBounds.Proofs.TernaryCoveringSphere.lower_13_1
+submitted_by: daniel-munro
+date: 2026-12-04
+source: florath-2026
+notes: 'The sphere-covering bound: each of the codewords covers a Hamming ball of 27 of the 3^13 words. The Lean proof, written by Claude Opus 5.5, follows the one in Florath''s CoveringCodes library.'

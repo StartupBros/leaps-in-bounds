@@ -1,6 +1,6 @@
 module
 
-public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.CoveringCode
 import all LeapsInBounds.Proofs.TernaryCoveringExcess
 import Mathlib.Tactic
 
@@ -28,7 +28,7 @@ The two applications at lengths twelve and fourteen are at the end.
 -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringNeighborCredit
-open Finset TernaryCoveringShellCG TernaryCoveringCode TernaryCoveringExcess
+open Finset TernaryCoveringShellCG CoveringCode TernaryCoveringExcess
 
 /-! ## Credit for excess at the first shell
 
@@ -803,14 +803,14 @@ public theorem neighboring_two_mod_three {n : ℕ} (hn : 12 ≤ n) (hm : n % 3 =
   linarith only [estimate hn h C hc]
 
 /-- Twelve ternary coordinates, radius one. -/
-public theorem neighboring_12_1 : LowerBound 12 1 21554 := by
+public theorem neighboring_12_1 : LowerBound 3 12 1 21554 := by
   intro C hc
   have h := neighboring_multiple_three (n := 12) (by decide) (by decide) C hc
   norm_num at h
   omega
 
 /-- Fourteen ternary coordinates, radius one. -/
-public theorem neighboring_14_1 : LowerBound 14 1 166611 := by
+public theorem neighboring_14_1 : LowerBound 3 14 1 166611 := by
   intro C hc
   have h := neighboring_two_mod_three (n := 14) (by decide) (by decide) C hc
   norm_num at h

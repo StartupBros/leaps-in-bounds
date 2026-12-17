@@ -1,0 +1,15 @@
+constant: covering-code-3-8-2
+bound: lower
+value: 54
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringTwoCoordinates
+  theorem: LeapsInBounds.Proofs.TernaryCoveringTwoCoordinates.lower_8_2
+submitted_by: Deldor14
+date: 2026-12-10
+notes: >-
+  Formalized with OpenAI Codex. This certifies the historical lower bound of
+  Blass and Litsyn (1998). Fixing two symbols gives a slice of 729 words.
+  With at most 53 centers, one can choose a row with at most 17 centers, a
+  column with at most 19, and an intersection with at most five. The total
+  volume available in this slice is at most 53 + 12*(17+19) + 48*5 = 725.

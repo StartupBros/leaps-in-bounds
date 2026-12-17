@@ -1,0 +1,13 @@
+constant: covering-code-3-11-6
+bound: upper
+value: 9
+kind: witness
+witness:
+  format: codewords
+  data: '00000000000'
+  linear:
+  - '10000000000'
+  - '01111111111'
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The direct sum of all of GF(3) (covering radius 0) and the repetition code of length 10 (covering radius 6): a linear [11, 2] code.'

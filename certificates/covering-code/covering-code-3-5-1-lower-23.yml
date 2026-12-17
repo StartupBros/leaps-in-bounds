@@ -1,0 +1,10 @@
+constant: covering-code-3-5-1
+bound: lower
+value: 23
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringShellCG
+  theorem: LeapsInBounds.Proofs.TernaryCoveringShellCG.lower_5_1
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+notes: 'The sphere-covering bound: each codeword covers at most V(5, 1) of the 3^5 words. Formalized in Lean 4 with AI assistance (Google DeepMind Antigravity).'

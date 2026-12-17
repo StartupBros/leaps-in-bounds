@@ -1,0 +1,16 @@
+constant: covering-code-3-10-1
+bound: lower
+value: 2859
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringParallelFaces
+  theorem: LeapsInBounds.Proofs.TernaryCoveringParallelFaces.lower_10_1
+submitted_by: cyanseek
+date: 2026-12-15
+notes: >-
+  Found and formalized with OpenAI Codex. Trying weights on holes
+  of three-faces suggested that sparse four-faces also need a
+  correction. Grouping them in parallel triples inside five-faces
+  yields a second counting inequality. The two estimates combine
+  to give 126 times the size of the code at least 494 times 729.
+  All cases are proved in Lean, including the six-profile calculation.

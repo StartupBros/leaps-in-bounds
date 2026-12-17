@@ -1,0 +1,26 @@
+constant: covering-code-2-17-1
+bound: upper
+value: 8192
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000000000
+    01000000000000000
+    10000000000000000
+    11000000000000000
+  linear:
+  - '00111000000000000'
+  - '00100110000000000'
+  - '00010101000000000'
+  - '00110100100000000'
+  - '00100000011000000'
+  - '00010000010100000'
+  - '00110000010010000'
+  - '00000100010001000'
+  - '00100100010000100'
+  - '00010100010000010'
+  - '00110100010000001'
+submitted_by: daniel-munro
+date: 2026-12-17
+notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K2(15,1) <= 2048: The binary Hamming code of length 15, a linear [15, 11] code; and all of GF(2)^2 (free coordinates). Combined by Claude Opus 5.5.'

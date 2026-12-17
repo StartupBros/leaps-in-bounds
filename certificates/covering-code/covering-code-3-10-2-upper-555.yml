@@ -1,0 +1,11 @@
+constant: covering-code-3-10-2
+bound: upper
+value: 555
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-3-10-2-upper-555.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: bertolo-ostergard-weakley-2004
+notes: 'Bertolo, Östergård and Weakley (2004), Example 3.5 and Appendix, a construction they credit to F. D''Agostino (1996). The 180 words of length 7 printed there as the orbits of four words under a group of order 288 (acting on the 21 pairs (coordinate, value), pair 3i + v being value v in coordinate i), with 00000 01, 11111 01 and 22222 01 added, cover all but three words with radius 1, and the printed partition of these 183 words, in lexicographic order, into classes C0, C1, C2 is the one used. The code is the union of C_i ⊕ B_i, where B_i = {(j, j + i, j + 2i) mod 3}, which leaves 54 words uncovered, plus the six words a a a a a 2 2 s for a in {0, 1, 2} and s in {000, 111}. The paper cites Östergård''s subnorm results for this step without giving the length-3 codes or the six extra words: these were found by Claude Opus 5.5, by trying the three translates of the repetition code as the B_i and searching pairs of suffixes for the extra words.'

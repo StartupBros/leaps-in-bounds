@@ -1,0 +1,10 @@
+constant: covering-code-3-14-8
+bound: lower
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TernaryCoveringShellCG
+  theorem: LeapsInBounds.Proofs.TernaryCoveringShellCG.lower_14_8
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+notes: 'The sphere-covering bound: each codeword covers at most V(14, 8) of the 3^14 words. Formalized in Lean 4 with AI assistance (Google DeepMind Antigravity).'

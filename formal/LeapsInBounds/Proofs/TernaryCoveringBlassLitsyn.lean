@@ -11,7 +11,7 @@ of eight prescribed words. Fixing one coordinate lowers the requirements
 for the rows that disagree with the chosen symbol. -/
 
 namespace LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn
-open Finset TernaryCoveringCode TernaryCoveringSphere
+open Finset CoveringCode TernaryCoveringSphere
 
 private abbrev Row := Fin 8
 private abbrev Digit := Fin 3
@@ -327,7 +327,7 @@ private theorem farE : Far 7 E := by
   simpa using farD
 
 /-- Blass and Litsyn's eight-row obstruction for radius three. -/
-public theorem lower_7_3 : LowerBound 7 3 9 := by
+public theorem lower_7_3 : LowerBound 3 7 3 9 := by
   classical
   intro S hS
   by_contra! hsmall
@@ -345,8 +345,8 @@ public theorem lower_7_3 : LowerBound 7 3 9 := by
 /-- Two extra ternary coordinates can increase the allowed covering radius by
 one while preserving any lower bound at most nine (Kéri and Östergård).
 Fewer than nine centers miss a pair of prefix symbols. -/
-public theorem lift_pair {n R m : ℕ} (hm : m ≤ 9) (lower : LowerBound n R m) :
-    LowerBound (n+2) (R+1) m := by
+public theorem lift_pair {n R m : ℕ} (hm : m ≤ 9) (lower : LowerBound 3 n R m) :
+    LowerBound 3 (n+2) (R+1) m := by
   intro S hS
   by_contra! hsmall
   let pref (c : Word (n+2)) := (c 0, Fin.tail c 0)
@@ -370,7 +370,7 @@ public theorem lift_pair {n R m : ℕ} (hm : m ≤ 9) (lower : LowerBound n R m)
     by_cases h : a = c 0 <;> by_cases k : b = Fin.tail c 0 <;> simp_all <;> omega
   exact (Nat.not_le_of_lt hsmall) ((lower _ cover).trans card_image_le)
 
-public theorem lower_9_4 : LowerBound 9 4 9 := lift_pair (by decide) lower_7_3
+public theorem lower_9_4 : LowerBound 3 9 4 9 := lift_pair (by decide) lower_7_3
 
 private def sectionSize {I : Type*} [Fintype I] (v : I → Digit) (a : Digit) :=
   (univ.filter fun i => v i = a).card
@@ -532,7 +532,7 @@ private theorem any_pair {I : Type*} [Fintype I] (c : I → Word 6)
 
 /-- Blass and Litsyn's four-coordinate slice count and the resulting column
 frequency obstruction for thirteen ternary words of length six. -/
-public theorem lower_6_2 : LowerBound 6 2 14 := by
+public theorem lower_6_2 : LowerBound 3 6 2 14 := by
   classical
   intro S hS
   by_contra! hsmall
@@ -856,7 +856,7 @@ private theorem avoid_eight (c : Team → Word 8) : Avoid (fun _ => 4) c := by
     exact ⟨fun k => w (e.symm k),fun i => by rw [reindex_distance]; exact hw i⟩
 
 /-- Blass and Litsyn (1998), Theorem 4. -/
-public theorem lower_8_3 : LowerBound 8 3 14 := by
+public theorem lower_8_3 : LowerBound 3 8 3 14 := by
   classical
   intro S hS
   by_contra! small
