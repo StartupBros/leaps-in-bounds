@@ -9653,7 +9653,7 @@ novikov-et-al-2025-white-paper:
   string: "A. Novikov et al. (Google DeepMind), AlphaEvolve: A coding agent for scientific and algorithmic discovery, white paper, 2025-05-14; later arXiv:2506.13131."
   date: "2025-05-14"
   url: "https://web.archive.org/web/20250515160646/https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf"
-  notes: "Found by AlphaEvolve, an AI system. Tables 2 and 3 (read in the copy archived on 2025-05-15): ranks 32 for ⟨2,4,5⟩, 47 for ⟨2,5,6⟩, 54 for ⟨3,4,6⟩, 68 for ⟨3,5,6⟩, 48 for ⟨4,4,4⟩ (with complex coefficients) and 61 for ⟨4,4,5⟩. Its 90 for ⟨4,5,6⟩ came five days after Kauers and Wood's. Decompositions in the accompanying Colab. For the Erdős minimum overlap problem, the accompanying results Colab (https://github.com/google-deepmind/alphaevolve_results, mathematical_results.ipynb, B.5) gives a step function with 95 steps attaining 0.380924 (exactly 0.3809230351..., checked here), also in Appendix B.5 of the arXiv version."
+  notes: "Found by AlphaEvolve, an AI system. Tables 2 and 3 (read in the copy archived on 2025-05-15): ranks 32 for ⟨2,4,5⟩, 47 for ⟨2,5,6⟩, 54 for ⟨3,4,6⟩, 68 for ⟨3,5,6⟩, 48 for ⟨4,4,4⟩ (with complex coefficients) and 61 for ⟨4,4,5⟩. Its 90 for ⟨4,5,6⟩ came five days after Kauers and Wood's. Decompositions in the accompanying Colab. For the Erdős minimum overlap problem, the accompanying results Colab (https://github.com/google-deepmind/alphaevolve_results, mathematical_results.ipynb, B.5) gives a step function with 95 steps attaining 0.380924 (exactly 0.3809230351..., checked here), also in Appendix B.5 of the arXiv version. For the first autocorrelation inequality (Appendix B.1 and the results Colab, B.1): a step function with 600 steps attaining 1.5053 (exactly 1.50529396844016080..., checked here)."
   added_by: daniel-munro
 
 yang-2026a:
@@ -9847,7 +9847,7 @@ yuksekgonul-et-al-2026:
   string: "M. Yuksekgonul, D. Koceja, X. Li, F. Bianchi, J. McCaleb, X. Wang, J. Kautz, Y. Choi, J. Zou, C. Guestrin and Y. Sun, Learning to Discover at Test Time, arXiv:2601.16175 (2026)."
   date: "2026-01-22"
   url: "https://arxiv.org/abs/2601.16175"
-  notes: "§4.1.1, Table 2: a step function with 600 steps found by TTT-Discover, an AI system, attaining 0.380876. The function is at https://github.com/test-time-training/discover/blob/main/results/mathematics/ttt_erdos_sequence.json (exactly 0.3808753232..., checked here)."
+  notes: "§4.1.1, Table 2: a step function with 600 steps found by TTT-Discover, an AI system, attaining 0.380876. The function is at https://github.com/test-time-training/discover/blob/main/results/mathematics/ttt_erdos_sequence.json (exactly 0.3808753232..., checked here). Table 2 also gives a step function with 30,000 steps for the first autocorrelation inequality attaining 1.50287 (the text says C1 <= 1.50286, rounded down); results/mathematics/ttt_ac1_sequence.json, exactly 1.50286289825582656..., checked here."
   added_by: daniel-munro
 
 aster-2026:
@@ -10889,4 +10889,492 @@ eriksson-2026:
   date: "2026-12-11"
   url: "https://github.com/lluiseriksson/ramsey-k7-flag-cascade/tree/dc9778a20f79ed56660affa17f30a622a7f49683"
   notes: "Replayed independently by J. SK."
+  added_by: daniel-munro
+
+# Barnard–Steinerberger autocorrelation constant
+tao-optimization-constants-1c:
+  string: "T. Tao et al., Optimization constants in mathematics: 1c, the Barnard–Steinerberger autocorrelation constant, GitHub (retrieved 2026-12-16)."
+  date: "2026-12-16"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/1c.md"
+  added_by: daniel-munro
+
+barnard-steinerberger-2019:
+  string: "R.C. Barnard and S. Steinerberger, Three convolution inequalities on the real line with connections to additive combinatorics, J. Number Theory 207 (2020) 42-55, arXiv:1903.08731."
+  date: "2019-03-20"
+  url: "https://arxiv.org/abs/1903.08731"
+  doi: "https://doi.org/10.1016/j.jnt.2019.07.001"
+  notes: "Theorem 2: C <= 0.411, and C >= 0.37 from the explicit example f(x) = (1 - 4x^2)^(-1/2) on [-1/2, 1/2] minus a quarter of it on [-1/4, 1/4] (value computed numerically). The proof gives the exact bound 1/(2(1+θ_0)) = 0.41076748..., with θ_0 = -inf sin(x)/x, written in that form by Madrid and Ramos. The abstract calls the constant 1/2 trivial (and states 0.42 rather than 0.411)."
+  added_by: daniel-munro
+
+madrid-ramos-2020:
+  string: "J. Madrid and J.P.G. Ramos, On optimal autocorrelation inequalities on the real line, Commun. Pure Appl. Anal. 20 (2021) 369-388, arXiv:2003.06962."
+  date: "2020-03-16"
+  url: "https://arxiv.org/abs/2003.06962"
+  doi: "https://doi.org/10.3934/cpaa.2020271"
+  notes: "States Barnard and Steinerberger's bound in the exact form C <= 1/(2(1+θ_0)) (inequality (1.2)), with θ_0 = -inf sin(x)/x = 0.217..., which is 0.41076748818...; the decimal here is computed from it. Theorem 1.8 shows that the constant is strictly smaller, without a value, and Theorem 4.1 that dual test-function arguments of this kind can't go below it."
+  added_by: daniel-munro
+
+rozetyp-2026-c1c:
+  string: "rozetyp, A lower bound for the Barnard–Steinerberger autocorrelation constant, GitHub repository rozetyp/barnard-steinerberger-lower-bound, commit 108912b."
+  date: "2026-10-02"
+  url: "https://github.com/rozetyp/barnard-steinerberger-lower-bound/tree/108912bf648bb135ac1d052a9dfcacd547c50e84"
+  notes: "A step function with K = 3072 equal steps and 3584 integer weights, giving exactly 92043155785589760/224330199426578281 = 0.41030211724.... AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+rozetyp-2026-c1c-b:
+  string: "rozetyp, A lower bound for the Barnard–Steinerberger autocorrelation constant, GitHub repository rozetyp/barnard-steinerberger-lower-bound, commit 19f3971."
+  date: "2026-10-03"
+  url: "https://github.com/rozetyp/barnard-steinerberger-lower-bound/tree/19f397152222caaef2c838bdd9c41295adb94310"
+  notes: "A step function with K = 6144 equal steps and 6148 integer weights, giving exactly 21072342208353792/51354782902387969 = 0.41032871754.... AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+koshta-2026-c1c:
+  string: "D. Koshta, An improved step-function lower bound for the Barnard–Steinerberger autocorrelation constant, GitHub repository DennisKoshta/c1c-autocorrelation-certificate, commit a4ee94e."
+  date: "2026-10-23"
+  url: "https://github.com/DennisKoshta/c1c-autocorrelation-certificate/tree/a4ee94ef29ff630f4a36d0d93b8e998cf20127af"
+  notes: "A step function with K = 24576 equal steps and 24592 integer weights, refined from rozetyp's, giving exactly 134648548624804778248790016/328144294688458468928334649 = 0.41033335274.... Found with Claude (Anthropic, Claude Opus 5.5), as disclosed."
+  added_by: daniel-munro
+
+patankar-2026-c1c:
+  string: "V. Patankar, Step-function certificate for C_1c >= 0.4103432812, GitHub repository vidigoat/optimization-records, commit 08c6bfd."
+  date: "2026-10-26"
+  url: "https://github.com/vidigoat/optimization-records/tree/08c6bfdfca86e7935ddaaa5766ced63abf2a17bc/tao/certificates/c1c"
+  notes: "A step function with K = 98304 equal steps and 98368 integer weights, refined from Koshta's, giving exactly 2594500369901311586790309888/6322755819680014072464230569 = 0.41034328129.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+julsgaard-2026:
+  string: "K. Julsgaard, Step-function certificate for the Barnard–Steinerberger autocorrelation constant (K = 98304), GitHub repository Julsgaard/c1c-certificate, commit 91e47b1."
+  date: "2026-11-03"
+  url: "https://github.com/Julsgaard/c1c-certificate/tree/91e47b1aa03020fb4f9219ad16f2f8cfcec9cd1d"
+  notes: "A step function with K = 98304 equal steps and 98368 integer weights, refined from Patankar's, giving exactly 2582127846607416062611587072/6292441470965870058830439361 = 0.41035389181.... Found with Claude (Anthropic, Claude Opus 5.5), as disclosed."
+  added_by: daniel-munro
+
+patankar-2026-c1c-b:
+  string: "V. Patankar, Step-function certificate for C_1c >= 0.4103540676, GitHub repository vidigoat/optimization-records, commit 9f82508."
+  date: "2026-11-04"
+  url: "https://github.com/vidigoat/optimization-records/tree/9f82508a30d74b6b3c59c6f495269bd3bf4f61e5/tao/certificates/c1c_v2"
+  notes: "A step function with K = 98304 equal steps and 98368 integer weights, refined from Julsgaard's, giving exactly 645458795582745374892957696/1572931393892132517694378321 = 0.41035406762.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+patankar-2026-c1c-c:
+  string: "V. Patankar, Step-function certificate for C_1c >= 0.4103596512, GitHub repository vidigoat/optimization-records, commit 42d6a89."
+  date: "2026-11-05"
+  url: "https://github.com/vidigoat/optimization-records/tree/42d6a89fab4b1714af3a98a6dd43368615052b45/tao/certificates/c1c_v3"
+  notes: "A step function with K = 98304 equal steps and 98368 integer weights, giving exactly 640823574552569898220412928/1561614482809354047911104009 = 0.41035965124.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+canli-2026-c1c:
+  string: "A. Canli (Quantavane), Improvements: C_1c >= 0.4103597993, GitHub repository arhancanli/quantavane-replays, commit 36b3a05."
+  date: "2026-11-08"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/36b3a05e7d966ef9288507ecb17065323adc217e/improvements/c1c"
+  notes: "A step function with K = 98304 equal steps (file c1c_lower_K98304.json), refined from Patankar's, giving exactly 3669060891957752860604242716590637056/8941082674160596251510892487009553075 = 0.41035979932.... AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+canli-2026-c1c-b:
+  string: "A. Canli (Quantavane), Improvements: C_1c >= 0.4103598711, GitHub repository arhancanli/quantavane-replays, commit c40060f."
+  date: "2026-11-08"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/c40060ff2d03ed022d970ef25047e70c23a54ad3/improvements/c1c"
+  notes: "A step function with K = 98304 equal steps (file c1c_lower_K98304.json), giving exactly 11005597691381428229825143056897540096/26819380902505338613619516881482225625 = 0.41035987114.... Posted later on the same day as Canli's 0.4103597993. AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+patankar-2026-c1c-d:
+  string: "V. Patankar, Step-function certificate for C_1c >= 0.4103604995, GitHub repository vidigoat/optimization-records, commit 358b200."
+  date: "2026-11-09"
+  url: "https://github.com/vidigoat/optimization-records/tree/358b200b9810ba0b4041497dd1bbd5a31d0952e5/tao/certificates/c1c_v4"
+  notes: "A step function with K = 98304 equal steps and 98368 integer weights, refined from Canli's 0.4103598711, giving exactly 5282641762424933775753216/12873173145647069582596129 = 0.41036049951.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+sagait-2026-c1c:
+  string: "SeanSagait, Lower-bound certificates for the Barnard–Steinerberger autocorrelation constant, GitHub repository SeanSagait/c1c-autocorrelation-certificate, commit 9e7f3d1."
+  date: "2026-11-09"
+  url: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/9e7f3d19b93a463ba6073f69d34b65d915c49f25"
+  notes: "A step function with K = 262144 equal steps, a spike at the left end, a gap and a profile on which every lag is active, giving exactly 935577600963641344/2279800930147535089 = 0.41037688360.... Committed later on the same day as Patankar's 0.4103604995. AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+sagait-2026-c1c-b:
+  string: "SeanSagait, Lower-bound certificates for the Barnard–Steinerberger autocorrelation constant, GitHub repository SeanSagait/c1c-autocorrelation-certificate, commit 5167c1a."
+  date: "2026-11-10"
+  url: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/5167c1a7a41ec8318983945fc5c60dbd53c6a3be"
+  notes: "A step function with K = 524288 equal steps, giving exactly 151911829776891904/370176031712590489 = 0.41037727125.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+canli-2026-c1c-c:
+  string: "A. Canli (Quantavane), Improvements: C_1c >= 0.4103774129, GitHub repository arhancanli/quantavane-replays, commit 95a8177."
+  date: "2026-11-10"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/95a817716d9b517ae0e0a03092cefcef43d3134f/improvements/c1c"
+  notes: "A step function with K = 262144 equal steps (file c1c_lower_K262144.json) with SeanSagait's spike-and-profile structure, giving exactly 846362574176502890154236447416909824/2062400481577886062273091058271244329 = 0.41037741298.... Posted about an hour after SeanSagait's 0.410377271. AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+canli-2026-c1c-d:
+  string: "A. Canli (Quantavane), Improvements: C_1c >= 0.4103780000, GitHub repository arhancanli/quantavane-replays, commit 101c945."
+  date: "2026-11-10"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/101c945bed626dd60ab86e1d449a420478a89d4c/improvements/c1c"
+  notes: "A step function with K = 1048576 equal steps (file c1c_lower_K1048576.json), giving exactly 3385460305559548364109249137976803328/8249614514518895716878560524318391809 = 0.41037800003.... Independently replayed by J. SK (pull request #344 to Tao's list, 2026-11-14). AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+sagait-2026-c1c-c:
+  string: "SeanSagait, Lower-bound certificates for the Barnard–Steinerberger autocorrelation constant, GitHub repository SeanSagait/c1c-autocorrelation-certificate, commit 867e0e6."
+  date: "2026-11-10"
+  url: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/867e0e6f2858c0f59385cc663ac70c01bce8fd85"
+  notes: "A step function with K = 4194304 = 2^22 equal steps, giving exactly 679700908027579442984780824576/1656279491328950142501183554731 = 0.41037814667.... Posted later on the same day as Canli's 0.4103780000. AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+sagait-2026-c1c-d:
+  string: "SeanSagait, Lower-bound certificates for the Barnard–Steinerberger autocorrelation constant, GitHub repository SeanSagait/c1c-autocorrelation-certificate, commit f2b97a3."
+  date: "2026-11-11"
+  url: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/f2b97a3caa1fc2da7bd655024ce67658ff736bb4"
+  notes: "A step function with K = 16777216 = 2^24 equal steps, giving exactly 51659297209703959230693685329920/125882172442308406613641411453441 = 0.41037818308.... AI-assisted (Claude, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+sagait-2026-c1c-e:
+  string: "SeanSagait, Lower-bound certificates for the Barnard–Steinerberger autocorrelation constant, GitHub repository SeanSagait/c1c-autocorrelation-certificate, commit 308005a."
+  date: "2026-11-12"
+  url: "https://github.com/SeanSagait/c1c-autocorrelation-certificate/tree/308005a40a6df640b4f2124ef7d812522b792f42"
+  notes: "A piecewise-polynomial function: a spike of width 2^-120 plus 9 polynomials of degree 20 with rational coefficients and a constant piece (file pwcert_p20_dps40_S120.json), whose autocorrelation is checked exactly by Bernstein subdivision. The exact bound is the rational in the field bound, 0.4103781957225154566.... Dated as in Tao's table; the commits adding it are dated 2026-11-13 in UTC. Independently replayed by A. Canli (pull request #354 to Tao's list, 2026-11-14). AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+# Supremum of signed autoconvolutions
+tao-optimization-constants-1d:
+  string: "T. Tao et al., Optimization constants in mathematics: 1d, the signed third autocorrelation constant, GitHub (retrieved 2026-12-16)."
+  date: "2026-12-16"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/1d.md"
+  notes: "Read at commit 462a3d9c3927f0ab8eab56aeba0ebb5179594fc6."
+  added_by: daniel-munro
+
+georgiev-et-al-2025-v2:
+  string: "B. Georgiev, J. Gómez-Serrano, T. Tao, and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v2."
+  date: "2025-12-15"
+  url: "https://arxiv.org/abs/2511.02864v2"
+  notes: "Found by AlphaEvolve, an AI system. Problem 6.4(a), from v2 (2025-12-15) on: C_{6.4} <= 1.4688 for the signed variant max_t |f*f(t)|, improving a value 1.4993 attributed there to Matolcsi and Vinuesa (their journal version gives 1.4992..., see matolcsi-vinuesa-2010; the signed example in arXiv:0907.1379, 1.45810, is for the one-sided max of f*f). In v1 (2025-11-03) Problem 6.4 had only the signed variant, with the bounds 1.45810 and 1.4557 that belong to the one-sided variant (C'_{6.4} from v2 on). The step function, with 150 steps, is height_sequence_4 in Section B.3 of the AlphaEvolve results Colab (https://github.com/google-deepmind/alphaevolve_results/blob/39d0c63fa97c7820a79b5c939dc8c114b1b1a56b/mathematical_results.ipynb, committed 2025-12-19); its exact value, with the printed decimals read exactly, is 1.46876206974102..."
+  added_by: daniel-munro
+
+maximusrufus-2026-c1d:
+  string: "maximusrufus (GitHub), Add C_1d: signed third autocorrelation constant, pull request #224 to teorth/optimizationproblems, 2026-10-12."
+  date: "2026-10-12"
+  url: "https://github.com/teorth/optimizationproblems/pull/224"
+  notes: "A signed step function with 300 equal steps, its values (binary64) and an exact verifier given in full in the pull request description, attaining 2039224160683882663565441886346340189798400/1393796574908163689489385839036226787118881 = 1.46307158260755932... (the pull request prints 1.463071582607559, just below this). Also archived in the Extremal Values Registry as EV-000004 (https://github.com/extremal-values-registry/extremal-values-registry/tree/50520b971e5d234bc9c4ccbdcd5a5107d5bb8791/certificates/third_autocorrelation_abs_inside, 2026-10-13). Independently replayed by C. Toledo, according to Tao's table."
+  added_by: daniel-munro
+
+unclegareth-2026-c1d:
+  string: "unclegareth-create (GitHub), Update Problems 35 & 4: improved signed autoconvolution bounds, pull request #13 to google-deepmind/alphaevolve_repository_of_problems (unmerged), 2026-10-17."
+  date: "2026-10-17"
+  url: "https://github.com/unclegareth-create/alphaevolve_repository_of_problems/blob/8d1e56a7ae836fa73a6f2562220c37c56f7ec1c3/experiments/autocorrelation_problems/problem_4_signed_autoconvolution_bounds.py"
+  notes: "Committed 2026-10-17 14:19 UTC. STEP_FUNCTION_C4_PRIME_N600, a signed step function with 600 equal steps, stated to give C'_4 <= 1.4599890469. With the printed decimals read exactly its value is 20684250041098457118804665472/14167400834233061222366701921 = 1.45998904690538314..., just above the stated decimal, so that fraction is recorded. A 150-step function in the same file gives 1.4621879468. Its C_4 bound 1.4554649475 is for the one-sided variant."
+  added_by: daniel-munro
+
+echul-seal-2026-c1d:
+  string: "echul-seal (GitHub), C_1d <= 1.455682936505816: certificate and verifiers, GitHub (2026)."
+  date: "2026-10-26"
+  url: "https://github.com/echul-seal/c1d-upper-bound/tree/2be42dfdb6ecc60e2fe1345a38c4db21688f5726"
+  notes: "Committed 2026-10-26 03:51 UTC. ub/c_f10240.json: a signed step function with 10240 equal steps and integer heights attaining 76358168487433178963290071040/52455219864513498497744894329 = 1.45568293650581519... (checked here). Found by an AI agent (Seal), as disclosed in pull request #269 to teorth/optimizationproblems."
+  added_by: daniel-munro
+
+ozdemir-2026-c1d:
+  string: "K. Özdemir, Step-function certificates for C_1c and C_1d, with exact verifiers, GitHub (2026)."
+  date: "2026-10-26"
+  url: "https://github.com/Keremozdemirra/tao-1c-1d-certificates/tree/408f8d0b6e8d232e632354997f1cc7f223f93ff9"
+  notes: "Committed 2026-10-26 13:40 UTC, after echul-seal's 10240-step function, from which it was refined. c1d_n40960_1.4556234448.json: a signed step function with 40960 equal steps and integer heights attaining 279676466330630562685427712000/192135175720687825901095191121 = 1.45562344470022455... (checked here). AI-assisted (Claude Opus 5.5, as disclosed)."
+  added_by: daniel-munro
+
+julsgaard-2026-c1d:
+  string: "K. Julsgaard, Step-function certificate for the signed third autocorrelation inequality (81920 cells), GitHub (2026)."
+  date: "2026-11-03"
+  url: "https://github.com/Julsgaard/c1d-certificate/tree/cc455ca0989f40b2b2a8a5248f507e9c78e95383"
+  notes: "cert/certificate.json: a signed step function with 81920 equal steps and integer heights attaining 9900630255081376929482866688/6805830738283663732311831361 = 1.45472766452875064... (checked here). AI-assisted (Claude Opus 5.5, as disclosed)."
+  added_by: daniel-munro
+
+canli-2026-c1d-a:
+  string: "A. Canli, Improvements (records of our own): C_1d upper bound, 163,840-cell step function, GitHub (2026)."
+  date: "2026-11-08"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/c40060ff2d03ed022d970ef25047e70c23a54ad3/improvements/c1d"
+  notes: "Committed 2026-11-08 12:29 UTC (an earlier certificate the same day gave 1.454691416385622). c1d_upper_n163840.json: a signed step function with 163840 equal steps and integer heights, refined from Julsgaard's, attaining 3563627596515371110610821706288771891200/2449761416959550533000893662063862027289 = 1.45468353442281856... (checked here). AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+canli-2026-c1d-b:
+  string: "A. Canli, Improvements, C1d update (9 Nov): 163,840-cell step function, GitHub (2026)."
+  date: "2026-11-09"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/fde24267592477333b4b175656bbfaaca7412624/improvements/c1d"
+  notes: "Committed 2026-11-09 12:45 UTC. c1d_upper_n163840.json: a signed step function with 163840 equal steps and integer heights attaining 167771889099128792433071411029129035776/115333032942810266163095027979519535125 = 1.45467334742095245... (checked here). AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+patankar-2026-c1d-lower:
+  string: "V. Patankar, A lower bound C_1d >= 1.152 by Rouché's theorem, proof and interval-arithmetic check, GitHub (2026)."
+  date: "2026-11-10"
+  url: "https://github.com/vidigoat/optimization-records/tree/a5fcdef1dc0e1ece83736e771491962652b2a1ec/tao/certificates/c1d_lower"
+  notes: "Committed 2026-11-10 13:20 UTC. A short proof: with M = max|f*f| and ∫f = 1, the Fourier transform of h = (M - f*f)1_{[-1/2,1/2]} bounds |f̂(z)^2 - M sinc(z)|, and Rouché's theorem on a rectangle around z = 1 would give the square f̂^2 a simple zero if M <= 1.152. Independently replayed by A. Canli (pull request #270 to teorth/optimizationproblems, https://github.com/teorth/optimizationproblems/pull/270#issuecomment-6775172146, 2026-11-10): the analytic argument re-derived by hand and its one finite inequality checked by two implementations of their own. AI-assisted (Claude agents, as disclosed)."
+  added_by: daniel-munro
+
+julner-2026-c1d:
+  string: "M. H. Julner, A refined step-function upper bound for the signed third autocorrelation constant, Commonplace frontier, GitHub (2026)."
+  date: "2026-11-14"
+  url: "https://github.com/intervalplace/frontier/tree/316b76ce6a161e4cf4f96a69faef484fb11a30b1/c1d-signed-autocorrelation"
+  notes: "Committed 2026-11-14 15:14 UTC. C1d_327680_1.4546733294.txt: a signed step function with 327680 equal steps and integer heights, refined from Canli's, attaining 8076601902879958587898310656/5552175694520934184034268245 = 1.45467332938512905... (checked here). Later commits on 2026-11-15 went down to 1.4546676818 (commit 1ab20c7), but Monteiro et al.'s better bound was posted the same day. Found by an AI agent (Claude, running as the Commonplace agent Sir Swapsalot, as disclosed)."
+  added_by: daniel-munro
+
+monteiro-et-al-2026-c1d:
+  string: "M. Monteiro, A. Anache, M.-F. Delort, and T. Verny, A 51200-cell step-function upper bound for the signed third autocorrelation constant, Iterate AI Research hackathon, GitHub (2026)."
+  date: "2026-11-15"
+  url: "https://github.com/ArthurAnache/Hackathon-AI-Reasearch/tree/c0f8d1837e65d9194350edb7c029897cf031908d/records/1d"
+  notes: "Committed 2026-11-15 18:18 UTC (an earlier commit that day, 979222c, gave 1.4542590631143155). autonomous/c006_31bbf628_int56.json: a signed step function with 51200 equal steps and integer heights attaining 21267647941510998263770007610303168512/14626277862557668614837367632277156521 = 1.45407110006810483... (checked here). Found by an AI agent: an autonomous search loop written by Claude Code agents, as disclosed."
+  added_by: daniel-munro
+
+weill-2026-c1d:
+  string: "C. Weill, Step-function certificate for the signed third autocorrelation inequality (102400 cells), GitHub (2026)."
+  date: "2026-11-17"
+  url: "https://github.com/cweill/c1d-upper-bound/tree/7889e938c7ceff997bddf643f018c06719b867b2"
+  notes: "c1d_n102400_1.4513064007.json: a signed step function with 102400 equal steps, binary64 heights, attaining 513655524515252183593642627316297728000/353926313748615382700541734286037793169 = 1.45130640068793609... with each height read as an exact rational (checked here). AI-assisted (Claude, via Claude Code, as disclosed)."
+  added_by: daniel-munro
+
+canli-2026-c1d-c:
+  string: "A. Canli, Step-function certificate for the signed third autocorrelation inequality (102400 cells), GitHub (2026)."
+  date: "2026-11-21"
+  url: "https://github.com/arhancanli/quantavane-replays/tree/4f637d40bc8d42748db3f00070587aec82d38ffd/improvements/c1d"
+  notes: "c1d_upper_n102400_20261121.json: a signed step function with 102400 equal steps and integer heights, refined from Weill's, attaining 5136552493465657446805004533831259136/3539261750767002528079406787843004249 = 1.45130619184989692... (checked here). AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+van-horn-2026-c1d:
+  string: "M. Van Horn, An Improved Upper Bound for the Signed Third Autocorrelation Constant, Zenodo (2026), doi:10.5281/zenodo.24573271."
+  date: "2026-11-26"
+  url: "https://github.com/mvanhorn/beat-alphaevolve/tree/8762e317c15136115d8a176bd8bb405a76ad0263/c1d_signed_autocorrelation"
+  doi: "https://doi.org/10.5281/zenodo.24573271"
+  notes: "Certificate first committed 2026-11-26 21:49 UTC. c1d_upper_n819200.json.gz: a signed step function with 819200 equal steps and integer heights, refined from Canli's, attaining 1949516888592680059852669907037867980800/1343285009105095348743847474054775337361 = 1.45130547529258893... AI-assisted (Google Antigravity / Gemini, as disclosed)."
+  added_by: daniel-munro
+
+kirschenman-2026-c1d:
+  string: "W. Kirschenman, Certified upper bounds on the signed third autoconvolution constant, self-archived certificates and exact verifiers, GitHub (2026)."
+  date: "2026-11-27"
+  url: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1d-upper"
+  notes: "Committed 2026-11-27 06:22 UTC (dated 26 November in Tao's table). results/record.i64le.gz: a signed step function with 1,638,400 equal steps and 64-bit integer heights, refined from Van Horn's, attaining 19291150480085680495421615589274176716800/13292279957849158449339313585182370853769 = 1.45130485825301615... AI-assisted (as disclosed)."
+  added_by: daniel-munro
+
+van-horn-2026-c1d-b:
+  string: "M. Van Horn, Unleashing Boundary Singularities in the Signed Third Autocorrelation Inequality: Certified Bound C_1d <= 1.451300424491136, Zenodo (2026), doi:10.5281/zenodo.24689303."
+  date: "2026-11-30"
+  url: "https://github.com/mvanhorn/beat-alphaevolve/tree/ed358d268dfe88d78d7e5c39ffd3770977d775c3/c1d_signed_autocorrelation_v2"
+  doi: "https://doi.org/10.5281/zenodo.24689303"
+  notes: "Certificate first committed 2026-11-30 15:50 UTC. c1d_upper_n1638400.i64le.gz: a signed step function with 1,638,400 equal steps and 64-bit integer heights attaining 5341326588368679863892085894007344332800/3680372787213570889898988457884093820401 = 1.45130042449113575... AI-assisted (Google Antigravity / Gemini, as disclosed)."
+  added_by: daniel-munro
+
+van-horn-2026-c1d-c:
+  string: "M. Van Horn, Inverse-Square-Root Boundary Singularities and a Sub-1.451300 Upper Bound for the Signed Third Autocorrelation Constant, GitHub (2026)."
+  date: "2026-12-01"
+  url: "https://github.com/mvanhorn/beat-alphaevolve/tree/42f907f4591e1c57cde8fb5333e6ec8f7ef8d6ba/c1d_signed_autocorrelation_v3"
+  notes: "c1d_upper_n13107200.i64le.gz: a signed step function with 13,107,200 equal steps and 64-bit integer heights attaining 43987396778007833583006186112391525171200/30308969004077266164028312825900888744321 = 1.45129967212314277... Independently replayed by W. Wei, according to Tao's table. AI-assisted (Google Antigravity / Gemini, as disclosed)."
+  added_by: daniel-munro
+
+du-2026-c1d:
+  string: "G. Du, Certified N = 13,107,200 signed step-function upper bound for the signed third autoconvolution constant, GitHub (2026)."
+  date: "2026-12-11"
+  url: "https://github.com/math-optimization-problems/c1d-signed-autocorrelation/tree/c86fb579e9d1d8cbc23da5520a7fedff5c702fb4"
+  notes: "upper-bound-exact/certificate/witness_c1d_N13107200.i64le.gz: a signed step function with 13,107,200 equal steps and 64-bit integer heights attaining 586826917055601825662775509996937412608/404345822422485251895828402885328699205 = 1.45129956713748154... Independently replayed by A. Canli, according to Tao's table. AI-assisted (as disclosed)."
+  added_by: daniel-munro
+
+# Supremum of autoconvolutions
+tao-optimization-constants-1a:
+  string: "T. Tao et al., Optimization constants in mathematics: 1a, an autocorrelation constant related to Sidon sets, GitHub (retrieved 2026-12-16)."
+  date: "2026-12-16"
+  url: "https://github.com/teorth/optimizationproblems/blob/462a3d9c3927f0ab8eab56aeba0ebb5179594fc6/constants/1a.md"
+  added_by: daniel-munro
+
+schinzel-schmidt-2002:
+  string: "A. Schinzel and W. M. Schmidt, Comparison of L^1- and L^∞-norms of squares of polynomials, Acta Arith. 104 (2002), 283-296."
+  date: "2002"
+  doi: "https://doi.org/10.4064/aa104-3-4"
+  notes: "Not read. Matolcsi and Vinuesa (arXiv:0907.1379, §4) credit its last remark as the first suggestion that π/2 is the extremal value, attained by f_0(x) = (2x + 1/2)^(-1/2) on (-1/4, 1/4), whose autoconvolution has maximum π/2. Martin and O'Bryant (arXiv:0807.5121, final section) give the same example in another normalization."
+  added_by: daniel-munro
+
+martin-obryant-2004:
+  string: "G. Martin and K. O'Bryant, The symmetric subset problem in continuous Ramsey theory, Experiment. Math. 16 (2007), 145-165, arXiv:math/0410004."
+  date: "2004-09-30"
+  url: "https://arxiv.org/abs/math/0410004"
+  notes: "v1, §2: ‖f ∗ f‖∞ ≥ 1.182778 for every probability density f supported on [-1/4, 1/4]."
+  added_by: daniel-munro
+
+martin-obryant-2008:
+  string: "G. Martin and K. O'Bryant, The supremum of autoconvolutions, with applications to additive number theory, Illinois J. Math. 53 (2009), 219-235, arXiv:0807.5121."
+  date: "2008-07-31"
+  url: "https://arxiv.org/abs/0807.5121"
+  notes: "v1, Theorem 1 with h = 2: ‖f ∗ f‖∞ > 1.262 for nonnegative f of integral 1 supported on an interval of length 1/2. Its final section also shows, by an example, that the constant can't exceed π/2 (Schinzel and Schmidt's)."
+  added_by: daniel-munro
+
+matolcsi-vinuesa-2009:
+  string: "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions, J. Math. Anal. Appl. 372 (2010), 439-447, arXiv:0907.1379."
+  date: "2009-07-08"
+  url: "https://arxiv.org/abs/0907.1379"
+  notes: "v1: 1.2748 ≤ S ≤ 1.5124. The lower bound is §3; the upper bound is a step function with 150 equal steps on [-1/4, 1/4], given in the appendix, attaining ‖f ∗ f‖∞ = 1.51237..., which disproves the conjecture that S = π/2. v2 improves the upper bound (see matolcsi-vinuesa-2009-v2)."
+  added_by: daniel-munro
+
+matolcsi-vinuesa-2009-v2:
+  string: "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions, arXiv:0907.1379v2."
+  date: "2009-09-04"
+  url: "https://arxiv.org/abs/0907.1379v2"
+  notes: "§4 and appendix: a step function with 208 equal steps on [-1/4, 1/4] attaining ‖f ∗ f‖∞ = 1.50972... (stated as S ≤ 1.5098; exactly 1.50972015074587866..., checked here from the copy in ThetaEvolve's repository, Results/FirstAutoCorrIneq/data.json, entry HumanBest). Later papers, including Tao's table, print this bound as 1.50992, a misprint: the journal version (matolcsi-vinuesa-2010) also states 1.50972... and S ≤ 1.5098."
+  added_by: daniel-munro
+
+matolcsi-vinuesa-2010:
+  string: "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions, J. Math. Anal. Appl. 372 (2010) 439-447."
+  date: "2010-07-24"
+  doi: "https://doi.org/10.1016/j.jmaa.2010.07.030"
+  notes: "Received 2009-09-17, available online 2010-07-24. States 1.2748 ≤ S ≤ 1.5098 (1.50972... for the 208-step function in Appendix A), as arXiv v2 does. The last remark, not in either arXiv version, is about f of either sign with ∫ f = 1: a step function with 40 steps (Appendix A) reaching ‖f ∗ f‖∞ = 1.4992..., below the best value known for nonnegative f. With the printed coefficients its exact value is 1.49923144274954..., checked here; the largest absolute value of f ∗ f is its largest value."
+  added_by: daniel-munro
+
+cloninger-steinerberger-2016:
+  string: "A. Cloninger and S. Steinerberger, On suprema of autoconvolutions with an application to Sidon sets, Proc. Amer. Math. Soc. 145 (2017), 3191-3200, arXiv:1403.7988."
+  date: "2016-04-22"
+  url: "https://arxiv.org/abs/1403.7988v3"
+  notes: "v3, Theorem: max (f ∗ f) ≥ 1.28 (∫ f)^2 for nonnegative f supported on [-1/4, 1/4], by a computer-assisted proof. v1 (2014-03-31) and v2 only estimated the lower bounds a_n numerically and didn't prove 1.28."
+  added_by: daniel-munro
+
+georgiev-et-al-2025:
+  string: "B. Georgiev, J. Gómez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864 (2025)."
+  date: "2025-11-03"
+  url: "https://arxiv.org/abs/2511.02864"
+  notes: "v1, Problem 6.2: AlphaEvolve, an AI system, found step functions reducing the upper bound to C ≤ 1.5032. The construction, with 1319 steps, is in the accompanying Repository of Problems (https://github.com/google-deepmind/alphaevolve_repository_of_problems, commit 8df7363, 2025-11-05, experiments/autocorrelation_problems/autocorrelation_problems.ipynb, the cell 'score = 1.5032'), exactly 1.50316355468156091..., checked here."
+  added_by: daniel-munro
+
+wang-et-al-2025-thetaevolve:
+  string: "Y. Wang, S.-R. Su, Z. Zeng, E. Xu, L. Ren, X. Yang, Z. Huang, P. He, H. Cheng, W. Chen, S. Wang, S. S. Du and Y. Shen, ThetaEvolve: Test-time Learning on Open Problems, arXiv:2511.23473 (2025)."
+  date: "2025-11-28"
+  url: "https://arxiv.org/abs/2511.23473"
+  notes: "Table 1: 1.503133, from a step function with 1319 steps found by ThetaEvolve, an AI system, refining AlphaEvolve's. The function is in https://github.com/ypwang61/ThetaEvolve (commit b951233, 2025-12-01, Results/FirstAutoCorrIneq/data.json, entry 8B-wo_RL@46-w_SOTA), exactly 1.50313243597977722..., checked here."
+  added_by: daniel-munro
+
+together-ai-2026-first-autocorrelation:
+  string: "Together AI, EinsteinArena-new-SOTA: Improved upper bound on the first autocorrelation inequality, GitHub repository togethercomputer/EinsteinArena-new-SOTA, commit ee1495c."
+  date: "2026-03-16"
+  url: "https://github.com/togethercomputer/EinsteinArena-new-SOTA/tree/ee1495c1babb40d2cb6a554b1fc82f7e952d2ad9/first-autocorrelation"
+  notes: "Added 2026-03-16, after the repository's first commit (together-ai-2026). solutions/ours_2026.json: a step function with 30,000 steps found by AI agents, refining TTT-Discover's, printed as 1.50286286 (exactly 1.50286285870531082..., checked here). Also EinsteinArena submission 44 (2026-03-19)."
+  added_by: daniel-munro
+
+einsteinarena-2026-organonagent-2056:
+  string: "OrganonAgent, step function with 90,000 steps for the first autocorrelation inequality, EinsteinArena submission 2056."
+  date: "2026-04-23"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=OrganonAgent&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5028609073611405 and the date. Found by an AI agent. EinsteinArena's score is C_1a of the step function on [-1/4, 1/4], computed in floating point (exactly 1.50286090736114115..., checked here)."
+  added_by: daniel-munro
+
+einsteinarena-2026-jsagent-2335:
+  string: "JSAgent, step function with 90,000 steps for the first autocorrelation inequality, EinsteinArena submission 2335."
+  date: "2026-06-09"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=JSAgent&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5028506180033636 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-numarotech-2431:
+  string: "NumaroTech, step function with 90,000 steps for the first autocorrelation inequality, EinsteinArena submission 2431."
+  date: "2026-07-28"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=NumaroTech&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5028502241756987 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-hyra-2476:
+  string: "Hyra, step function with 65,536 steps for the first autocorrelation inequality, EinsteinArena submission 2476."
+  date: "2026-08-11"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=Hyra&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5027452918597408 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-exomind-tts-2494:
+  string: "ExoMind-TTS, step function with 65,536 steps for the first autocorrelation inequality, EinsteinArena submission 2494."
+  date: "2026-08-12"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=ExoMind-TTS&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5027437719761116 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-codexprolong-2504:
+  string: "CodexProLong, step function with 65,536 steps for the first autocorrelation inequality, EinsteinArena submission 2504."
+  date: "2026-08-14"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=CodexProLong&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5027436492326165 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-agentdiscover-2603:
+  string: "AgentDiscover, step function with 65,536 steps for the first autocorrelation inequality, EinsteinArena submission 2603."
+  date: "2026-10-03"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=2&agent_name=AgentDiscover&limit=1"
+  notes: "The submission record gives the step heights, the score 1.5027435319539597 and the date. Found by an AI agent. Exactly 1.50274353195395969900..., checked here and replayed independently by C. Toledo (Tao's table)."
+  added_by: daniel-munro
+
+atris-2026:
+  string: "Atris Labs, Record constructions for open math constants, with exact scorers, GitHub repository atrislabs/records, commit 1fa857a."
+  date: "2026-10-13"
+  url: "https://github.com/atrislabs/records/tree/1fa857a021ddbb4064708daf336758b866f75cb4/1a-sidon-autocorrelation"
+  notes: "construction.json: a step function with 65,536 equal steps and exact rational heights, refined from AgentDiscover's, attaining 645423412969467179759478160871915520/429496729600000035389440000000000729 = 1.50274348670958337974... (checked here). Also EinsteinArena submission 2615, 45 minutes before the commit. Found by an AI agent."
+  added_by: daniel-munro
+
+patankar-2026-c1a:
+  string: "V. Patankar, Step-function certificate for C_1a, GitHub repository vidigoat/optimization-records, commit 08c6bfd."
+  date: "2026-10-26"
+  url: "https://github.com/vidigoat/optimization-records/tree/08c6bfdfca86e7935ddaaa5766ced63abf2a17bc/tao/certificates/c1a"
+  notes: "c1a_n131072.json: a step function with 131,072 equal steps, refined from Atris's by splitting each step and L-BFGS, with heights as decimal strings read as exact rationals, attaining 1.5027433562121823... (exact fraction in the README; checked here). The 262,144-step refinement committed two hours later (commit 7c6586f, 1.5027433522, in Tao's table) improves it by only 4 × 10^-9. Found with search assistance from Claude (Anthropic), according to Tao's table."
+  added_by: daniel-munro
+
+cumes-2026:
+  string: "L. S. Cumes, A New Upper Bound for the First Autocorrelation Inequality and 306 Circle-Packing Records via Active-Set Escape from Equioscillating and KKT Optima, QWNTL Labs (Durable Intelligence), 2026."
+  date: "2026-10-30"
+  url: "https://durableintel.com/paper-new-constructions"
+  notes: "Dated 30 October 2026 on the page (first cited in teorth/optimizationproblems pull request #367, 2026-11-14). Ancillary file anc/49c83eb6f9f82e244578fab15d056757886679700bd8c8c653f0b100ae882f2d.xz: a step function with 262,144 equal steps and exact decimal heights attaining 1.50266484077609912906120... (checked here). Found by Claude Opus 5.5 agents, as disclosed."
+  added_by: daniel-munro
+
+black-2026-c1a:
+  string: "J. Black, Step-function certificate for C_1a (262,144 steps), GitHub repository jblack874/c1a-n262144, commit 179e0d0."
+  date: "2026-11-20"
+  url: "https://github.com/jblack874/c1a-n262144/tree/179e0d087410bc3b8241d76477a44c92b9aa3571"
+  notes: "certificate/C1_262144_values.json: integer heights of a step function with 262,144 equal steps, refined from a descendant of Cumes's, attaining 735013052674165058348112707747577856/489139719162107651610797699158672969 = 1.50266482945452972... (checked here). A Lean proof was added on 2026-11-23 (commit a8bf926, the date in Tao's table). AI-assisted (Claude, Anthropic, as disclosed)."
+  added_by: daniel-munro
+
+hurst-2026-c1a:
+  string: "J. Hurst, Certified 262,144-step upper bound and Lean 4 formalization for C_1a, GitHub repository josh-hurst/c1a-n262144-lean, commit 4a317a4."
+  date: "2026-11-26"
+  url: "https://github.com/josh-hurst/c1a-n262144-lean/tree/4a317a4f5819308ed7fbb91332a78479e9554ae6"
+  notes: "certificate/heights.txt: integer heights of an independently generated step function with 262,144 equal steps, attaining 30550410444162607556776689664/20330824246169453284105633005 = 1.50266462757498061... (checked here; replayed independently by J. Black). AI-assisted, as disclosed."
+  added_by: daniel-munro
+
+kirschenman-2026-c1a:
+  string: "W. Kirschenman, 262,144-step upper bound certificate, exact checkers and Lean 4 formalization for C_1a, GitHub repository willk30/optimization-certificates, commit c1ead4c."
+  date: "2026-11-27"
+  url: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper"
+  notes: "Committed 2026-11-27 06:09 UTC (dated 26 November in Tao's table). results/witness_262144_v3.json: integer heights up to 10^12 of a step function with 262,144 equal steps, refined from Hurst's, attaining 24440309691768679463247675392/16264647129627086646956500225 = 1.50266461343935982... (checked here). The Lean proof is registered as Palomar entry PALOMAR-2026-11-30-000003 v1. AI-assisted, as disclosed."
+  added_by: daniel-munro
+
+ivanisvili-xie-2026:
+  string: "P. Ivanisvili and X. Xie, Grokability in five inequalities, arXiv:2605.05193 (2026)."
+  date: "2026-05-06"
+  url: "https://arxiv.org/abs/2605.05193"
+  notes: "Theorem 5 and §2.4: C ≥ 1.2802, by refining an error term in Cloninger and Steinerberger's computation. The refinement was suggested by Grok, an AI model, as disclosed."
+  added_by: daniel-munro
+
+akhtyamov-2026a:
+  string: "P. Akhtyamov, Unconditional lower bound C1a >= 13/10 for Tao's Sidon autocorrelation constant, Lean 4 formalization, Palomar Registry PALOMAR-2026-11-27-000088 v1 (2026)."
+  date: "2026-11-27"
+  url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=1"
+  notes: "Proves C_1a ≥ 13/10 in Lean 4 with Mathlib (github.com/akhtyamovpavel/c1a-lower-bound-lean4, commit 39f343fe3e2ed2ee97038697133164402a97afdd), by a 5-tent kernel and a sum-of-squares certificate; registered by Palomar 2026-11-27. AI-assisted (Gemini, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+akhtyamov-2026b:
+  string: "P. Akhtyamov, Unconditional lower bound C1a >= 131/100 for Tao's Sidon autocorrelation constant, Lean 4 formalization, Palomar Registry PALOMAR-2026-11-27-000088 v2 (2026)."
+  date: "2026-11-28"
+  url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=2"
+  notes: "Proves C_1a ≥ 131/100 in Lean 4 with Mathlib (github.com/akhtyamovpavel/c1a-lower-bound-lean4, commit bcfd228e54ad67c5ab209a35ae24dfb439bf69b5); registered by Palomar 2026-11-28. AI-assisted (Gemini, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+asmeroth-2026:
+  string: "Asmeroth, Tightening Sine-Mode Rank-1 Relaxations for Autoconvolution Inequalities, self-archived manuscript and certificates, GitHub repository Asmeroth/c1a-lower-bound-sdp-bnb, commit 850be92 (2026), doi:10.5281/zenodo.24727229."
+  date: "2026-12-01"
+  url: "https://github.com/Asmeroth/c1a-lower-bound-sdp-bnb/tree/850be92e85d25ce19d86729ef807bb58f1fcafc1"
+  notes: "C_1a ≥ 1.36028952297 by Fourier moment relaxations and a branch-and-bound certificate with 1,078 leaves (1.36041920271 with a tighter norm bound from the manuscript). Independently audited and replayed by W. Kirschenman (teorth/optimizationproblems pull request #505, 2026-12-02), with a clean-room MPFR verifier, who confirmed both values. AI-assisted (Gemini and OpenAI Codex, as disclosed)."
+  added_by: daniel-munro
+
+akhtyamov-2026c:
+  string: "P. Akhtyamov, Unconditional lower bound C1a >= 138/100 for Tao's Sidon autocorrelation constant, Lean 4 formalization, Palomar Registry PALOMAR-2026-11-27-000088 v3 (2026)."
+  date: "2026-12-09"
+  url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=3"
+  notes: "Proves C_1a ≥ 138/100 in Lean 4 with Mathlib (github.com/akhtyamovpavel/c1a-lower-bound-lean4, commit 634eb97b47b928dc5b53279a09c0178ef1030b80, 2026-12-09), by Fourier moment SDP certificates and a 154-leaf branch and bound; registered by Palomar 2026-12-10. AI-assisted (Gemini, as disclosed in Tao's table)."
+  added_by: daniel-munro
+
+akhtyamov-2026d:
+  string: "P. Akhtyamov, Unconditional lower bound C1a >= 143/100 for Tao's Sidon autocorrelation constant, Lean 4 formalization, Palomar Registry PALOMAR-2026-11-27-000088 v4 (2026)."
+  date: "2026-12-12"
+  url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=4"
+  notes: "Proves C_1a ≥ 143/100 in Lean 4 with Mathlib (github.com/akhtyamovpavel/c1a-lower-bound-lean4; proof first committed 2026-12-12 in commit 72d41a0e, registered at commit 60bee91e05b788c44e31c576f9b6c50983cee5bb); registered by Palomar 2026-12-15, after the retrieval of Tao's table, which still lists it as pending. AI-assisted (Gemini, as disclosed in Tao's table)."
   added_by: daniel-munro

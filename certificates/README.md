@@ -625,6 +625,24 @@ Values are written as for disk covering, such as `'0.380924'`.
 
 Witnesses can certify upper bounds only. A witness uses `format: steps`: the heights of a step function on `N` equal steps of `[0, 2]`, separated by whitespace or commas, each an integer, a decimal or a fraction `a/b` in `[0, 1]`, summing to exactly `N/2`, so that the integral is 1. Published step functions are often given in floating point, whose sum is off by a rounding error, which has to be added to one step. The overlap of two step functions on the same grid is linear between multiples of the step width, so the checker computes it exactly at each of them, `(2/N) ∑ h_i (1 - h_{i+j})`, with one product of large integers, and compares the largest with the bound. Lower bounds need a Lean proof.
 
+### Autoconvolution and autocorrelation constants: `autoconvolution-supremum`, `barnard-steinerberger` and `signed-autoconvolution-supremum`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Autocorrelation.lean`](../formal/LeapsInBounds/Statements/Autocorrelation.lean), one namespace for each constant (`AutoconvolutionSupremum`, `BarnardSteinerberger` and `SignedAutoconvolutionSupremum`), with `RadicalLowerBound terms d` and `RadicalUpperBound terms d` as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap). The functions are square-integrable with integral 1, which doesn't change the constants. With `(f * f)(t) = ∫ f(t - x) f(x) dx`:
+
+- `autoconvolution-supremum` (Tao's 1a): `f` is nonnegative and zero outside `[-1/4, 1/4]`. A lower bound `a` means every such `f` has `(f * f)(t) >= a` for some `t`, and an upper bound means some such `f` has `(f * f)(t) <= a` for all `t`.
+- `signed-autoconvolution-supremum` (Tao's 1d): the same with `f` of either sign and `|(f * f)(t)|`.
+- `barnard-steinerberger` (Tao's 1c): `f` is nonnegative, with no constraint on its support. A lower bound `a` means some such `f` has `∫ f(x) f(x + t) dx >= a` for every `t` in `[0, 1]`, and an upper bound means every such `f` has `∫ f(x) f(x + t) dx <= a` for some `t` in `[0, 1]`.
+
+Values are written as for disk covering, such as `'1.5029'`.
+
+Witnesses can certify the upper bounds of the two autoconvolution constants and the lower bound of the Barnard–Steinerberger constant. A witness gives the heights of a step function in one of three formats:
+
+- `format: steps`: separated by whitespace or commas, each an integer, a decimal or a fraction `a/b`.
+- `format: json`: a JSON list of numbers, at the path given by `key` if the list is inside an object (such as `key: values`, or keys separated by dots). Integers are read exactly, and other numbers as the binary64 numbers they denote, each as an exact rational, which is how most published step functions are scored.
+- `format: i64le`: signed 64-bit little-endian integers, with nothing else in the file.
+
+The heights' scale doesn't matter, since the checker divides by `(∫ f)^2`, so integer heights are fine. JSON and binary witnesses are mostly larger published ones, beyond the [size limit](#size-limit), [attested](#attestations) with the checker here on the file as published. For the autoconvolution constants, the `N` heights are on `N` equal steps of `[-1/4, 1/4]`, nonnegative for `autoconvolution-supremum` and of either sign, with a nonzero sum, for `signed-autoconvolution-supremum`. The autoconvolution of a step function is linear between multiples of the step width `1/(2N)`, so its largest value, or largest absolute value, is at one of them, where the ratio is `2N c_k / S^2`, with `c_k = ∑_{i+j=k} v_i v_j` and `S` the sum of the heights. For `barnard-steinerberger`, the witness also gives `cells_per_unit: K`, and the heights, nonnegative, are on the steps `[i/K, (i+1)/K)` for `i = 0, 1, …`, which can extend past 1. The autocorrelation is linear between multiples of `1/K`, so its least value on `[0, 1]` is at one of the shifts `j/K` with `0 <= j <= K`, where the ratio is `K A_j / S^2`, with `A_j = ∑_i v_i v_{i+j}`. The checker computes all the `c_k` or `A_j` exactly, with one product of large integers (three for heights of both signs). The other sides need Lean proofs.
+
 ### Equiangular lines: `equiangular-lines-{d}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/EquiangularLines.lean`](../formal/LeapsInBounds/Statements/EquiangularLines.lean):

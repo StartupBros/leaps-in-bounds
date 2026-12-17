@@ -1917,6 +1917,21 @@ minimum-overlap:
     generated: minimum-overlap.svg
     alt_text: "The best known step function for the minimum overlap problem, with 6848 steps on [0, 2], above its overlap with its complement at each shift, which is flat at its largest value 0.38085 over a wide range of shifts"
 
+autoconvolution-supremum:
+  image:
+    generated: autoconvolution-supremum.svg
+    alt_text: "A nonnegative step function with 65,536 steps on [-1/4, 1/4] attaining a recent upper bound, above its autoconvolution on [-1/2, 1/2], which is flat at its largest value, about 1.50274, over a wide range"
+
+barnard-steinerberger:
+  image:
+    generated: barnard-steinerberger.svg
+    alt_text: "A step function with a tall spike at 0, drawn as an arrow, a gap and then a smooth rising profile, attaining a recent lower bound, above its autocorrelation on [0, 1], which falls from the spike's peak and then stays flat at its least value, about 0.41036"
+
+signed-autoconvolution-supremum:
+  image:
+    generated: signed-autoconvolution-supremum.svg
+    alt_text: "A step function of both signs with 51,200 steps on [-1/4, 1/4] attaining a recent upper bound, above its autoconvolution on [-1/2, 1/2], which swings between its largest absolute value, about 1.45407, on both sides of zero"
+
 tammes-2:
   image:
     generated: tammes-2.svg

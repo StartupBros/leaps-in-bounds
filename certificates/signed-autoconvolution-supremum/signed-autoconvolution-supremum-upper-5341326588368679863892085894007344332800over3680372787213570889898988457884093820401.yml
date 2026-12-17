@@ -1,0 +1,23 @@
+constant: signed-autoconvolution-supremum
+bound: upper
+value: '\frac{5341326588368679863892085894007344332800}{3680372787213570889898988457884093820401}'
+kind: witness
+witness:
+  format: i64le
+  url: https://raw.githubusercontent.com/mvanhorn/beat-alphaevolve/ed358d268dfe88d78d7e5c39ffd3770977d775c3/c1d_signed_autocorrelation_v2/c1d_upper_n1638400.i64le.gz
+  sha256: 86802d6d85f1c95643b6452cf5d41c9647475bbd98662a53e096745f18f461fb
+submitted_by: daniel-munro
+date: 2026-12-17
+source: van-horn-2026-c1d-b
+attestation:
+  by: daniel-munro
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/e6b078e62d947a494bdb15352059a065ec088cb9/scripts/certificates/families/autocorrelation.py
+  command: signed_autoconvolution_supremum_check_witness from scripts/certificates/families/autocorrelation.py, called with the downloaded file as a i64le witness
+  notes: >-
+    The family's own checker, at the commit linked, passed the file in 1484.4 s on a laptop (Python 3.12). The
+    file, with 1638400 steps, is over the size limit even with xz.
+notes: >-
+  Van Horn's signed step function with 1638400 integer heights,
+  c1d_signed_autocorrelation_v2/c1d_upper_n1638400.i64le.gz in https://github.com/mvanhorn/beat-alphaevolve
+  (commit ed358d268dfe), gzip-compressed little-endian 64-bit integers. The largest absolute value of its
+  normalized autoconvolution is exactly the bound. Checked by Claude Opus 5.5, an AI agent.

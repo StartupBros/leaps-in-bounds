@@ -616,6 +616,30 @@ minimum-overlap:
   parameters: []
   added_by: daniel-munro
 
+autoconvolution-supremum:
+  name: "Supremum of autoconvolutions"
+  description: "The autoconvolution constant $C$ is the largest number such that every nonnegative function $f$ supported on $[-1/4, 1/4]$ has $\\max_t (f * f)(t) \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$. It is constant 1a in Tao's list of optimization constants. It is related to the largest size of Sidon sets, sets of integers whose pairwise sums are all different, and their generalizations (Cloninger and Steinerberger, 2017). Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly, and lower bounds from Fourier analysis, lately with computer-assisted proofs."
+  display_type: single
+  representative_image: autoconvolution-supremum
+  parameters: []
+  added_by: daniel-munro
+
+barnard-steinerberger:
+  name: "Barnard–Steinerberger autocorrelation constant"
+  description: "The Barnard–Steinerberger constant $C$ is the smallest number such that every nonnegative integrable function $f$ on the real line has $\\min_{0 \\le t \\le 1} \\int f(x) f(x + t)\\,dx \\le C \\left(\\int f\\right)^2$: some shift by at most $1$ makes $f$ overlap little with itself. It is constant 1c in Tao's list of optimization constants, introduced by Barnard and Steinerberger (2020), and it is related to difference bases, sets of integers whose differences cover an interval. Here lower bounds come from explicit functions, such as step functions, whose autocorrelation can be computed exactly, and upper bounds from proofs."
+  display_type: single
+  representative_image: barnard-steinerberger
+  parameters: []
+  added_by: daniel-munro
+
+signed-autoconvolution-supremum:
+  name: "Supremum of signed autoconvolutions"
+  description: "The signed autoconvolution constant $C$ is the largest number such that every real-valued function $f$ supported on $[-1/4, 1/4]$, not necessarily nonnegative, has $\\max_t \\lvert (f * f)(t) \\rvert \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$. It is constant 1d in Tao's list of optimization constants, the signed variant of the supremum of autoconvolutions (1a), and so at most that constant. The trivial lower bound is $1$, since $f * f$ is supported on an interval of length $1$ and has integral $\\left(\\int f\\right)^2$. Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly."
+  display_type: single
+  representative_image: signed-autoconvolution-supremum
+  parameters: []
+  added_by: daniel-munro
+
 tammes:
   name: "Tammes problem"
   description: "$T(n)$ is the largest possible least angle, in degrees, between two of $n$ points on a sphere: equivalently, the largest angular diameter of $n$ equal circles that can be packed on the sphere without overlapping."

@@ -52,6 +52,13 @@
   families:
     - admissible-tuple
 
+- msc: "42A"
+  name: "Harmonic analysis in one variable"
+  families:
+    - autoconvolution-supremum
+    - barnard-steinerberger
+    - signed-autoconvolution-supremum
+
 - msc: "49Q"
   name: "Manifolds and measure-geometric topics"
   families:

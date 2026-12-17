@@ -1,0 +1,25 @@
+constant: barnard-steinerberger
+bound: lower
+value: '\frac{3385460305559548364109249137976803328}{8249614514518895716878560524318391809}'
+kind: witness
+witness:
+  format: json
+  key: weights_int
+  cells_per_unit: 1048576
+  url: https://raw.githubusercontent.com/arhancanli/quantavane-replays/101c945bed626dd60ab86e1d449a420478a89d4c/improvements/c1c/c1c_lower_K1048576.json
+  sha256: fc69d772d8dbd7ddbaab994e44164bed1b9eeca3cfb6d972732d677226362352
+submitted_by: daniel-munro
+date: 2026-12-17
+source: canli-2026-c1c-d
+attestation:
+  by: daniel-munro
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/e6b078e62d947a494bdb15352059a065ec088cb9/scripts/certificates/families/autocorrelation.py
+  command: barnard_steinerberger_check_witness from scripts/certificates/families/autocorrelation.py, called with the downloaded file as a json witness with key weights_int and cells_per_unit 1048576
+  notes: >-
+    The family's own checker, at the commit linked, passed the file in 343.0 s on a laptop (Python 3.12). The
+    file, with 1048577 steps, is over the size limit even with xz.
+notes: >-
+  Canli's step function with K = 1048576 and 1048577 integer heights, from
+  improvements/c1c/c1c_lower_K1048576.json in https://github.com/arhancanli/quantavane-replays (commit
+  101c945bed62). Its least normalized autocorrelation on [0, 1] is exactly the bound. Checked by Claude Opus
+  5.5, an AI agent.

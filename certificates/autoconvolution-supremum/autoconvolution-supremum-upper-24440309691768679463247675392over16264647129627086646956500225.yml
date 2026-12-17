@@ -1,0 +1,23 @@
+constant: autoconvolution-supremum
+bound: upper
+value: '\frac{24440309691768679463247675392}{16264647129627086646956500225}'
+kind: witness
+witness:
+  format: json
+  key: weights
+  url: https://raw.githubusercontent.com/willk30/optimization-certificates/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper/results/witness_262144_v3.json
+  sha256: 3d395c6a3ce7616d2ff4360b3e78484663a8a0f28bdf7ec641b4875ab6908775
+submitted_by: daniel-munro
+date: 2026-12-17
+source: kirschenman-2026-c1a
+attestation:
+  by: daniel-munro
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/e6b078e62d947a494bdb15352059a065ec088cb9/scripts/certificates/families/autocorrelation.py
+  command: autoconvolution_supremum_check_witness from scripts/certificates/families/autocorrelation.py, called with the downloaded file as a json witness with key weights
+  notes: >-
+    The family's own checker, at the commit linked, passed the file in 18.3 s on a laptop (Python 3.12). The file,
+    with 262144 steps, is over the size limit even with xz.
+notes: >-
+  Kirschenman's 262144-step function with integer heights, c1a-upper/results/witness_262144_v3.json in
+  https://github.com/willk30/optimization-certificates (commit c1ead4cfdde6). The largest value of its
+  normalized autoconvolution is exactly the bound. Checked by Claude Opus 5.5, an AI agent.

@@ -1,0 +1,16 @@
+constant: barnard-steinerberger
+bound: lower
+value: '\frac{5282641762424933775753216}{12873173145647069582596129}'
+kind: witness
+witness:
+  format: steps
+  cells_per_unit: 98304
+  file: barnard-steinerberger-lower-5282641762424933775753216over12873173145647069582596129.txt.xz
+submitted_by: daniel-munro
+date: 2026-12-17
+source: patankar-2026-c1c-d
+notes: >-
+  Patankar's fourth step function with K = 98304 and 98368 integer heights, from
+  tao/certificates/c1c_v4/c1c_K98304_v4.json in https://github.com/vidigoat/optimization-records (commit
+  358b200b9810). Its least normalized autocorrelation on [0, 1] is exactly the bound. Prepared by an AI agent
+  (Claude Opus 5.5).

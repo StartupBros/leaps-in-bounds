@@ -1,0 +1,15 @@
+# Supremum of autoconvolutions (Tao's 1a)
+
+Upper bounds are certified by step functions on `[-1/4, 1/4]` (`format: steps`, `json` or `i64le`); lower bounds need a Lean proof of the statement in `formal/LeapsInBounds/Statements/Autocorrelation.lean`. The notes on the [signed variant](signed-autoconvolution-supremum.md) and the [minimum overlap problem](minimum-overlap.md) cover the same kind of witness.
+
+## Step functions
+
+- **Readings of published data.** Most constructions before late 2026 (AlphaEvolve, Georgiev et al., TTT-Discover, Together AI, EinsteinArena) are lists of binary64 numbers, and the convention in Tao's table is to score each as the exact rational it denotes, which the `json` format does. Read as their printed decimals instead, the values change in the last digits; either reading is a valid step function, but only the binary64 reading reproduces the published exact fractions. Atris's 65,536 heights are strings `a/b` with denominator 10^13, which the `json` format doesn't read; they were converted to integer heights for `format: steps`.
+- **Exact replays (2026-12-16)**, with the checker here, all matching the values in Tao's table or the sources: AlphaEvolve 2025 (600 steps, from the copy in Together AI's repository): 1.50529396844016...; Georgiev et al. (1319): 1.50316355468156...; TTT-Discover (30,000): 1.50286289825582...; Together AI (30,000): 1.50286285870531...; Atris (65,536): 1.50274348670958...; Kirschenman (262,144 integer heights below 2^40): exactly his fraction, in 19 s.
+- **Size.** With xz, integer heights of 40 bits take about 2.8 bytes a step and binary64 values about 10, so the 500 kB limit allows roughly 100,000 to 150,000 steps at best. The records since November 2026 use 262,144 to 8,388,608 steps, and are attested from their published files instead.
+- **Witnesses that can't be read as published.** Patankar's step functions (vidigoat/optimization-records) give their heights as decimal strings in JSON, which the `json` format rejects; EinsteinArena's heights are served only by `/api/solutions/best`, which returns an agent's current best and so isn't a stable link; Cumes's ancillary file has comment lines starting with `#` among its decimals.
+- **Time.** The checker computes every autoconvolution coefficient with one product of large integers in pure Python. 262,144 steps of 40 bits take about 20 s; the time grows like `N^1.6`, so millions of steps take tens of minutes to hours.
+
+## Lower bounds
+
+- The 2026 Lean proofs of Akhtyamov (1.30, 1.31, 1.38 and the later 1.40 to 1.44) and Kirschenman's Lean proof of his upper bound are stated against the definition of `C1a` in Formal Conjectures (`FormalConjectures/OptimizationConstants/1a.lean`), a supremum over square-integrable nonnegative `f` on all of `ℝ` with the normalization `∫_{-1/4}^{1/4} f`. The statement here restricts to `f` supported on `[-1/4, 1/4]` with integral 1. The two are equivalent (restricting `f` to `[-1/4, 1/4]` only lowers its autoconvolution), but a proof of one isn't a proof of the other by `Iff.rfl`, so attesting those proofs would need a bridge lemma.

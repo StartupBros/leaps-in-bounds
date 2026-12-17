@@ -38,6 +38,14 @@ from typing import Any, Callable, Iterable, Sequence
 import numpy as np
 import yaml
 
+from certificates.families.autocorrelation import (
+    autoconvolution_supremum_check_witness,
+    barnard_steinerberger_check_witness,
+    max_autoconvolution,
+    min_autocorrelation,
+    read_heights,
+    signed_autoconvolution_supremum_check_witness,
+)
 from certificates.families.binary_code import minimum_distance_from, orbit_closure as code_orbit_closure, read_codewords, read_symmetries as read_code_symmetries
 from certificates.families.book_ramsey import largest_book
 from certificates.families.cap_set import is_cap, read_ternary_points
@@ -2237,6 +2245,146 @@ def render_minimum_overlap(constant_id: str) -> Svg | None:
     svg.add(svg.line((-2, base), (2, base), stroke=INK, stroke_width=1.5))
     return svg
 
+def _stored_witness(constant_id: str, bound: str) -> dict[str, Any] | None:
+    """The strongest witness certificate kept here for a bound, leaving out
+    attested ones whose witness is only linked."""
+    certs = [c for c in certificates().values()
+             if c["constant"] == constant_id and c["bound"] == bound and c["kind"] == "witness"
+             and "file" in c["witness"] and c["witness"].get("format") != "generator"]
+    if not certs:
+        return None
+    return (max if bound == "lower" else min)(certs, key=lambda c: c["approx"])
+
+
+def _fft_correlate(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """∑_i a_i b_{i+k} for k = -(len(a) - 1), …, len(b) - 1, in floating
+    point, for drawing only (the checker computes it exactly)."""
+    size = 1 << (len(a) + len(b)).bit_length()
+    out = np.fft.irfft(np.conj(np.fft.rfft(a, size)) * np.fft.rfft(b, size), size)
+    return np.concatenate([out[size - len(a) + 1:], out[:len(b)]])
+
+
+def _block_means(values: np.ndarray, count: int) -> np.ndarray:
+    """values averaged in count consecutive blocks of nearly equal length (or
+    left as they are, if there are fewer)."""
+    return np.array([block.mean() for block in np.array_split(values, min(count, len(values)))])
+
+
+def _steps_outline(left: float, right: float, means: np.ndarray, scale: float) -> list[tuple[float, float]]:
+    edges = np.linspace(left, right, len(means) + 1)
+    return [(left, 0.0)] + [(float(x), float(y) * scale) for a, b, y in zip(edges, edges[1:], means) for x in (a, b)] + [(right, 0.0)]
+
+
+def _thin(xs: np.ndarray, ys: np.ndarray, k: int) -> list[tuple[float, float]]:
+    """About k points of a curve, keeping the largest and smallest value of
+    each stretch so that narrow peaks still show."""
+    step = max(1, len(xs) // k)
+    points = []
+    for start in range(0, len(xs), step):
+        seg = slice(start, min(start + step, len(xs)))
+        lo, hi = start + int(np.argmin(ys[seg])), start + int(np.argmax(ys[seg]))
+        for i in sorted({lo, hi}):
+            points.append((float(xs[i]), float(ys[i])))
+    points.append((float(xs[-1]), float(ys[-1])))
+    return points
+
+
+def render_autoconvolution(constant_id: str, signed: bool) -> Svg | None:
+    """The witness for the best upper bound: a step function f on
+    [-1/4, 1/4], and below it its autoconvolution f * f on [-1/2, 1/2],
+    divided by (∫ f)², with dashed lines at its largest value (and smallest,
+    for the signed constant), which the checker compares with the bound. The
+    autoconvolution is linear between multiples of the step width, so its
+    values there draw it exactly; f is averaged down to about 300 steps."""
+    cert = _stored_witness(constant_id, "upper")
+    if cert is None:
+        return None
+    check_witness = signed_autoconvolution_supremum_check_witness if signed else autoconvolution_supremum_check_witness
+    check_witness({}, "upper", cert["value"], cert)
+    heights = read_heights(cert, nonnegative=not signed)
+    n = len(heights)
+    peak = float(max_autoconvolution(heights, signed))
+    v = np.array([float(x) for x in heights])
+    v = v * (2 * n) / v.sum()   # integral 1
+    # (f * f) at the knots -1/2 + k / (2n), k = 0..2n, is (1 / 2n) ∑_{i+j=k-1} v_i v_j
+    conv = np.concatenate([[0.0], _fft_correlate(v[::-1], v)[:2 * n - 1], [0.0]]) / (2 * n)
+    check(abs((np.abs(conv) if signed else conv).max() - peak) < 1e-6 * peak, f"{constant_id}: the autoconvolution doesn't reach its maximum")
+    means = _block_means(v, 300)
+    top = max(1e-9, float(np.abs(means).max()))
+    low = float(min(0.0, means.min()))
+    f_height, g_height, gap = 0.4, 0.45, 0.12   # panels, in units of t
+    f_scale = f_height / (top - low)
+    f_base = -low * f_scale   # where f = 0
+    g_low = -peak if signed else 0.0
+    g_scale = g_height / (peak - g_low)
+    g_base = -gap - g_height   # bottom of the lower panel
+    g_zero = g_base - g_low * g_scale
+    svg = Svg(-0.5, g_base - 0.02, 0.5, f_height + 0.01)
+    svg.add(svg.rect(-0.25, 0, 0.5, f_height, fill="#f1f3f5"))
+    outline = [(x, f_base + y) for x, y in _steps_outline(-0.25, 0.25, means, f_scale)]
+    svg.add(svg.polygon(outline, fill=FILL, stroke=EDGE, stroke_width=1, stroke_linejoin="round"))
+    svg.add(svg.line((-0.25, f_base), (0.25, f_base), stroke=INK, stroke_width=1))
+    svg.add(svg.rect(-0.25, 0, 0.5, f_height, fill="none", stroke=INK, stroke_width=1.5))
+    xs = np.linspace(-0.5, 0.5, 2 * n + 1)
+    curve = [(x, g_zero + y * g_scale) for x, y in _thin(xs, conv, 800)]
+    svg.add(svg.polygon([(-0.5, g_zero)] + curve + [(0.5, g_zero)], fill=PALETTE[1], fill_opacity=0.2))
+    svg.add(svg.polyline(curve, fill="none", stroke=PALETTE[1], stroke_width=1.5, stroke_linejoin="round"))
+    for level in ([peak, -peak] if signed else [peak]):
+        y = g_zero + level * g_scale
+        svg.add(svg.line((-0.5, y), (0.5, y), stroke=INK, stroke_width=1, stroke_dasharray="4 3"))
+    svg.add(svg.line((-0.5, g_zero), (0.5, g_zero), stroke=INK, stroke_width=1.5))
+    return svg
+
+
+def render_barnard_steinerberger(constant_id: str) -> Svg | None:
+    """The witness for the best lower bound: a step function f from 0, and
+    below it its autocorrelation ∫ f(x) f(x + t) dx for t in [0, 1], divided
+    by (∫ f)², with a dashed line at its least value there, which the checker
+    compares with the bound. The autocorrelation is linear between multiples
+    of the step width, so its values there draw it exactly. f is averaged
+    down to about 300 steps, and steps far taller than the rest, such as a
+    spike at the left end, are drawn as arrows. Such a spike makes the
+    autocorrelation near t = 0 far larger than elsewhere, so it's cut off at
+    2.5 times its least value."""
+    cert = _stored_witness(constant_id, "lower")
+    if cert is None:
+        return None
+    barnard_steinerberger_check_witness({}, "lower", cert["value"], cert)
+    k = cert["witness"]["cells_per_unit"]
+    heights = read_heights(cert, nonnegative=True)
+    n = len(heights)
+    least = float(min_autocorrelation(heights, k))
+    v = np.array([float(x) for x in heights])
+    v = v * k / v.sum()   # integral 1
+    corr = _fft_correlate(v, v)[n - 1:] / k   # at t = j / K, j = 0..n-1
+    corr = np.concatenate([corr, np.zeros(max(0, k + 1 - n))])[:k + 1]
+    check(abs(corr.min() - least) < 1e-6, f"{constant_id}: the autocorrelation doesn't reach its minimum")
+    length = n / k
+    spikes = v > 20 * np.percentile(v[v > 0], 90)
+    body = np.where(spikes, 0.0, v)
+    means = _block_means(body, 300)
+    f_height, g_height, gap = 0.4, 0.45, 0.12
+    f_scale = f_height / max(1e-9, float(means.max()))
+    g_top = min(float(corr.max()), 2.5 * least)
+    g_scale = g_height / g_top
+    g_base = -gap - g_height
+    svg = Svg(-0.02, g_base - 0.02, max(1.0, length) + 0.02, f_height + 0.08)
+    svg.add(svg.rect(0, 0, length, f_height, fill="#f1f3f5"))
+    svg.add(svg.polygon(_steps_outline(0, length, means, f_scale), fill=FILL, stroke=EDGE, stroke_width=1, stroke_linejoin="round"))
+    for i in np.flatnonzero(spikes):
+        x = (i + 0.5) / k
+        svg.add(svg.line((x, 0), (x, f_height + 0.05), stroke=EDGE, stroke_width=2))
+        svg.add(svg.polygon([(x - 0.012, f_height + 0.03), (x + 0.012, f_height + 0.03), (x, f_height + 0.065)], fill=EDGE))
+    svg.add(svg.rect(0, 0, length, f_height, fill="none", stroke=INK, stroke_width=1.5))
+    xs = np.linspace(0, 1, k + 1)
+    curve = [(x, g_base + y * g_scale) for x, y in _thin(xs, np.minimum(corr, g_top), 800)]
+    svg.add(svg.polygon([(0, g_base)] + curve + [(1, g_base)], fill=PALETTE[1], fill_opacity=0.2))
+    svg.add(svg.polyline(curve, fill="none", stroke=PALETTE[1], stroke_width=1.5, stroke_linejoin="round"))
+    svg.add(svg.line((0, g_base + least * g_scale), (1, g_base + least * g_scale), stroke=INK, stroke_width=1, stroke_dasharray="4 3"))
+    svg.add(svg.line((0, g_base), (1, g_base), stroke=INK, stroke_width=1.5))
+    return svg
+
+
 def render_unit_distance(constant_id: str, n: int) -> Svg | None:
     """The witness points, with a segment for each pair at distance 1, which
     are counted exactly and checked against the bound."""
@@ -2615,6 +2763,9 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "zarankiewicz": ("zarankiewicz-", lambda c: render_zarankiewicz(c, *ints(c, "zarankiewicz-"))),
     "hadamard-maxdet": ("hadamard-maxdet-", lambda c: render_hadamard_maxdet(c, *ints(c, "hadamard-maxdet-"))),
     "ramsey-multiplicity": ("ramsey-multiplicity-", lambda c: render_ramsey_multiplicity(c, *ints(c, "ramsey-multiplicity-"))),
+    "autoconvolution-supremum": ("autoconvolution-supremum", lambda c: render_autoconvolution(c, signed=False)),
+    "signed-autoconvolution-supremum": ("signed-autoconvolution-supremum", lambda c: render_autoconvolution(c, signed=True)),
+    "barnard-steinerberger": ("barnard-steinerberger", render_barnard_steinerberger),
 }
 
 

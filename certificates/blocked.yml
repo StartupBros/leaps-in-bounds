@@ -357,3 +357,52 @@
     vertices (thousands to millions of them), with an averaging argument relating subgraph densities to the limit, and
     for c_7 a further recursion over vertex neighborhoods. A Lean proof would need the flag algebra framework and
     checks over all those graphs.
+
+- constants: [autoconvolution-supremum]
+  bound: lower
+  reason: out-of-reach
+  checked: 2026-12-16
+  detail: >-
+    Akhtyamov's Lean proofs (registered in Palomar) are stated against the
+    definition of C1a in Formal Conjectures, a supremum over functions on all
+    of ℝ, while the statement here takes f supported on [-1/4, 1/4] with
+    integral 1. The two are equivalent, but attesting those proofs needs a
+    bridge lemma between them. See notes/autoconvolution-supremum.md.
+
+- constants: [barnard-steinerberger]
+  bound: lower
+  reason: needs-format
+  checked: 2026-12-16
+  detail: >-
+    SeanSagait's record is a spike plus a piecewise polynomial of degree 20,
+    which the checker can't read: it takes step functions only. His step
+    functions with K = 2^18 to 2^24 cells, which are earlier records, are
+    published as plain text with K as the first number, which the steps format
+    would read as a height, and they're over the size limit.
+
+- constants: [barnard-steinerberger]
+  bound: upper
+  reason: out-of-reach
+  checked: 2026-12-16
+  detail: >-
+    Barnard and Steinerberger's bound 1/(2(1 + θ_0)) is an analytic proof with
+    no Lean formalization here, and its value isn't a sum of rational multiples
+    of square roots, so it can't be stated as a radical value.
+
+- constants: [signed-autoconvolution-supremum]
+  bound: upper
+  reason: too-slow
+  checked: 2026-12-16
+  detail: >-
+    Du's and Van Horn's step functions with 13,107,200 steps of 64-bit heights
+    would take hours with the checker's pure-Python products of large integers
+    (819,200 steps took 10 minutes, and the time grows like N^1.6).
+    See notes/signed-autoconvolution-supremum.md.
+
+- constants: [signed-autoconvolution-supremum]
+  bound: lower
+  reason: out-of-reach
+  checked: 2026-12-16
+  detail: >-
+    Patankar's 1.152 is a Rouché argument with interval arithmetic about the
+    zeros of the Fourier transform, with no Lean formalization.

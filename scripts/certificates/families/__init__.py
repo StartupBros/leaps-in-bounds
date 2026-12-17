@@ -13,6 +13,7 @@ from ..family import Family
 from ..generator import GeneratorOutput, generated_witness
 from . import (
     admissible_tuple,
+    autocorrelation,
     binary_code,
     book_ramsey,
     busy_beaver,
@@ -104,6 +105,7 @@ FAMILIES: dict[str, Family] = {
     **admissible_tuple.FAMILIES,
     **hadamard_maxdet.FAMILIES,
     **ramsey_multiplicity.FAMILIES,
+    **autocorrelation.FAMILIES,
 }
 
 
