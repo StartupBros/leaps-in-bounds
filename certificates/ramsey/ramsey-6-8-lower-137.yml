@@ -1,0 +1,22 @@
+constant: ramsey-6-8
+bound: lower
+value: 137
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-8-lower-137.g6
+submitted_by: hamiltoneyeinc
+date: 2026-12-18
+notes: >-
+  Explicit 136-vertex (6,8)-Ramsey graph (clique number 5, independence number 7) proving R(6,8) >= 137:
+  3,999 red edges (43.56%, degrees 33..66), 5,181 blue edges (degrees 69..102), |Aut(G)| = 1,
+  59,277 red K_5, 0 red K_6, 322,251 blue K_7, 0 blue K_8 (SHA-256 of .g6:
+  6a303ed1f2776c4791cbb51fb36508037abe8640321264d3a9587d4c60510546). Constructed clean-room from Cremer's
+  134-vertex graph (917 / 8,911 edges modified on {0..133}, including 25 / 5,050 inside the 101-vertex core)
+  without downloading or inspecting prior 135-vertex witnesses, using AI-assisted C++ combinatorial search
+  combining breakout tabu descent, locked barrier-dissolving local surgery, and permanent-lock blue-triangle
+  obstruction surgery targeting the R(3,6) = 18 tail barrier. Submitted by Christopher Hamilton (ORCID
+  0009-0007-5367-8615), with grateful acknowledgement and partial credit to Prof. Brendan D. McKay (ANU) for
+  search-strategy advice (dropping formal UNSAT logging during exploration, all-SAT nauty deduplication, and
+  focusing verification on positive witnesses) that unlocked the search trajectory. Preprint and companion
+  archive: https://doi.org/10.5281/zenodo.25392679 and https://github.com/hamiltoneyeinc/verified-research.

@@ -1,0 +1,18 @@
+constant: book-ramsey-2-15
+bound: upper
+value: 33
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.Moment2S15N33
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_2_15
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Combine page caps with nonnegative quadratic expressions in counts of one-vertex
+  extensions of induced subgraphs. Also weight products and squares by page slack and use
+  squares of two-vertex extension counts. The proof checks the extension tables and the
+  integer coefficients of the resulting inequality. Mathlib’s eval% computes candidate
+  subtotals at elaboration time. Lean checks each one in the kernel. The balanced complete
+  bipartite red graph gives the matching lower bound. OpenAI Codex found and formalized this
+  proof under the direction of laserbear, using the BookRamseyWeighted library and its
+  dependencies.

@@ -1,0 +1,15 @@
+constant: book-ramsey-6-16
+bound: lower
+value: 42
+kind: witness
+witness:
+  format: graph6
+  data: 'hQIQPIQQPHQQQQHHQQQQQ_Ff?NB?NP_FiW@qr?KVK?p]W@a]W@aNKApBr@kO]WLa@x_uGBr@kOBrPkO@xguG{NGuLF`zEp_]FkZEO{NWuGo{NWuGw]DkZC]F_ZEpBo{BWuG~~{????'
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  On 41 vertices the largest books in the graph and its complement have 5 and 15 pages,
+  respectively. OpenAI Codex, directed by laserbear, used tabu search on edge orbits under
+  simultaneous cyclic shifts. The permutation rotates each of the consecutive blocks of
+  sizes 16, 16, 8, 1 by one vertex. The search penalizes excess common neighbors in each
+  color.

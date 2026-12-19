@@ -1,0 +1,16 @@
+constant: book-ramsey-6-14
+bound: lower
+value: 39
+kind: witness
+witness:
+  format: graph6
+  data: 'e}rCCA?b[lSwigkWRWAFoQot`cqLHRDaDWcp[QcakaWHhOg@WwnArO^Ao]g`ck`[EJR`CWuEX`HTXQ?ikR`SpWjCUIeHUaPWbcbsD`jCSeoQ`i[^Nd]T`__'
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  On 38 vertices the largest books in the graph and its complement have 5 and 13 pages,
+  respectively. OpenAI Codex, directed by laserbear, used SAT with cardinality constraints
+  to extend the 36-vertex witness of Ruslan Varfolomeev (iFrav) in
+  book-ramsey-6-14-lower-37. The original graph is induced on the first 36 vertices. Append
+  vertices in order with adjacency masks 66812515459, 70358002300. Bit j marks a red edge to
+  earlier vertex j, numbered from zero.

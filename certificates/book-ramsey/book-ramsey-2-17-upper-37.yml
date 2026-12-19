@@ -1,0 +1,16 @@
+constant: book-ramsey-2-17
+bound: upper
+value: 37
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.Density37
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_2_17
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Use a linear combination of page caps and nonnegative quadratic expressions in counts of
+  one-vertex extensions. The proof checks the transitions up to order 7 and the signs of the
+  resulting coefficients for induced subgraph counts, using integers. A balanced complete
+  bipartite red graph gives the matching lower bound. OpenAI Codex found and formalized the
+  proof under the direction of laserbear, using the BookRamseyWeighted library and its
+  dependencies.

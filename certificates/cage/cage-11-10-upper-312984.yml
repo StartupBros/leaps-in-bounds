@@ -1,0 +1,22 @@
+constant: cage-11-10
+bound: upper
+value: 312984
+kind: witness
+witness:
+  format: generator
+  file: cage-11-10-upper-312984.py
+  output: sparse6
+  output_sha256: "f9aa5fed3e2556d9b3200434d7b9ab3fa0622ec3ab0a5b61eda8670be973fe9a"
+submitted_by: calderaprime
+date: 2026-12-18
+notes: >-
+  A 11-regular graph of girth 10 on 312984 vertices: Hashimoto's 11-regular induced subgraph H_1(11) of the split Cayley hexagon H(11) (Theorem 3.1, lambda = 1, 313874 vertices, girth 12 as an induced subgraph of H(11)),
+  after 445 of Hashimoto's bipartite edge-bijection splices (hashimoto-2026-cages, Theorem 4.1(c)) instead of one.
+  Each splice deletes the two ends x, y of an edge and joins the other neighbours of x one to one to those of y,
+  keeping the graph 11-regular and bipartite and removing 2 vertices. In H_1(11) the other neighbours of x and y are
+  at distance at least 9 apart once x and y are gone, so one splice leaves girth 10; further splices are kept only if each
+  new edge still lies on no cycle shorter than 10, so splices far apart combine. The splices, found by a randomized
+  greedy search (random edge, up to a few random pairings, kept if a bidirectional search from the ends of each new
+  edge finds no cycle shorter than 10), are listed in the generator, which builds H_1(11) with the code of
+  cage-13-10-upper-729064 and checks that each splice deletes an edge
+  and adds a perfect matching between the right neighbourhoods. Found by Claude Opus 5.5, an AI agent; the family's checker passes the generator's output in 783 s on a 2-core cloud machine running other jobs.

@@ -1,0 +1,15 @@
+constant: book-ramsey-4-16
+bound: upper
+value: 40
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.DensityM4S16N40
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_4_16
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Use a linear combination of page caps and nonnegative quadratic expressions in counts of
+  one-vertex extensions. The proof checks the transitions up to order 6 and the signs of the
+  resulting coefficients for induced subgraph counts, using integers. OpenAI Codex found and
+  formalized the proof under the direction of laserbear, using the BookRamseyWeighted
+  library and its dependencies.

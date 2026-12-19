@@ -1,0 +1,16 @@
+constant: book-ramsey-9-13
+bound: upper
+value: 45
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.GapFour
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_9_13
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  A degree and page-deficit identity followed by a parity obstruction gives an upper bound
+  of 4s - 7 for B_(s-4) versus B_s for every s at least 5 other than 70. The proof also
+  characterizes a possible exception through a strongly regular graph with parameters
+  (273,136,65,70). This extends the earlier gap-four work of NeoKazuya. The lower-bound
+  graph is in #588. OpenAI Codex found and formalized the proof under the direction of
+  laserbear, using the BookRamseyWeighted library and its dependencies.

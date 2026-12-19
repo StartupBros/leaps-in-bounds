@@ -1,0 +1,16 @@
+constant: book-ramsey-2-19
+bound: upper
+value: 41
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.RayTwo
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_2_19
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Specialize a uniform inequality for a red two-page book versus a blue book with at least
+  19 pages. Count induced subgraphs and combine page caps with squares of weighted extension
+  counts. Check the coefficients and their slopes by integer arithmetic. A balanced complete
+  bipartite red graph gives the matching lower bound. OpenAI Codex found and formalized the
+  proof under the direction of laserbear, using the BookRamseyWeighted library and its
+  dependencies.

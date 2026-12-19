@@ -1,0 +1,16 @@
+constant: cage-7-10
+bound: upper
+value: 18648
+kind: witness
+witness:
+  format: sparse6
+  file: cage-7-10-upper-18648.s6.xz
+submitted_by: calderaprime
+date: 2026-12-18
+notes: >-
+  The bipartite double cover (the tensor product with K_2) of the 7-regular graph of girth 9 on 9324 vertices of
+  cage-7-9-upper-9324 (from S. Taghiyev's Zenodo deposit doi:10.5281/zenodo.24121626): vertex v of that graph becomes
+  v and v + 9324 here, and each edge uv becomes the edges u (v + 9324) and (u + 9324) v. The double cover of a graph is
+  bipartite, and its girth is the least of the graph's even cycle lengths and twice its odd ones, so the cover of a
+  graph of girth 9 with a 10-cycle has girth 10, which gives n(k, g + 1) <= 2 n(k, g) for odd g. Built and checked by
+  Claude Opus 5.5, an AI agent; the family's checker passes the file in about 2 s.

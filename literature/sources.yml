@@ -12101,3 +12101,10 @@ liu-2026-ramsey-records-4-11-103:
   url: "https://github.com/jamesal1/ramsey_records/blob/5ea9f99d4c20ae775455944d2814d1fbad5c5bee/graphs/K4_K11_n102.g6"
   notes: "Not peer reviewed. Self-archived explicit graph on 102 vertices (graphs/K4_K11_n102.g6, graph6) with no K_4 and no independent set of size 11, giving R(4,11) >= 103; the repository's page for it is records/K4_K11_n102.md. Method: Tabu search, AlphaEvolve R(4,13) method. Dated by the commit that first added the graph (the repository's own found date is 2026-12-10). The graph was not checked for this entry."
   added_by: daniel-munro
+
+maharaj-2026:
+  string: "T. Maharaj, Quaternary Preparata codes are quasi-perfect covering codes in the Hamming metric, arXiv:2610.03760 (2026)."
+  date: "2026-09-27"
+  url: "https://arxiv.org/abs/2610.03760"
+  notes: "Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m, so K_4(n, 2) <= 4^(n-m-1) for n >= 2^m; m = 3 is the octacode, giving K_4(8, 2) <= 256 (Corollary 10, improving 352). Table 2 lists a 48-word code showing K_4(6, 2) <= 48 (Proposition 12, improving 52). For n = 9 to 11 the corollary gives nothing better than earlier bounds."
+  added_by: sc0ttbr0wn

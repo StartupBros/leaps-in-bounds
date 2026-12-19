@@ -1,0 +1,45 @@
+module
+
+public import LeapsInBounds.Proofs.BookRamseyMore.Blocks
+public import LeapsInBounds.Proofs.BookRamseyMore.Atlas5L6
+public import LeapsInBounds.Proofs.BookRamseyMore.Subtotals
+import Mathlib.Tactic.Eval
+meta import LeapsInBounds.Proofs.BookRamseyMore.Blocks
+meta import LeapsInBounds.Proofs.BookRamseyMore.Atlas5L6
+meta import LeapsInBounds.Proofs.BookRamseyMore.Subtotals
+
+@[expose] public section
+
+namespace LeapsInBounds.Proofs.BookRamseyMore.Flags
+open LeapsInBounds.Proofs.BookRamseyWeighted
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option exponentiation.threshold 20000
+
+def wM5S14N39_28 : List (ℕ × ℕ) := [
+    (1250003, 0x8000800080007f6a80007f817ae77830800081158256839582c3843b8000800080008000800080da800080b87e16803380007e6e80e17fe981097fe480008000),
+    (102255, 0x8000800080007db580007db57e807db380007db57e807db37e807db381e9800080008000800087d0800087d081438046800087d0814380468143804682798000),
+    (187700, 0x8000800080007fff80007fff87d07cdb80007fff87d07cdb87d07cdb873d80008000800080007f0d80007f0d7fef7efa80007f0d7fef7efa7fef7efa81d78000),
+    (3820937, 0x80008000800082e480007d077fca7ff38000801587d081ef78667e1e800080008000800080017b427fff84e0801a7fed80007fde7c4b82cd839b7d4780008000)]
+
+def wM5S14N39_29 : List (ℕ × ℕ) := [
+    (204467, 0x8000800080008000800082e082e07ffa80007d207d20800680008000800080008000800080008000800087d087d081b48000783078307e4c8000800080008000),
+    (1291615, 0x80008000800080008000793379337830800086cd86cd87d08000800080008000800080008000800080007d5b7d5b7d96800082a582a5826a8000800080008000),
+    (15931, 0x80008000800080008000783087d080008000783087d0800080007b2c84d4800080007ace8532800080007e5981a7800080007e5981a78000800081947e6c8000),
+    (83198, 0x800083b583b57aa8800087d087d07d0b800087d087d07d0b7d997d7d7d7d7dd180007fab7fab7d77814a7bfe7bfe83fc814a7bfe7bfe83fc80f984b184b17e15),
+    (280111, 0x8000829582957e658000812f812f7f508000812f812f7f5083047eb37eb37e5e800083ae83ae7ed987d0816681667f1b87d0816681667f1b83de7ef57ef57e9d),
+    (5186673, 0x800087d087d0831e80007e817e817fb680007e817e817fb6813c802980297f55800080ea80ea7faf83ce80c580c57f8683ce80c580c57f867df27fb37fb3823e),
+    (2032395, 0x8000846084607c888000800480047c1e8000800480047c1e7fdd7ed17ed17e1f800085c185c17f5787d081c981c97f3c87d081c981c97f3c811581468146820c)]
+
+def raw_packetM5S14N39_19 : Packet := (plus (sqBlock 39 5 E5_6 (E5_5[28]?.getD []) wM5S14N39_28) (sqBlock 39 5 E5_6 (E5_5[29]?.getD []) wM5S14N39_29))
+
+def packetM5S14N39_19 : Packet := fromPair (eval% toPair (raw_packetM5S14N39_19))
+
+theorem negM5S14N39_19 {A : Mat 39} (h : Avoiding 4 13 A) :
+    Nonpos (freq A 7 S5_7) packetM5S14N39_19 := by
+  have eq : raw_packetM5S14N39_19 = packetM5S14N39_19 := by decide +kernel
+  rw [←eq]
+  exact (Nonpos.plus (squares_ok h V5_5 V5_6 (i:=28) (by decide) (by decide) wM5S14N39_28)
+    (squares_ok h V5_5 V5_6 (i:=29) (by decide) (by decide) wM5S14N39_29))
+
+end LeapsInBounds.Proofs.BookRamseyMore.Flags

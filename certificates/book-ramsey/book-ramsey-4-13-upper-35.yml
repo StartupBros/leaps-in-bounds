@@ -1,0 +1,15 @@
+constant: book-ramsey-4-13
+bound: upper
+value: 35
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.Finite
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_4_13
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Count ordered pairs of pages on a red edge. A degree bound on red four-cliques controls
+  the contribution of adjacent pages. Combining this with a weighted count of missing pages
+  gives an integer inequality in the vertex degree and the number of pages on the spine.
+  OpenAI Codex found and formalized the proof under the direction of laserbear, using the
+  BookRamseyWeighted library and its dependencies.

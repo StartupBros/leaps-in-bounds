@@ -1,0 +1,23 @@
+constant: cage-8-10
+bound: upper
+value: 38848
+kind: witness
+witness:
+  format: generator
+  file: cage-8-10-upper-38848.py
+  output: sparse6
+  output_sha256: "41c5bcfe0fb950b9f3651b8456ac54fde9ebb78a8eaf51a82836f87dcebfc220"
+submitted_by: calderaprime
+date: 2026-12-18
+notes: >-
+  An 8-regular graph of girth 10 on 38848 vertices: the incidence graph of the split Cayley hexagon H(7) (girth 12),
+  after 184 of Hashimoto's bipartite edge-bijection splices (hashimoto-2026-cages, Theorem 4.1(c)) instead of one.
+  Each splice deletes the two ends x, y of an edge and joins the other neighbours of x one to one to those of y,
+  keeping the graph 8-regular and bipartite and removing 2 vertices. In H(7) the other neighbours of x and y are
+  at distance 9 apart once x and y are gone, so one splice leaves girth 10; further splices are kept only if each
+  new edge still lies on no cycle shorter than 10, so splices far apart combine. The splices, found by a randomized
+  greedy search (random edge; each candidate new edge tested alone, then a perfect matching of the compatible pairs;
+  the splice kept if a bidirectional search from the ends of each new edge finds no cycle shorter than 10), are listed in the generator, which builds H(7) with the code of
+  cage-11-10-upper-313872 (GF(3) and GF(4) added to its field table) and checks that each splice deletes an edge
+  and adds a perfect matching between the right neighbourhoods. Found by Claude Opus 5.5, an AI agent; the
+  family's checker passes the generator's output in about 11 s.

@@ -1,0 +1,21 @@
+constant: covering-code-5-7-2
+bound: upper
+value: 500
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    0000000
+    1241000
+    0422000
+    1113000
+  linear:
+  - '2014100'
+  - '2143010'
+  - '1102001'
+submitted_by:
+  github: sc0ttbr0wn
+  name: Scott Brown
+  affiliation: Presencis
+date: '2026-12-18'
+notes: 'Found by AI agent (Antigravity) using Layer-DP Matrix Method simulated annealing over GF(5) (4 cosets of a linear [7,3] code with parity-check matrix [I_4 | A], 625 syndromes) in 0.12s; independently checked over all 5^7 = 78,125 words.'

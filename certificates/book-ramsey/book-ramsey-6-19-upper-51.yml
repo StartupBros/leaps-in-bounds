@@ -1,0 +1,16 @@
+constant: book-ramsey-6-19
+bound: upper
+value: 51
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.DensityM6S19N51
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_6_19
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  Combine page caps with nonnegative quadratic expressions in counts of one-vertex
+  extensions of induced subgraphs. The proof checks the extension tables and the integer
+  coefficients of the resulting inequality. Mathlib’s eval% computes candidate subtotals at
+  elaboration time. Lean checks each one in the kernel. OpenAI Codex found and formalized
+  this proof under the direction of laserbear, using the BookRamseyWeighted library and its
+  dependencies.

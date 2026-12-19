@@ -1,0 +1,15 @@
+constant: book-ramsey-4-14
+bound: lower
+value: 34
+kind: witness
+witness:
+  format: graph6
+  data: '`{aCCAFdcqPge_V?CCx@qGF?_U@@SAU?hR?gTO@a[?SD]HuKr\ELSyqGlZdAKzN?Shus?mIxo@xGnOAQldo@WwlW?'
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  On 33 vertices the largest books in the graph and its complement have 3 and 13 pages,
+  respectively. Under the direction of laserbear, OpenAI Codex searched the
+  vertex-transitive graph census of Gordon Royle and Derek Holt (2020, DOI
+  10.5281/zenodo.4010122). This is the unmodified graph from alltrans33.tar, member
+  alltrans33_k=12.gz, line 663 counted from 1. The graph is due to the census authors.

@@ -1,0 +1,14 @@
+constant: book-ramsey-9-12
+bound: upper
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyMore.GapThreeInstances
+  theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_9_12
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  This is a direct application of the theorem upperBound_sub_three by NeoKazuya in
+  BookRamseyGap34. The only numerical condition beyond the size is that 11 is not a square.
+  The lower-bound graph is in #588. OpenAI Codex supplied the specialization under the
+  direction of laserbear.

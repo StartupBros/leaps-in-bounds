@@ -1,0 +1,18 @@
+constant: book-ramsey-3-20
+bound: upper
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyB3.BookTwenty
+  theorem: LeapsInBounds.Proofs.BookRamseyB3.At43.upper20
+submitted_by: laserbear
+date: 2026-12-18
+notes: >-
+  The red complete bipartite graph with two parts of size 21 gives the matching lower bound.
+  Five integer tables for a cubic sum of squares force an ordinary red triangle with three
+  degree-14 vertices and two pages on each side. Following adjacent triangles around a
+  corner would then give seven common red neighbors to a pair that can have only six. The
+  proof checks the tables in the Lean kernel. The cycle argument is independent of an
+  earlier SAT calculation. The proof was found and formalized by OpenAI Codex under the
+  direction of laserbear. It uses the BookRamseyWeighted and BookRamseyGen libraries,
+  building on the methods of tre1d (#213, #220, #223) and HITESH4577 (#129).
