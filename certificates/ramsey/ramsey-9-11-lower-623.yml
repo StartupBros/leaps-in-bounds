@@ -1,0 +1,25 @@
+constant: ramsey-9-11
+bound: lower
+value: 623
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Ramsey911623
+  theorem: LeapsInBounds.Proofs.Ramsey911623.lower
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-18
+notes: >-
+  Proves R(9, 11) >= 623 via an explicit 622-vertex (9, 11)-Ramsey graph (87,017 red edges,
+  106,114 blue edges, red degrees 43..317 with 29 distinct degrees, |Aut| = 1 via nauty,
+  exact omega = 8 and alpha = 10) constructed by the Twin-Partition Gluing Theorem
+  (formalized in LeapsInBounds.Proofs.RamseyTwin.GluingCore), advancing our own prior
+  ramsey-9-11-lower-622 record by +1. Glues MathonComp(564) (from Paley(281)) with the unique
+  26-regular (9, 3; 35)-graph H_35 across m = 23 false twins (65 blue edges in G[S], 6 red
+  K_8's), localizing clique verification to Paley(281) CN_R(0,1) (69 vertices, 434 peels),
+  H_35 (35 vertices, 26 peels), and the 81-vertex core K_core(81) (1,876 red edges,
+  |Aut| = 1, 1,125 peels) — 1,585 kernel-checked peels total. Found by AI-assisted
+  mathematical development using a CaDiCaL 1.9.5 CEGAR-SAT solver pre-seeded with exact
+  K_8-covering clauses (0.10 s, 25 iterations, 4,904 clauses), cracking the m = 23 barrier
+  where earlier tabu search stalled; pure-kernel Lean 4.36.0 proof (zero sorry, zero
+  native_decide, axioms [propext, Classical.choice, Quot.sound] only).
