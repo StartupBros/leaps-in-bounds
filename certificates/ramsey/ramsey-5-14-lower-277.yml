@@ -1,0 +1,24 @@
+constant: ramsey-5-14
+bound: lower
+value: 277
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-14-lower-277.g6
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-27
+notes: >-
+  A graph on 276 vertices with 13,284 edges, made with the ordered six-label lift of J. A. Liu
+  (github.com/Jamesal1/ramsey_records, proofs/ORDERED.md). Take a triangle-free graph G with its vertices in some
+  order and no five vertices A < B < C < D < E for which AC, AD, BD, BE and CE are all edges. Each vertex x becomes
+  six vertices (x, b, i), with b in {0, 1} and i in Z_3. Join two vertices of the same x when their b differ. For an
+  edge xy of G, join every vertex of x to every vertex of y. For a non-edge with x < y, join (x, b, i) to
+  (y, b, i + 1) only. The result has no 5-clique, and its largest independent set is at most 3 larger than that of G
+  when G has an independent set of at least 3 vertices. Here G is the 46-vertex graph of G. Exoo (Electron. J.
+  Combin. 20(1) (2013) #P68; ramseygraphs.org 3-11-46-1), which has no independent set of size 11. Simulated
+  annealing found an order of its vertices that meets the condition. First published on 2026-12-23 in
+  doi:10.5281/zenodo.25579221. C. Hamilton published the same bound earlier that day
+  (doi:10.5281/zenodo.25574630, Part III). Found and checked by AI agents (Claude, Anthropic) directed by Will
+  Mitchell.
