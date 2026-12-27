@@ -27427,6 +27427,11 @@ ramsey-9-14-upper-181055:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-9-15-lower-1189:
+  sha256: 3a0389b17b9065b7a60bc0f12775dd8c95cdacc124bde5f66621facfc4249dd5
+  checker: a76e62d58b69867ce5695338aa766a87ba099d8f
+  verified_by: daniel-munro
+  date: '2026-12-27'
 ramsey-9-15-lower-563:
   sha256: c8b608d900b84aeabb0571be24e7d59072f9d1f0eab90245d3d84f5e78baa5ad
   checker: 5af057d28c18484643637ed3cb84d61047407389
