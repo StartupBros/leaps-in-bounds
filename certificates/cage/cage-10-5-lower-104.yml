@@ -1,0 +1,24 @@
+constant: cage-10-5
+bound: lower
+value: 104
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageFiveTwo
+  theorem: LeapsInBounds.Proofs.CageFiveTwo.lower_10_5
+submitted_by: calderaprime
+date: 2026-12-27
+source: eroh-schwenk-1999
+notes: >-
+  Lean proof written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. Not a new bound:
+  it is due to L. Eroh and A. Schwenk (eroh-schwenk-1999), as cited in the literature here. No 10-regular graph of
+  girth 5 has 103 = k^2 + 3 vertices. In such a graph every vertex has exactly two vertices at distance more than 2,
+  and the adjacency matrix A satisfies A^2 + A - (k-1)I = J - Q, where J is the all-ones matrix and Q is the adjacency
+  matrix of a union of cycles. The matrix 2A + I has trace k^2 - 2k + 2 = 82 on the vectors with sum zero, and there
+  its eigenvalues l satisfy l^2 = 4k - 3 - 4(z + 1/z) for roots of unity z of order L at most k^2 + 3. If l is not in
+  Q(z), then l and -l are conjugate and cancel in the trace. For every L this is shown by a prime p = 1 mod L modulo
+  which 4k - 3 - 4(z + 1/z) is not a square for some z of order L (CageFiveCert; Lean's kernel checks these primes
+  with decide +kernel, no native code). So the trace would be 0, a contradiction. Order k^2 + 2 is excluded by
+  CageBrown, and k^2 + 1 by the bound for diameter 2, both already here. The proof is the mirror image of the one for
+  diameter 2 and defect 2 in DefectTwoFinal, which follows an idea of Conde and Gimbert (conde-gimbert-2008); prime
+  certificates of this kind were first described by Generalised Superintelligence
+  (https://generalised.si/research/moore-bound-defect-two) for that problem.

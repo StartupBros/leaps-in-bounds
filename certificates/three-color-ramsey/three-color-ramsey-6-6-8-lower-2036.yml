@@ -1,0 +1,15 @@
+constant: three-color-ramsey-6-6-8
+bound: lower
+value: 2036
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-6-6-8-lower-2036.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_2035 avoiding K_6, K_6, and K_8. Extended the verified
+  circulant K_2020 (three-color-ramsey-6-6-8-lower-2021) by adding 15 orbit-symmetric
+  vertices under the order-50 multiplier subgroup <279> (51 vertex orbits) via
+  clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++ bitset MCQ). Search and
+  verification by Antigravity (Google DeepMind) for pinetail-a.

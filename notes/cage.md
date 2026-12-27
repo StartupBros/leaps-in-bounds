@@ -58,6 +58,11 @@ Generators and search programs mostly aren't kept in the repository. Each certif
 - **Adding a perfect matching to H(q) opposite a flag** (q-regular, bipartite, `2 q^5` vertices), aiming at `(q + 1, 10) <= 2 q^5`, didn't work. Each point has a few lines at distance 9 (48 for q = 4, 40 for q = 5), and random perfect matchings among those pairs close cycles of length 4 to 8 through two matching edges (q = 4). In D(5, q) (girth 10 with the equations l11 - p11 = l1 p1, l12 - p12 = l11 p1, l21 - p21 = l1 p11, l22 - p22 = l1 p12), the matchings p -> [A p + c] with A diagonal reached girth 8 at best in 2000 trials (q = 5).
 - **D(5,q), degree q, girth 10, `2 q^5` vertices:** Lazebnik, Ustimenko and Woldar 1997, Theorem A; used for (7,10) 33614.
 
+- **Cyclic excision with conflict counts for girth 10.** In the quadric model of H(9) below use the matrix with rows (0,0,1), (1,0,0), (0,1,t) over F_3[t]/(t^2+1). Its 1460 orbits of size 91 give a small voltage graph. Delete independent orbits and match the ten neighbours at each deleted vertex, transporting port numbers by the cyclic action. Keep parallel incidences of the quotient distinct even when they lead to the same orbit.
+  - At each potential centre count the 10-cycles through each pair of incident edges. The sum for a matching estimates the cost of adding it. These cycles are detected by pairs of length-five non-backtracking walks with distinct first steps meeting at their ends. After a move, update only cycles meeting changed vertices or matching edges. When enumerating from each of j affected locations on a cycle, charge 2520/j at each to avoid double counting. A zero count alone does not certify a simultaneous orbit move.
+  - Greedy packing with rollback reached 30 orbits (mt19937 seed 126), small random removals and refills reached 32. To escape, sample low-cost matchings, trace the obstructing cycles to earlier matching edges, undo a small set of orbits hitting those cycles and try to refill. This reached 34 orbits, then 35 allowing repeated quotient neighbours (seed 8127). A short tabu tenure on recently changed orbits reached 37 line orbits (seed 67561). Check any restored centres too. In the final graph each new edge must have disjoint closed radius-four balls from its two ends with that edge omitted. A full girth check also establishes equality.
+  - With descending orbit and phase labels, sparse6 has runs of rows of ten 18-bit records. An XZ delta filter at distance 30 bytes before LZMA2 compresses the graph and a shift permutation together to under 100 kB.
+
 ### Girth 12
 
 - **`k = q+1`:** the incidence graph of the split Cayley hexagon H(q), which meets the Moore bound. Points are on `X0X4 + X1X5 + X2X6 = X3^2`, and lines are the lines on it with `p12=p34, p54=p32, p20=p35, p65=p30, p01=p36, p46=p31`. The last equation is often misremembered as `p46=p03`, which gives the wrong number of lines. H(q) can also be built from the split octonions.
@@ -248,6 +253,15 @@ The `CageRange_<k>_<g>` modules prove n(k,g) > M + E, where M is the Moore bound
 - **Controls.** The McGee graph, the (k,5) cages for k = 3 to 6 and other known graphs are not excluded; at (3,7) the search stops at the spectrum of the McGee graph.
 
 Where it stops: in nearly every pair, at an integer point that satisfies all these inequalities (floating point), so more excess needs a new inequality. For k = 3 the intervals merge at girth 9 and 15 or the bounds fall short of the known ones. At girth 5 it gives k² + 4 for k = 14, 16, 18, 20, which Mghirbi and Douglas (Zenodo 10.5281/zenodo.25543056) prove for all k >= 5 except 7 and 57.
+
+### Girth 5: more traces
+
+`CageFiveCount` sharpens this for g = 5, where there are only two intervals, left and right of -1/2, and one integer to pin down: the number p of eigenvalues in the right one.
+
+- **Third moments.** With u = k - 1 - x - x^2, the eigenvalue of B, the certificates also use u^3 and x u^3. This brings in tr(B^3) and tr(AB^3), of which only the signs and tr(AB^2) + tr(B^3) <= (e^2 - e)n are needed. Fourth moments weren't needed for k <= 20.
+- **Edges among far vertices.** tr(AB^2) counts, twice, the edges of G inside the sets of e vertices far from a vertex, so it is at most 2 ex(e; C3, C4) n. This is needed for e = 4 (at most three edges), not for e = 3 or 5.
+- **Where it works.** The length of the range for p is roughly proportional to e^(3/2) / sqrt(k), so it shrinks as k grows; whether it contains an integer depends on k. It fails for excess 2 at k = 12, excess 3 at k = 8, 16 and 18, and excess 4 at k = 9 and 13 (floating point).
+- **Size.** Importing `CageFiveTwo` brings a certificate close to the 500 kB limit, so excess 2 is redone with the new method where possible.
 
 ## Counting eigenvalues at even girth in Lean
 

@@ -30,6 +30,8 @@ python scripts/check_certificates.py --allow-pending --new certificates/<family>
 sh scripts/build.sh check   # process and check all the data, without building the site
 ```
 
+Checking large Ramsey graphs is much faster with a C++ compiler (GCC or Clang) installed.
+
 Lean proofs also need [elan](https://github.com/leanprover/elan) and Mathlib (`cd formal && lake exe cache get`).
 
 ## MCP server

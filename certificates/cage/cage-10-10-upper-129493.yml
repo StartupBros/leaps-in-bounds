@@ -1,0 +1,29 @@
+constant: cage-10-10
+bound: upper
+value: 129493
+kind: witness
+witness:
+  format: sparse6
+  file: cage-10-10-upper-129493.s6.xz
+  automorphisms: true
+submitted_by: nbcctwya
+date: 2026-12-27
+notes: >-
+  Found using OpenAI Codex with parallel agents, at the direction of Alark.
+  Start from the full incidence graph of the split Cayley hexagon H(9)
+  in the coordinates of calderaprime used by Minfeng Zhu in
+  cage-10-10-upper-130350. No prior deletions are used. Apply the
+  neighbour pairings of Exoo et al. (arXiv:2511.07247) with the cyclic
+  orbit excision strategy of Romio Gemeda (PR 877) to degree 10.
+  In coordinates (a,v,w) on the quadric a^2 + v dot w = 0, act by
+  (a,Mv,M^(-T)w) where the rows of M are (0,0,1), (1,0,0), (0,1,t)
+  over F_3[t]/(t^2+1). This gives 1460 orbits of size 91.
+  Maintain incremental 10-cycle counts at pairs of incident edges.
+  Trace conflicts to earlier pairings, undo small sets of orbits and
+  refill with a short tabu list. The search selected 37 orbits of lines.
+  Delete their 3367 vertices and join the ten neighbours of each in five
+  pairs, equivariantly. The resulting graph has 129493 vertices and 647465 edges.
+  A separate all-source BFS checks the girth without symmetry reduction.
+  Surviving vertices are in descending orbit and phase order. The second
+  line is the shift by minus one within each consecutive block of 91.
+  XZ with a delta filter of 30 bytes exploits consecutive sparse6 rows.

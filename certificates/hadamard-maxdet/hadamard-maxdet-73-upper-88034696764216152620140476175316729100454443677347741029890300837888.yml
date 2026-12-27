@@ -1,0 +1,11 @@
+constant: hadamard-maxdet-73
+bound: upper
+value: 88034696764216152620140476175316729100454443677347741029890300837888
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardMaxdetUpper
+  theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_73
+submitted_by: pinetail-a
+date: 2026-12-27
+source: barba-1933
+notes: "Barba's bound (1933) |det M|^2 <= (2n - 1)(n - 1)^(n - 1) combined with 2^(n - 1) | det M for n = 73 = 4*18 + 1, tightening the irrational Barba bound to the largest multiple of 2^72 below it (2^72 * 18642072165208156283939120099711127788045940803). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

@@ -1,0 +1,17 @@
+constant: three-color-ramsey-4-7-10
+bound: lower
+value: 1921
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-7-10-lower-1921.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_1920 avoiding K_4, K_7, and K_10. Started from a pure
+  1D circulant K_1919 obtained via the Chinese Remainder Theorem isomorphism
+  Z_19 x GF(101) -> Z_1919 using cyclic Paley-layer Lazy-SAT (CaDiCaL 195 + C++
+  bitset MCQ; the K_1919 circulant also passes scripts/verify_certificates.py
+  --dry-run in 236s), then added 1 orbit-symmetric vertex under the order-25
+  multiplier subgroup <58> (95 vertex orbits) via clause-cached incremental
+  Lazy-SAT. Search and verification by Antigravity (Google DeepMind) for pinetail-a.

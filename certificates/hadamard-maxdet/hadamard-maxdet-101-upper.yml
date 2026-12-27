@@ -1,0 +1,11 @@
+constant: hadamard-maxdet-101
+bound: upper
+value: 141774468787578252029556185427085779261122845242959254781838386206672517949036974079937290044725788672
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardMaxdetUpper
+  theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_101
+submitted_by: pinetail-a
+date: 2026-12-27
+source: barba-1933
+notes: "Barba's bound (1933) |det M|^2 <= (2n - 1)(n - 1)^(n - 1) combined with 2^(n - 1) | det M for n = 101 = 4*25 + 1, tightening the irrational Barba bound to the largest multiple of 2^100 below it (2^100 * 111840335784997063962385208871794576256412969447446845126128846042964172). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

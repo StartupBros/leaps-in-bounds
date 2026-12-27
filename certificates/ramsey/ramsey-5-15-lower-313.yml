@@ -1,0 +1,19 @@
+constant: ramsey-5-15
+bound: lower
+value: 313
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-15-lower-313.g6
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-27
+notes: >-
+  A graph on 312 vertices with 16,854 edges, made with the ordered six-label lift of J. A. Liu
+  (github.com/Jamesal1/ramsey_records, proofs/ORDERED.md); the notes of ramsey-5-14-lower-277 give the edge rule.
+  The base is the 52-vertex triangle-free graph of A. Nagda, P. Raghavan and A. Thakurta (arXiv:2603.09172;
+  ramseygraphs.org 3-12-52-2), which has no independent set of size 12. Simulated annealing found an order of its
+  vertices that meets the lift's condition. First published on 2026-12-23 in doi:10.5281/zenodo.25579221.
+  C. Hamilton published the same bound earlier that day (doi:10.5281/zenodo.25574630, Part III). Found and checked
+  by AI agents (Claude, Anthropic) directed by Will Mitchell.

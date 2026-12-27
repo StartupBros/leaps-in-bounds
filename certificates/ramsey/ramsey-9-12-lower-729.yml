@@ -17,11 +17,3 @@ notes: >-
   The result is a 728-vertex 384-regular graph with no K_9 and no independent set of size 12. Kuznetsov
   (Section 6) states R(9, 12) >= 729 as this consequence of Theorem 9.
   Built and checked with Claude Opus 5.5 (an AI agent, Anthropic), December 2026.
-attestation:
-  by: himin397
-  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c2724eb8fa1b789ef527ea6d63f2f6263e5739d9/scripts/certificates/families/ramsey.py
-  command: python scripts/verify_certificates.py --dry-run ramsey-9-12-lower-729
-  notes: >-
-    The family's own checker, at the commit linked, passed the graph6 witness here in 2.1 hours
-    on a laptop (7670 s, with other checks running at the same time), which is over the time allowed for
-    checking here.

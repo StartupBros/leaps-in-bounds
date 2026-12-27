@@ -36,7 +36,7 @@ from .decide import Conversation, Decision, ask, decide
 from .github import (
     BOT, MAINTAINER, REPO, api, api_list, conflict_message, gh, git, merge_commit, run_url, set_status, statuses,
 )
-from .rules import KINDS, check_rules, shorten
+from .rules import KINDS, check_rules, listing, shorten
 
 CHECKED = "contribution/checked"
 REVIEWED = "contribution/reviewed"
@@ -60,9 +60,12 @@ BUILD_MINUTES = 20
 # A check that has been running longer than this must have been lost
 CHECK_HOURS = 7
 
-FOOTER = ("\n\n<sub>This was handled automatically, with the help of AI. If something looks wrong, say so here and "
-          "it will be looked at again. [How this works]"
-          f"(https://github.com/{REPO}/blob/main/.github/PIPELINE.md)</sub>")
+
+def footer(reviewed: bool) -> str:
+    """The end of each comment, which mentions AI only if it had a part."""
+    how = "after a review by Claude, an AI" if reviewed else "by programs"
+    return (f"\n\n<sub>This was handled automatically, {how}. If something looks wrong, say so here and it will be "
+            f"looked at again. [How this works](https://github.com/{REPO}/blob/main/.github/PIPELINE.md)</sub>")
 
 
 def now() -> datetime.datetime:
@@ -103,7 +106,8 @@ class State:
             self.checking = age < datetime.timedelta(hours=CHECK_HOURS)
         elif checked and checked["state"] == "success":
             self.checks = load_artifact(checked["target_url"], f"contribution-{self.pr.number}", "checks.json", self.artifacts)
-            if self.checks and self.checks["head"] != self.pr.head:
+            # One without "attested" is from before attested certificates were reviewed
+            if self.checks and (self.checks["head"] != self.pr.head or "attested" not in self.checks):
                 self.checks = None
         reviewed = self.latest(REVIEWED)
         if reviewed:
@@ -113,32 +117,36 @@ class State:
 
     def conversation(self) -> Conversation:
         result = Conversation(held=HELD_LABEL in self.pr.labels)
-        marker = f"<!-- contribution:ask:{self.pr.head} -->"
+        asked, held = (f"<!-- contribution:{kind}:{self.pr.head} -->" for kind in ("ask", "hold"))
         self.comments = api_list(f"issues/{self.pr.number}/comments")
         for comment in self.comments:
             time_ = queue.parse_time(comment["created_at"])
             login = comment["user"]["login"] if comment["user"] else ""
-            if login == BOT and marker in comment["body"]:
+            if login == BOT and asked in comment["body"]:
                 result.asked = time_
                 result.asks += 1
+            elif login == BOT and held in comment["body"]:
+                result.holds.append(time_)
             elif login == self.pr.author:
                 result.replied = time_
         reviewed = self.latest(REVIEWED)
         if reviewed:
             result.reviewed = queue.parse_time(reviewed["created_at"])
-        result.approved = is_approved(self.pr.number, self.pr.labels, queue.received_at(self.pr.head))
+        result.approved = approved_at(self.pr.number, self.pr.labels, queue.received_at(self.pr.head))
         return result
 
 
-def is_approved(number: int, labels: list[str], received: datetime.datetime | None) -> bool:
-    """Whether the maintainer has approved this version: added the label
-    themselves, after it was pushed."""
+def approved_at(number: int, labels: list[str], received: datetime.datetime | None) -> datetime.datetime | None:
+    """When the maintainer approved this version, if they have: added the
+    label themselves, after it was pushed."""
     if APPROVED_LABEL not in labels or received is None:
-        return False
+        return None
     events = [e for e in api_list(f"issues/{number}/events")
               if e["event"] == "labeled" and e["label"]["name"] == APPROVED_LABEL]
-    return bool(events) and events[-1]["actor"]["login"] == MAINTAINER \
-        and queue.parse_time(events[-1]["created_at"]) > received
+    if not events or events[-1]["actor"]["login"] != MAINTAINER:
+        return None
+    time_ = queue.parse_time(events[-1]["created_at"])
+    return time_ if time_ > received else None
 
 
 def load_artifact(url: str | None, name: str, file: str, folder: pathlib.Path) -> dict[str, Any] | None:
@@ -251,11 +259,12 @@ class Actor:
         self.log.append(line)
         print(line, flush=True)
 
-    def comment(self, state: State, kind: str, text: str, mention: bool = False) -> None:
+    def comment(self, state: State, kind: str, text: str, mention: bool = False,
+                reviewed: bool = False) -> None:
         body = f"<!-- contribution:{kind}:{state.pr.head} -->\n{plain(text)}"
         if mention:
             body = body.replace("\n", f"\n@{MAINTAINER} ", 1)
-        api(f"issues/{state.pr.number}/comments", "POST", body=body + FOOTER)
+        api(f"issues/{state.pr.number}/comments", "POST", body=body + footer(reviewed))
 
     def label(self, state: State, label: str | None) -> None:
         """Set which of the pipeline's labels a pull request has."""
@@ -279,11 +288,15 @@ class Actor:
             if decision.action == "ask":
                 decision = ask(decision.text, state.conversation(), now())
         if done and decision.action == "ask":
-            self.comment(state, "ask", decision.text)
+            self.comment(state, "ask", decision.text, reviewed=decision.reviewed)
             self.label(state, ASKED_LABEL)
         elif done and decision.action == "hold":
-            self.comment(state, "hold", f"This one is for you to look at.\n\n{decision.text}", mention=True)
+            self.comment(state, "hold", f"This one is for you to look at.\n\n{decision.text}", mention=True,
+                         reviewed=decision.reviewed)
             self.label(state, HELD_LABEL)
+            # An approval doesn't cover what the maintainer hadn't been told
+            if decision.reviewed and APPROVED_LABEL in state.pr.labels:
+                api(f"issues/{state.pr.number}/labels/{APPROVED_LABEL}", "DELETE")
         elif done and decision.action == "close":
             self.comment(state, "close", f"Thanks for this. {decision.text}")
             api(f"pulls/{state.pr.number}", "PATCH", state="closed")
@@ -336,7 +349,7 @@ class Actor:
         # Its own comment only if there's something to say: GitHub already
         # tells the contributor that it was merged
         if decision.comment:
-            self.comment(state, "merge", f"Thanks, merged. {decision.comment}")
+            self.comment(state, "merge", f"Thanks, merged. {decision.comment}", reviewed=True)
         self.label(state, None)
         return decision
 
@@ -346,6 +359,9 @@ class Actor:
         # The dates were checked when it was received, but not against that here
         for problem in facts.problems:
             return Decision(problem.action, problem.text)
+        if facts.attested and not state.checks["approved"]:
+            return Decision("hold", f"It has attested certificates ({listing(facts.attested)}), which a maintainer has to "
+                                    "accept.")
         errors = structure_errors(merged, [c["path"] for c in facts.certificates.values()])
         if errors:
             return Decision("ask", "The certificate check fails now that other pull requests have been merged:\n\n"

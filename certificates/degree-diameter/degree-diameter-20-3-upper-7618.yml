@@ -1,0 +1,24 @@
+constant: degree-diameter-20-3
+bound: upper
+value: 7618
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DegreeDiameterWindow_20_3
+  theorem: LeapsInBounds.Proofs.DegreeDiameterWindow.upper_20_3
+submitted_by: calderaprime
+date: 2026-12-27
+source: sitjar-2026-12
+notes: >-
+  Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M = M(d,3)
+  = d^3 - d^2 + d + 1 is the Moore bound, and the orders M, M - 1 and M - 2 are excluded one at a time. A graph of
+  maximum degree at most d and diameter at most 3 with M - e vertices, e <= 2, is d-regular, and its adjacency matrix
+  A satisfies G(A) = J + B, where G is the sum of the non-backtracking walk polynomials of lengths 0 to 3, J is the
+  all-ones matrix and B is a nonnegative matrix with row sums e. So every eigenvalue x of A other than d has |G(x)| <=
+  e, which puts it in one of three disjoint short intervals, and the number of eigenvalues in each interval is an
+  integer. Few short cycles can exist, so traces of the walk matrices times powers of B can be bounded by counting
+  walks, which gives linear inequalities for these integers. Certificates with integer coefficients, each a
+  combination of walk polynomials and powers of G bounded below by a weight on every interval, show that no integers
+  satisfy them; Lean's kernel evaluates them (decide +kernel; no native code). The method, with its integer eigenvalue
+  counts and linear-programming certificates, is Sitjar's (the source given here, Sections 8 and 9), whose paper
+  claims the stronger M - 4; the certificates here are our own. The earliest public claim we found of the exclusion of
+  order M - 2 is by Generalised Superintelligence (generalised-superintelligence-2026). Not a new result.

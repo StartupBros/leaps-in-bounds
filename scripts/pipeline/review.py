@@ -96,7 +96,12 @@ def ask_claude(folder: pathlib.Path) -> dict[str, Any]:
         "--permission-mode", "dontAsk", "--setting-sources", "user", "--settings", json.dumps(settings),
         "--strict-mcp-config", "--output-format", "json", "--json-schema", json.dumps(SCHEMA),
     ]
-    result = subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=MINUTES * 60)
+    try:
+        result = subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=MINUTES * 60)
+    except subprocess.TimeoutExpired:
+        # It would probably run out of time again, so don't leave it unseen
+        return {"decision": "hold", "summary": "The review took too long.", "comment": "",
+                "maintainer_note": "The automatic review ran out of time, so this needs a look."}
     try:
         answer = json.loads(result.stdout)
     except json.JSONDecodeError:

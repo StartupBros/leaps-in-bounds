@@ -66,6 +66,9 @@ jobs:
       - name: Test the pull request pipeline
         run: PYTHONPATH=scripts python -m unittest pipeline.tests
 
+      - name: Test the clique search
+        run: PYTHONPATH=scripts python -m unittest certificates.tests
+
       - name: Flag changes to trusted files
         if: github.event_name == 'pull_request'
         env:

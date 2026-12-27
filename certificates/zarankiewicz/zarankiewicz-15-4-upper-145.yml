@@ -1,0 +1,41 @@
+constant: zarankiewicz-15-4
+bound: upper
+value: 145
+kind: lean
+lean:
+  url: https://github.com/yuon145/zarankiewicz-15-4-lean/blob/bf61568638dc4dde8e34e8462eccf5438e3e4729/lean/optional/Official10.lean
+  theorem: Zarankiewicz15.official_upper145
+submitted_by: yuon145
+date: 2026-12-27
+notes: >-
+  Using Barak's 14 x 14 upper bound of 129, the proof rules out weight 146
+  in five degree cases. This matches pinetail-a's lower bound. ChatGPT
+  developed the argument and Lean proof under yuon145's direction.
+  The theorem states LeapsInBounds.Zarankiewicz.UpperBound 15 4 145 directly.
+  In lean/official/DirectType10.lean, checkedUpper uses it without conversion.
+attestation:
+  by: "ChatGPT (local project checks for yuon145)"
+  checker: https://github.com/yuon145/zarankiewicz-15-4-lean/blob/bf61568638dc4dde8e34e8462eccf5438e3e4729/verify.py
+  evidence: https://github.com/yuon145/zarankiewicz-15-4-lean/blob/bf61568638dc4dde8e34e8462eccf5438e3e4729/lean/proof/Board15.ndjson.xz
+  command: >-
+    python3 -B verify.py inspect &&
+    cd lean &&
+    python3 -B check.py build --work work -j 1 &&
+    python3 -B official/check_bridge.py . work/olean board-check --propagate &&
+    python3 -B official/audit_types.py work/olean board-check &&
+    python3 -B official/export_board.py work/olean board-check &&
+    cmp proof/Board15.ndjson board-check/Board15.ndjson &&
+    cd .. &&
+    python3 -B verify.py replay
+  notes: >-
+    Project self-check. ChatGPT ran the checks for yuon145.
+    The recorded Lean 4.36.0 leanchecker replay of Board15 passed in
+    14,440.14 seconds. Separate checks with lean/official/audit_types.py
+    matched the target using the upstream checking functions.
+    The theorem uses only propext, Classical.choice and Quot.sound.
+    Run from a fresh Linux checkout with the prerequisites in docs/VERIFICATION.md.
+    This combined reproduction command has not been rerun end to end at this commit.
+    It rebuilds the source, checks the target, compares
+    the fresh export with the linked export and replays the latter.
+    For the linked export alone, run python3 -B verify.py replay from the root.
+    The proof exceeds the in-tree size limit. No full Nanoda verdict is claimed.

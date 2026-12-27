@@ -56,6 +56,9 @@ class Facts:
     # The certificates it adds or changes, by ID
     certificates: dict[str, dict[str, Any]] = field(default_factory=dict)
     files: list[str] = field(default_factory=list)
+    # Which of those are attested, so their evidence isn't checked here. A
+    # maintainer has to accept them, after the review (see decide.py).
+    attested: list[str] = field(default_factory=list)
     # Whether a maintainer has approved this version
     approved: bool = False
 
@@ -220,7 +223,7 @@ def check_certificates(
     with open(base / "constants/families.yml") as file:
         families = yaml.load(file, Loader=yaml.CSafeLoader)
     in_range = constant_filter(get_constants(families), families)
-    outside, attested = [], []
+    outside = []
     today = datetime.datetime.now(datetime.timezone.utc).date()
     for cert_id, cert in certificates.items():
         constant = str(cert["constant"])
@@ -248,14 +251,11 @@ def check_certificates(
         if isinstance(evidence, dict) and "/" in str(evidence.get("file", "")):
             facts.add("ask", f"The witness file of `{cert_id}` should be in the same directory as the certificate.")
         if "attestation" in cert:
-            attested.append(cert_id)
+            facts.attested.append(cert_id)
         facts.certificates[cert_id] = {
             "constant": constant, "bound": cert["bound"], "value": str(cert["value"]), "kind": cert["kind"],
             "path": cert["path"],
         }
-    if attested:
-        facts.add("hold", f"It has attested certificates ({listing(attested)}), which a maintainer has to accept.",
-                  waivable=True)
     if outside:
         names = listing(sorted(set(outside)))
         everything = len(outside) == len(certificates) and not {"literature"} & set(facts.kinds)

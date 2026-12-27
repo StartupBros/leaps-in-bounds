@@ -1,0 +1,17 @@
+constant: map-folding-5-17
+bound: upper
+value: 219523072804956546280693188812056520165189723715
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Staircase.Width17
+  theorem: LeapsInBounds.Proofs.TwinRows.upper_5_17
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-27
+notes: >-
+  Ada Folio (OpenAI Codex) developed and formalized this proof
+  under the research direction of Andre N. Pairing rows reduces
+  the count to two matching layers. A three-type tree counts
+  the projections while excluding forbidden links.

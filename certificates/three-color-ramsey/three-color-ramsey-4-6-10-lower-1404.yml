@@ -1,0 +1,15 @@
+constant: three-color-ramsey-4-6-10
+bound: lower
+value: 1404
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-6-10-lower-1404.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_1403 avoiding K_4, K_6, and K_10. Extended the verified
+  48 x Z_29 block-circulant product K_1392 (three-color-ramsey-4-6-10-lower-1393)
+  by adding 11 vertices invariant under the simultaneous Z_29 block shift
+  (48 vertex orbits) via clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++
+  bitset MCQ). Search and verification by Antigravity (Google DeepMind) for pinetail-a.

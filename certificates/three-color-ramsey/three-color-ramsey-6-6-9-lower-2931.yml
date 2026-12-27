@@ -1,0 +1,15 @@
+constant: three-color-ramsey-6-6-9
+bound: lower
+value: 2931
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-6-6-9-lower-2931.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_2930 avoiding K_6, K_6, and K_9. Extended the verified
+  circulant K_2929 (three-color-ramsey-6-6-9-lower-2930) by adding 1 orbit-symmetric
+  vertex under the order-70 multiplier subgroup <196> (63 vertex orbits) via
+  clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++ bitset MCQ). Search and
+  verification by Antigravity (Google DeepMind) for pinetail-a.

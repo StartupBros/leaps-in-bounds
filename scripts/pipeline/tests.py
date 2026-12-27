@@ -35,9 +35,10 @@ date: {date}
 {extra}"""
 
 
-def checks(outcome="pass", text="", kinds=("witness",), approved=False):
+def checks(outcome="pass", text="", kinds=("witness",), approved=False, attested=()):
     problems = [] if outcome == "pass" else [{"action": outcome, "text": text}]
-    return {"outcome": outcome, "problems": problems, "kinds": list(kinds), "approved": approved}
+    return {"outcome": outcome, "problems": problems, "kinds": list(kinds), "approved": approved,
+            "attested": list(attested)}
 
 
 def verdict(decision):
@@ -58,13 +59,46 @@ class Decide(unittest.TestCase):
     def test_failed_checks_never_merge(self):
         for outcome in ("ask", "hold", "close"):
             self.assertEqual(self.action(checks(outcome), verdict("merge")), outcome)
-            self.assertEqual(self.action(checks(outcome, approved=True), verdict("merge"), approved=True), outcome)
+            self.assertEqual(self.action(checks(outcome, approved=True), verdict("merge"), approved=NOW), outcome)
 
     def test_held(self):
         self.assertEqual(self.action(checks(), verdict("merge"), held=True), "none")
         self.assertEqual(self.action(checks(), verdict("hold")), "hold")
-        self.assertEqual(self.action(checks("hold"), held=True, approved=True), "check")
-        self.assertEqual(self.action(checks(approved=True), verdict("hold"), held=True, approved=True), "merge")
+        self.assertEqual(self.action(checks("hold"), held=True, approved=NOW), "check")
+
+    def test_approval_covers_what_was_known(self):
+        """A review's hold is settled by an approval given after it was
+        reported, but not by an earlier one."""
+        hour = datetime.timedelta(hours=1)
+        for decision in ("hold", "merge"):
+            known = dict(held=True, reviewed=NOW - 3 * hour, holds=[NOW - 2 * hour], approved=NOW - hour)
+            self.assertEqual(self.action(checks(approved=True), verdict(decision), **known), "merge")
+        # Told of something else since, such as that GitHub refused the merge
+        known["holds"].append(NOW)
+        self.assertEqual(self.action(checks(approved=True), verdict("hold"), **known), "merge")
+        early = dict(held=True, holds=[NOW - 3 * hour], approved=NOW - 2 * hour, reviewed=NOW - hour)
+        self.assertEqual(self.action(checks(approved=True), None, **{**early, "reviewed": None}), "review")
+        self.assertEqual(self.action(checks(approved=True), verdict("merge"), **early), "merge")
+        self.assertEqual(self.action(checks(approved=True), verdict("hold"), **early), "hold")
+        never_told = dict(approved=NOW, reviewed=NOW - hour)
+        self.assertEqual(self.action(checks(approved=True), verdict("hold"), **never_told), "hold")
+
+    def test_attested(self):
+        """Attested certificates are reviewed, then always left to the
+        maintainer, with what the review found."""
+        attested = checks(attested=["a"])
+        self.assertEqual(self.action(attested), "review")
+        self.assertEqual(self.action(attested, verdict("ask")), "ask")
+        for decision in ("merge", "hold"):
+            result = decide(attested, verdict(decision), Conversation(), [], NOW)
+            self.assertEqual((result.action, result.reviewed), ("hold", True))
+            self.assertIn("`a`", result.text)
+            self.assertTrue(result.text.endswith("\n\nn"))
+            self.assertEqual("ready to accept" in result.text, decision == "hold")
+        approved = checks(attested=["a"], approved=True)
+        self.assertEqual(self.action(approved, verdict("merge"), approved=NOW), "merge")
+        # Checked while approved, but the approval has been taken back
+        self.assertEqual(self.action(approved, verdict("merge")), "hold")
 
     def test_asking(self):
         self.assertEqual(self.action(checks("ask"), asked=NOW - DAY), "none")
@@ -97,6 +131,19 @@ class Act(unittest.TestCase):
         self.assertEqual(outcome(asked=NOW - 2 * hour, asks=1, replied=NOW - hour), ["ask"])
         self.assertEqual(outcome(asked=NOW - 2 * hour, asks=MAX_ASKS, replied=NOW - hour), ["hold"])
 
+
+    def test_hold_withdraws_approval(self):
+        """The label is taken off when a review finds something new, so that
+        adding it again counts, and the footer says whether AI was involved."""
+        for reviewed in (True, False):
+            state = mock.Mock(checks={"kinds": ["witness"]})
+            state.pr = PullRequest(1, "a", "h", "t", NOW, labels=[act.HELD_LABEL, act.APPROVED_LABEL])
+            with mock.patch.object(act, "api") as api:
+                act.Actor({"witness"}, dry_run=False).act(state, Decision("hold", "why", reviewed=reviewed))
+            calls = [call.args for call in api.call_args_list]
+            self.assertEqual(calls[0], ("issues/1/comments", "POST"))
+            self.assertEqual(calls[1:], [("issues/1/labels/approved", "DELETE")] if reviewed else [])
+            self.assertEqual("Claude" in api.call_args_list[0].kwargs["body"], reviewed)
 
     def test_label_removed_once(self):
         """GitHub gives an error for removing a label that's already gone."""
@@ -272,11 +319,16 @@ class Rules(unittest.TestCase):
         self.assertEqual(self.apply({**outside, **inside})[0], ["ask"])
 
     def test_needs_approval(self):
-        attested = {"certificates/ramsey/ramsey-3-4-lower-9.yml": self.cert("ramsey-3-4", 9, extra="attestation: {}\n")}
         removal = {"certificates/ramsey/ramsey-3-3-lower-6.yml": None, "notes/ramsey.md": "x"}
-        for files in (attested, removal):
-            self.assertEqual(self.apply(files)[0], ["hold"])
-            self.assertEqual(self.apply(files, approved=True)[0], [])
+        self.assertEqual(self.apply(removal)[0], ["hold"])
+        self.assertEqual(self.apply(removal, approved=True)[0], [])
+
+    def test_attested(self):
+        path = "certificates/ramsey/ramsey-3-4-lower-9.yml"
+        for extra, attested in (("attestation: {}\n", ["ramsey-3-4-lower-9"]), ("", [])):
+            for approved in (False, True):
+                actions, facts = self.apply({path: self.cert("ramsey-3-4", 9, extra=extra)}, approved)
+                self.assertEqual((actions, facts.attested), ([], attested))
 
     def test_conflict(self):
         self.git("switch", "-q", "-c", "other")

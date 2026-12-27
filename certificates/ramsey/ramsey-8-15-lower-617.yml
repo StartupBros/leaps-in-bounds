@@ -21,11 +21,3 @@ notes: >-
   Improves the certified value of 563; it follows from the theorem and the bound in ramsey-7-15-lower-589, is
   below the literature bound of 873 and is not a new mathematical result. Built and checked with Claude Fable 5.2
   (an AI agent, Anthropic), December 2026.
-attestation:
-  by: himin397
-  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/423c79290c8aef257f73b418ae37d744dc975bca/scripts/certificates/families/ramsey.py
-  command: python scripts/verify_certificates.py --dry-run ramsey-8-15-lower-617
-  notes: >-
-    The family's own checker, at the commit linked, passed the graph6 witness here in 2.3 hours
-    on a laptop (8436 s, with other checks running at the same time), which is over the time allowed for
-    checking here.

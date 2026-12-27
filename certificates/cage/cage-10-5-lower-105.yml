@@ -1,0 +1,24 @@
+constant: cage-10-5
+bound: lower
+value: 105
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageFiveMore
+  theorem: LeapsInBounds.Proofs.CageFiveMore.lower_10_5
+submitted_by: calderaprime
+date: 2026-12-27
+notes: >-
+  New bound, as far as we know: the best earlier one was 104, from the exclusion of excess 2 by L. Eroh and A. Schwenk
+  (eroh-schwenk-1999). Found, proved in Lean and checked by Claude AI agents (Claude Code), and checked by the Lean
+  kernel. No 10-regular graph of girth 5 has 104 vertices. In a k-regular graph of girth 5 on n = k^2 + 1 + e vertices
+  let B be the 0/1 matrix of the pairs at distance more than 2, so A^2 + A - (k-1)I = J - B with row sums e. On the
+  vectors with sum zero an eigenvalue x of A and the eigenvalue u = k - 1 - x - x^2 of B satisfy |u| <= e, so x lies
+  in one of two short intervals, left or right of -1/2. Let p be the number of the n - 1 eigenvalues in the right one.
+  The sums of u^j and x u^j for j <= 3 are known exactly up to the three numbers tr(AB^2), tr(B^3) and tr(AB^3),
+  because tr A = tr B = tr AB = 0; these three are not negative, and tr(AB^2) + tr(B^3) <= (e^2 - e)n. Two polynomials
+  with integer coefficients, bounded on the intervals (checked by Lean's kernel, decide +kernel, no native code), then
+  leave no integer for p: for 104 vertices p > 58 and p < 59. Order k^2 + 3 (e = 2) is excluded in the same way, k^2 +
+  2 by CageBrown (brown-1967), and k^2 + 1 by the bound for diameter 2 here. Counting eigenvalues in intervals with
+  exact linear certificates is Sitjar's method for diameter 3 (sitjar-2026-12), used here before for cages of odd
+  girth (CageRange); new are the traces with B^3 and, for e = 4, the bound on edges among four far vertices. Garbe
+  (arXiv:2611.26037) proves that the excess grows with k for girths 7 and 11.

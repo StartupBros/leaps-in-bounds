@@ -1111,6 +1111,152 @@ private lemma ehlich_wojtas_upperBound_eq {n D : ℕ} (hn : 6 ≤ n) (hmod : n %
     (hD : (2 * n - 2) * (n - 2) ^ ((n - 2) / 2) = D) : UpperBound n D :=
   hD ▸ ehlich_wojtas_upperBound hn hmod
 
+/-- Any `n × n` `±1` matrix (`n ≥ 1`) has determinant divisible by `2^(n - 1)`. -/
+theorem two_pow_dvd_det {n : ℕ} (hn : 1 ≤ n) (M : Matrix (Fin n) (Fin n) ℤ)
+    (hM : IsSignMatrix M) : ((2 : ℤ) ^ (n - 1)) ∣ M.det := by
+  have : NeZero n := ⟨by omega⟩
+  -- Normalize column 0 to all `+1` by multiplying row `i` by `M i 0 ∈ {±1}`
+  let S : Matrix (Fin n) (Fin n) ℤ := Matrix.diagonal (fun i => M i 0)
+  let N : Matrix (Fin n) (Fin n) ℤ := S * M
+  have hS_sq : S.det * S.det = 1 := by
+    rw [Matrix.det_diagonal, ← Finset.prod_mul_distrib]
+    apply Finset.prod_eq_one
+    intro i _
+    rcases hM i 0 with h | h <;> simp [h]
+  have hN_apply : ∀ i j, N i j = M i 0 * M i j := by
+    intro i j
+    simp [N, S, Matrix.diagonal_mul]
+  have hN_sign : IsSignMatrix N := by
+    intro i j
+    rw [hN_apply]
+    rcases hM i 0 with hi | hi <;> rcases hM i j with hj | hj <;> simp [hi, hj]
+  -- Lower-triangular row operation matrix subtracting row 0 from rows i ≠ 0
+  let E : Matrix (Fin n) (Fin n) ℤ :=
+    Matrix.of fun i j => if i = j then 1 else if j = 0 then -1 else 0
+  have hE_lt : E.IsLowerTriangular := by
+    intro i j hij
+    have hne : i ≠ j := ne_of_lt hij
+    have hj0 : j ≠ 0 := by
+      intro h0
+      subst h0
+      exact Nat.not_lt_zero i.val hij
+    simp [E, hne, hj0]
+  have hE_det : E.det = 1 := by
+    rw [Matrix.det_of_isLowerTriangular E hE_lt]
+    apply Finset.prod_eq_one
+    intro i _
+    simp [E]
+  -- Factor `E * N = W * B` where `W = diag(1, 2, ..., 2)`
+  let W : Matrix (Fin n) (Fin n) ℤ := Matrix.diagonal (fun i : Fin n => if i = 0 then (1 : ℤ) else 2)
+  let B : Matrix (Fin n) (Fin n) ℤ :=
+    Matrix.of fun i j => if i = 0 then N 0 j else (N i j - N 0 j) / 2
+  have hEN_eq : E * N = W * B := by
+    ext i j
+    rw [Matrix.mul_apply]
+    have hWB : (W * B) i j = (if i = 0 then (1 : ℤ) else 2) * B i j := by
+      simp [W, Matrix.diagonal_mul]
+    rw [hWB]
+    simp only [B, Matrix.of_apply]
+    by_cases hi0 : i = 0
+    · subst hi0
+      simp only [ite_true, one_mul]
+      rw [Finset.sum_eq_single (0 : Fin n)]
+      · simp [E]
+      · intro k _ hk0
+        simp [E, hk0.symm, hk0]
+      · intro h; exact absurd (Finset.mem_univ 0) h
+    · simp only [hi0, ite_false]
+      have hsum : ∑ k : Fin n, E i k * N k j = N i j - N 0 j := by
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+        have hEi : E i i = 1 := by simp [E]
+        rw [hEi, one_mul]
+        have h0_mem : (0 : Fin n) ∈ Finset.univ.erase i :=
+          Finset.mem_erase.mpr ⟨Ne.symm hi0, Finset.mem_univ 0⟩
+        rw [← Finset.add_sum_erase _ _ h0_mem]
+        have hE0 : E i 0 = -1 := by simp [E, hi0]
+        rw [hE0, neg_one_mul]
+        have hrest : ∑ k ∈ (Finset.univ.erase i).erase 0, E i k * N k j = 0 := by
+          apply Finset.sum_eq_zero
+          intro k hk
+          have hk0 : k ≠ 0 := (Finset.mem_erase.mp hk).1
+          have hki : k ≠ i := (Finset.mem_erase.mp (Finset.mem_erase.mp hk).2).1
+          simp [E, hki.symm, hk0]
+        rw [hrest, add_zero]
+        ring
+      rw [hsum]
+      have heven : (2 : ℤ) ∣ (N i j - N 0 j) := by
+        rcases hN_sign i j with h1 | h1 <;> rcases hN_sign 0 j with h2 | h2 <;>
+          simp [h1, h2]
+      exact (Int.mul_ediv_cancel' heven).symm
+  have hW_det : W.det = (2 : ℤ) ^ (n - 1) := by
+    rw [Matrix.det_diagonal]
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (0 : Fin n))]
+    simp only [ite_true, one_mul]
+    have hprod : ∏ i ∈ Finset.univ.erase (0 : Fin n), (if i = 0 then (1 : ℤ) else 2) =
+        ∏ _i ∈ Finset.univ.erase (0 : Fin n), (2 : ℤ) := by
+      apply Finset.prod_congr rfl
+      intro i hi
+      simp [(Finset.mem_erase.mp hi).1]
+    rw [hprod, Finset.prod_const]
+    have hcard : (Finset.univ.erase (0 : Fin n)).card = n - 1 := by simp
+    rw [hcard]
+  have hdet_eq : S.det * M.det = (2 : ℤ) ^ (n - 1) * B.det := by
+    calc S.det * M.det = N.det := by rw [← Matrix.det_mul]
+      _ = E.det * N.det := by rw [hE_det, one_mul]
+      _ = (E * N).det := (Matrix.det_mul E N).symm
+      _ = (W * B).det := by rw [hEN_eq]
+      _ = W.det * B.det := Matrix.det_mul W B
+      _ = (2 : ℤ) ^ (n - 1) * B.det := by rw [hW_det]
+  refine ⟨S.det * B.det, ?_⟩
+  calc M.det = (S.det * S.det) * M.det := by rw [hS_sq, one_mul]
+    _ = S.det * (S.det * M.det) := by ring
+    _ = S.det * ((2 : ℤ) ^ (n - 1) * B.det) := by rw [hdet_eq]
+    _ = (2 : ℤ) ^ (n - 1) * (S.det * B.det) := by ring
+
+/-- Reduced Barba upper bound for `n = 4 * m + 1` (`m ≥ 1`): combines
+`barba_sq_le` with `2^(n - 1) ∣ det M` to certify `D(n) ≤ 2^(n - 1) * q`
+whenever `(2 * n - 1) * m^(4 * m) < (q + 1)^2`. -/
+private lemma barba_reduced_upperBound {m q D : ℕ} (hm : 1 ≤ m)
+    (hcheck : (8 * m + 1) * m ^ (4 * m) < (q + 1) ^ 2)
+    (hD : 2 ^ (4 * m) * q = D) :
+    UpperBound (4 * m + 1) D := by
+  intro M hM
+  have hbarba := barba_sq_le (n := 4 * m + 1) (by omega) ⟨2 * m, by omega⟩ M hM
+  have hdvd := two_pow_dvd_det (n := 4 * m + 1) (by omega) M hM
+  simp only [Nat.add_sub_cancel] at hbarba hdvd
+  obtain ⟨k, hk⟩ := hdvd
+  have h2m_pos : (0 : ℤ) < ((2 : ℤ) ^ (4 * m)) ^ 2 := by positivity
+  have hbarba' : ((2 : ℤ) ^ (4 * m)) ^ 2 * k ^ 2 ≤
+      ((2 : ℤ) ^ (4 * m)) ^ 2 * (((8 * m + 1 : ℕ) : ℤ) * (m : ℤ) ^ (4 * m)) := by
+    have h1 : (M.det : ℤ) ^ 2 = ((2 : ℤ) ^ (4 * m)) ^ 2 * k ^ 2 := by rw [hk]; ring
+    have h2 : ((2 * (4 * m + 1) - 1 : ℕ) : ℤ) * ((4 * m : ℕ) : ℤ) ^ (4 * m) =
+        ((2 : ℤ) ^ (4 * m)) ^ 2 * (((8 * m + 1 : ℕ) : ℤ) * (m : ℤ) ^ (4 * m)) := by
+      have h8 : 2 * (4 * m + 1) - 1 = 8 * m + 1 := by omega
+      rw [h8]
+      have h4m : ((4 * m : ℕ) : ℤ) ^ (4 * m) = ((2 : ℤ) ^ (4 * m)) ^ 2 * (m : ℤ) ^ (4 * m) := by
+        have : ((4 * m : ℕ) : ℤ) = (2 * 2) * (m : ℤ) := by push_cast; ring
+        rw [this, mul_pow, mul_pow]
+        ring
+      rw [h4m]; ring
+    linarith
+  have hk_sq : k ^ 2 ≤ ((8 * m + 1 : ℕ) : ℤ) * (m : ℤ) ^ (4 * m) :=
+    le_of_mul_le_mul_left hbarba' h2m_pos
+  have hcheck_z : ((8 * m + 1 : ℕ) : ℤ) * (m : ℤ) ^ (4 * m) < ((q + 1 : ℕ) : ℤ) ^ 2 := by
+    exact_mod_cast hcheck
+  have hk_abs : |k| ≤ (q : ℤ) := by
+    have hlt : |k| < ((q + 1 : ℕ) : ℤ) := by
+      by_contra hge
+      push Not at hge
+      have hq1_nn : (0 : ℤ) ≤ ((q + 1 : ℕ) : ℤ) := by positivity
+      have : ((q + 1 : ℕ) : ℤ) ^ 2 ≤ |k| ^ 2 := by nlinarith
+      rw [sq_abs] at this
+      linarith
+    omega
+  rw [hk, abs_mul, abs_of_nonneg (by positivity : (0 : ℤ) ≤ (2 : ℤ) ^ (4 * m)), ← hD]
+  have hD_cast : (((2 ^ (4 * m) * q : ℕ) : ℤ)) = (2 : ℤ) ^ (4 * m) * (q : ℤ) := by push_cast; rfl
+  rw [hD_cast]
+  exact mul_le_mul_of_nonneg_left hk_abs (by positivity)
+
 -- Barba (1933) exact integer bounds (where 2n - 1 is a perfect square)
 public theorem upper_5 : UpperBound 5 48 :=
   barba_upperBound (by omega) ⟨2, rfl⟩ (by norm_num)
@@ -1217,5 +1363,43 @@ public theorem upper_114 : UpperBound 114 12891923170807304635603338485257622151
 
 public theorem upper_118 : UpperBound 118 128167889377856750634150039187227539216855242672476104215616455976698171993764920698581244309942257656929617677867720638464 :=
   ehlich_wojtas_upperBound_eq (by omega) (by omega) (by norm_num)
+
+-- Reduced Barba (1933) integer bounds for n ≡ 1 (mod 4) where 2n - 1 is non-square:
+-- D(n) ≤ 2^(n - 1) * ⌊√(2n - 1) * ((n - 1)/4)^((n - 1)/2)⌋
+public theorem upper_65 : UpperBound 65 71294170865049604126628997667558101807922424198377991307264 :=
+  barba_reduced_upperBound (m := 16) (q := 3864864746871976787784893100070865923179) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_69 : UpperBound 69 2364086242025794902892194483218602202569373208312675758958968832 :=
+  barba_reduced_upperBound (m := 17) (q := 8009835748585808958193081163381165562565647) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_73 : UpperBound 73 88034696764216152620140476175316729100454443677347741029890300837888 :=
+  barba_reduced_upperBound (m := 18) (q := 18642072165208156283939120099711127788045940803) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_77 : UpperBound 77 3658156002529165507473548025849852073904064939064319837800948926456528896 :=
+  barba_reduced_upperBound (m := 19) (q := 48415291567785762891469623762317154868949672727536) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_81 : UpperBound 81 168660124934532132897461827859446292542670246276127495275341051191515399847936 :=
+  barba_reduced_upperBound (m := 20) (q := 139512385456616466359853414623514804594808621608298761) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_89 : UpperBound 89 479981178573604127283410950310536248749322336924627278908749546586298902484660449705984 :=
+  barba_reduced_upperBound (m := 22) (q := 1550902833228273532111783072940387937959936535814191985307089) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_93 : UpperBound 93 29364723922034135794089666366626219657077790731522918820807772470442781936340777354898964480 :=
+  barba_reduced_upperBound (m := 23) (q := 5930158769843442803928117026543593755076952681744534737191614380) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_97 : UpperBound 97 1957933063726306230092931299701784831762469491802232837731220529859861649966410192883389212655616 :=
+  barba_reduced_upperBound (m := 24) (q := 24712589584212526820283455301262758443166339861083288450859990766981) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_101 : UpperBound 101 141774468787578252029556185427085779261122845242959254781838386206672517949036974079937290044725788672 :=
+  barba_reduced_upperBound (m := 25) (q := 111840335784997063962385208871794576256412969447446845126128846042964172) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_105 : UpperBound 105 11112372386104743116791606369826384751549084383784139492072407636050774969908309133498939576597161604808704 :=
+  barba_reduced_upperBound (m := 26) (q := 547882258728472660210324664501712688349467880552241675318385825994770342169) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_109 : UpperBound 109 939967122060674702510670206860377606325268700724924806630285613728106760683063148027955349453076919502266957824 :=
+  barba_reduced_upperBound (m := 27) (q := 2896497323385832583622927428277996632836928103583147613858951575196511441468179) (by omega) (by norm_num) (by norm_num)
+
+public theorem upper_117 : UpperBound 117 8360674884643945808289898533479411256716374203436116630664513191754600260258409886499207058651752361312706432654521663488 :=
+  barba_reduced_upperBound (m := 29) (q := 100637963222637963009859920958577753795295722943327423237910285617343105697857847003583) (by omega) (by norm_num) (by norm_num)
 
 end LeapsInBounds.Proofs.HadamardMaxdetUpper

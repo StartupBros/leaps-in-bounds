@@ -1,0 +1,17 @@
+constant: three-color-ramsey-4-7-7
+bound: lower
+value: 1225
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-7-7-lower-1225.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_1224 avoiding K_4, K_7, and K_7. Started from a pure
+  1D circulant K_1212 obtained via the Chinese Remainder Theorem isomorphism
+  Z_12 x GF(101) -> Z_1212 using cyclic Paley-layer Lazy-SAT (CaDiCaL 195 + C++
+  bitset MCQ; the K_1212 circulant also passes scripts/verify_certificates.py
+  --dry-run in 13s), then added 12 orbit-symmetric vertices under the order-50
+  multiplier subgroup <13> (36 vertex orbits) via clause-cached incremental
+  Lazy-SAT. Search and verification by Antigravity (Google DeepMind) for pinetail-a.

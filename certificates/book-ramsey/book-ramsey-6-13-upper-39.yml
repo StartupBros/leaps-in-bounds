@@ -1,0 +1,22 @@
+constant: book-ramsey-6-13
+bound: upper
+value: 39
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey613.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey613.upper39
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-27
+notes: >-
+  AI agents found and formalised this proof by splitting on the largest red degree.
+  Counting unused pages and using parity reduces the cases below 18 to one, three
+  or five vertices of degree 16, with all other degrees 17. A cubic estimate for
+  the signature of a shifted adjacency matrix rules out the single vertex case
+  and the regular case of degree 18. For the other cases up to degree 24, linear
+  and semidefinite programs supplied inequalities on five coloured vertices.
+  The proof checks their integer multipliers on all 544 representatives.
+  Larger degrees are excluded by counting inside a red neighbourhood.
+  The five-vertex verifier is adapted from the BookRamseyRooted and
+  BookRamseyClasses proofs already in this project.

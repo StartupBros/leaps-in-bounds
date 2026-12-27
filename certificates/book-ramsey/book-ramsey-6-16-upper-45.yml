@@ -1,0 +1,21 @@
+constant: book-ramsey-6-16
+bound: upper
+value: 45
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey616.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey616.upper45
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-27
+notes: >-
+  AI agents found and formalised this proof by splitting on the maximum red degree.
+  Counting unused pages bounds all red degrees between 12 and 26. If the maximum
+  is at most 19, parity leaves one, three or five vertices of degree 18 and all
+  others of degree 19. A cubic estimate for the signature of a shifted adjacency
+  matrix rules out the single vertex case. Linear and semidefinite programs
+  supplied nine sets of inequalities for the remaining cases. Lean checks the
+  integer multipliers on all 544 representatives of coloured graphs on five
+  vertices. The verifier is adapted from the BookRamseyRooted and
+  BookRamseyClasses proofs in this project.

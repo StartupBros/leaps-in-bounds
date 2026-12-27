@@ -1,0 +1,24 @@
+constant: three-color-ramsey-5-9-10
+bound: upper
+value: 11531690
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyFlagBounds
+  theorem: LeapsInBounds.Proofs.RamseyFlagBounds.upper_5_9_10
+submitted_by: calderaprime
+date: 2026-12-27
+notes: >-
+  Counting over four vertices with squares (flag algebra inequalities with the
+  bounds of the smaller cells as constraints), with edge bounds from weighted
+  triangle counting, one uniform table from R(3,6) <= 18 in formal/, every
+  step checked by the kernel. This cell has its own certificate. The method
+  goes back to Goodman 1959, Graver and Yackel 1968 and Razborov 2007; L.
+  Dauth's 2026 preprint Neighbourhood counting and new bounds for small
+  three-colour Ramsey numbers uses the same kind of argument for single
+  three-colour cells. Dauth's preprint does not state this cell; the value is
+  below the 11868346 that the usual recursion gives from published values
+  including his. With values reported elsewhere (Ramsey Atlas; that pull
+  request) and their literature inputs the recursion gives 11425331. It is not
+  claimed as new mathematics: what is added is a Lean proof from R(3,6) <= 18
+  alone. Made by Claude AI agents (Claude Sonnet 5.6, directed by Claude Opus
+  5.6, in Claude Code); no claim of priority for the method.

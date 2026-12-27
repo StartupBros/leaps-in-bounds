@@ -16,12 +16,3 @@ notes: >-
   inferred a product rule from Courties's Atlas v26 coloring on 5858
   vertices and searched circulants and seed substitutions. The group
   checks exclude cliques of orders 7, 4 and 10 before sorting colors.
-attestation:
-  by: OpenAI Codex (local run for MinfengZhu)
-  checker: https://github.com/MinfengZhu/leaps-in-bounds/blob/c34418def373fe32819751d91792a84afa117c35/products/check.py
-  evidence: https://github.com/MinfengZhu/leaps-in-bounds/blob/c34418def373fe32819751d91792a84afa117c35/products/three-color-ramsey-4-7-10-lower-1873.txt.xz
-  command: python -B products/check.py 4-7-10
-  notes: >-
-    The script checks the two finite group exclusions, checks both seed colors
-    and compares every edge after sorting the colors.
-    Run from the pinned repository root. See products/README.md for the proof.
