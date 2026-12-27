@@ -20,18 +20,3 @@ notes: >-
   taking a few vertices out and letting a SAT solver put more back, a step Liu describes for other graphs. First
   published on 2026-12-23 in doi:10.5281/zenodo.25579221. Found and checked by AI agents (Claude, Anthropic)
   directed by Will Mitchell.
-attestation:
-  by: Will Mitchell
-  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
-  command: >-
-    c++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && python3 -c "N=range(1188);print(*[v//6*6+(v+3)%6 for v in N]);print(*[v//3*3+(v+1)%3 for v in N]);print(*[v//36*36+(v+18)%36 for v in N])" > g.aut && ./checker_bb ramsey-9-15-lower-1189.g6 --color 1 --target 9 --aut g.aut --threads 8 && ./checker_bb ramsey-9-15-lower-1189.g6 --color 2 --target 15 --aut g.aut --threads 8
-  notes: >-
-    Run by Claude Code (Claude, an AI agent) on Will Mitchell's machine on 2026-12-27, on the graph6 file here, with
-    checker_bb of Alexander Russell at the commit above, built and run by the command given (g++ 13.3.0, Ubuntu
-    24.04 under WSL2, Intel Core i7-14700KF, 8 threads). It printed STATUS=FREE for both colours in mode
-    SYMMETRY_AUDITED (3 generators audited on all pairs, 99 vertex orbits): colour 1 (edges, K_9): 99 tasks,
-    350,371,865 nodes, 8 s; colour 2 (non-edges, K_15): 96 tasks, 3,276,277,885 nodes, 175 s. As controls it printed
-    STATUS=FOUND for K_8 in colour 1 and K_14 in colour 2. The generators swap b or shift i in the second lift, and
-    swap b in the first. Separately, the graph6 file was rebuilt from the base and the edge rule in the notes, and
-    matched exactly. The checker here was not run to the end on this graph: from a sample of its search we estimate
-    days.
