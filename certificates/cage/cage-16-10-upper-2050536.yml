@@ -1,0 +1,25 @@
+constant: cage-16-10
+bound: upper
+value: 2050536
+kind: witness
+witness:
+  format: generator
+  file: cage-16-10-upper-2050536.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "09deb23ce1492bca881e3927248c09e55fe23e28ca4df0fcd9af2efc014c2842"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  Starts from Hashimoto's 16-regular subgraph H_1(16) of the split Cayley hexagon H(16) (2026, Theorem 3.1), with a
+  group of 24 collineations that keep it. Deletes 897 whole orbits of vertices (21528 vertices) so that no
+  remaining vertex loses more than one neighbour, and joins the 16 neighbours of each deleted vertex in pairs, the same
+  way along the orbit, so the group stays a group of automorphisms. A local search on the quotient (86768 orbits) adds
+  an orbit when some pairing leaves no cycle shorter than 10, testing the graph as it is after all earlier changes,
+  and otherwise swaps one or two orbits for others. Vertices with a nontrivial stabilizer in the group are never deleted.
+  Whole-orbit deletion with re-pairing is romiogemeda's method (cage-18-10-upper-2989259); the H_1(16) start and
+  its symmetries are himin397's (cage-16-12-upper-2072064), and field, hexagon and sparse6 code is calderaprime's
+  (cage-13-11-upper-727948.py). The bound is a search result, so it can probably be lowered. Found and checked by Claude
+  Opus 5.6, an AI agent, for Will Mitchell; two separately written C++ programs passed the output.
