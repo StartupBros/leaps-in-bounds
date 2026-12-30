@@ -1,0 +1,26 @@
+constant: cage-18-10
+bound: upper
+value: 2981020
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2981020.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "69eec1db5a3d1b451596ebbe1c3ba9a709c14cb54ecfb26fbd4b6d7cbdb97aae"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  nbcctwya's (Alark's) construction for degrees 10 and 12 (cage-12-10-upper-346731, PR 1058), carried to degree 18.
+  Start from the incidence graph of the split Cayley hexagon H(17), which is 18-regular of girth 12 on 3,017,196
+  vertices. Take a group of 272 collineations, delete 133 whole orbits of lines, 36,176 in all, no two of them sharing a
+  point, and join the 18 points of each deleted line in pairs, the same way along the orbit. A new edge replaces a path
+  of length 2, and two new edges are at least two old edges apart, so a cycle of length 9 or less would have to be a
+  hexagon of H(17) through three deleted lines with a chosen pair on each. The search lists all such triples up to the
+  group and changes the pairs by simulated annealing until none is left. New here are the degree, the orbits and the
+  pairs. The use of whole orbits follows romiogemeda (PR 877), and the pairing of neighbours Exoo, Goedgebeur, Jooken,
+  Stubbe and Van den Eede (arXiv:2511.07247). Field, hexagon and sparse6 code by calderaprime
+  (cage-13-11-upper-727948.py). Found and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; separately written
+  C++ programs also passed the output.
