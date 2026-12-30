@@ -1,0 +1,25 @@
+constant: cage-15-11
+bound: upper
+value: 1946880
+kind: witness
+witness:
+  format: generator
+  file: cage-15-11-upper-1946880.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "026a3c6e9e2503f151624a0e1b47e40b7b6f8cc002a09f08fc71f498a7cfaa47"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  Excision of the 15-regular subgraph J of H(16) in cage-15-12-upper-1950720, by the rule of calderaprime's
+  cage-17-11-upper-2232832: delete layers around one line L of the hexagon and join what is left with long root
+  elations of centre L, a different one behind each point of L. J contains neither L nor a point of L. For each of 15
+  points of L, all 16 other lines on it are in J: delete these 240 lines and the 15 points of J on each, 3840 vertices
+  in all. Each deleted point has 14 more lines in J and misses two lines of the hexagon; exactly one elation with
+  centre L swaps those two, so it pairs the 14. Every vertex that loses a neighbour loses one. The elations are
+  different behind different points of L, so two new edges close no 10-cycle. The two automorphisms are semilinear and
+  generate a group of order 480 with 4110 orbits. Field, hexagon and sparse6 code by calderaprime
+  (cage-13-11-upper-727948.py). Found and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; two separately
+  written C++ programs also passed the output.

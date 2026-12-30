@@ -1,0 +1,26 @@
+constant: cage-15-12
+bound: upper
+value: 1950720
+kind: witness
+witness:
+  format: generator
+  file: cage-15-12-upper-1950720.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "664d9a006ff9cbbcb792a4cea8faf2d311971bbb24abd199a791d82a4ce71e0a"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  A 15-regular induced subgraph of the split Cayley hexagon H(16). Hashimoto (2026, Theorem 3.1) gets a q-regular
+  subgraph by deleting the points of a hyperplane and the lines that meet a 4-space. Here this is done with two
+  hyperplanes, e = 0 and f = 0, and two 4-spaces, {e = f = 0} and {e = 0, c = f}: delete the points of both
+  hyperplanes, the lines inside one of them or meeting one of the 4-spaces, the points then on no line, and the lines
+  whose remaining points all still have 16 lines. What is left has degree 15 at every vertex, and girth at least 12 as
+  a subgraph of H(16). The order is 2(q-1)q^2(q^2-2) at q = 16. The earlier value 1958400 = 2(q-1)q^2(q^2-1) is
+  Theorem 4 of Araujo-Pardo, Balbuena and Héger (2010); the survey's 1957376 has no construction we could trace. The
+  choice of the two hyperplanes and 4-spaces came from a computer scan at q = 4, 5 and 8; at q = 8 the same formula
+  gives 55552 vertices, checked. The three automorphisms generate a group of order 3840 with 508 orbits. Field,
+  hexagon and sparse6 code by calderaprime (cage-13-11-upper-727948.py). Found and checked by Claude Opus 5.6, an AI
+  agent, for Will Mitchell; two separately written C++ programs also passed the output.
