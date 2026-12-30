@@ -3,11 +3,11 @@ bound: upper
 value: 91298647
 kind: witness
 witness:
-  format: generator
-  file: cage-10-13-upper-91298647.py
-  output: sparse6
-  output_sha256: "e1174579bd0b76cfb29228d2bee4907e24b46e14a94ca07f18a0648f072cce8b"
-  automorphisms: true
+  format: coset-pgl2
+  data:
+    p: 2221
+    A: [[1, 0, 0, 2220], [1, 1, 1236, 284]]
+    T: [0, 1, 1677, 0]
 submitted_by: calderaprime
 date: 2026-12-30
 notes: >-
@@ -15,30 +15,14 @@ notes: >-
   Y = [1,1;1236,284] generate a subgroup A isomorphic to A5, of order 60; T = [0,1;1677,0] is an involution, and A and
   T A T meet in a subgroup of order 6 (S3). G = <X, Y, T> is PSL(2,2221), of order 5477918820: A5 is maximal in
   PSL(2,2221) as 2221 = +-1 mod 10, and T lies in PSL(2,2221) but not in A. The vertices are the |G|/60 = 91298647
-  cosets gA, and gA is joined to g a T A for a in A, which gives 60/6 = 10 neighbours. The generator numbers the
-  cosets without a table: it writes gA as b s_i A, with s_i fixed for each orbit of A on the projective line and b
-  fixing infinity, unique up to a small known group (see its docstring), and checks that the numbering takes exactly
-  91298647 values and gives back each vertex. It prints the left multiplications by U = [1,1;1236,284] (in A, of order
-  3) and by T, which generate G by Dickson's list of subgroups (no common fixed point, T does not normalise <U>, U T
-  has order 1111), so the checker searches from one vertex. The output is 3.8 GB, too large for the registry's
-  checker, which reads the whole sparse6 line into memory, so the certificate is attested (see the attestation): our
-  own checker, a separate C program that uses no group theory, verified n, simplicity, 10-regularity, connectivity,
-  both automorphisms on every edge, a single orbit and girth exactly 13. It has not been verified by the registry.
-  Independently, a breadth-first ball of radius 6 from one coset, built from the matrices by a third program with its
-  own coset key, has girth exactly 13 (the graph is vertex-transitive). Found by Claude (Opus 5.5), an AI agent, in a
-  scan of the arc-transitive coset graphs of PSL(2,q) and PGL(2,q), q up to 2287, whose vertex stabiliser is A5 acting
-  on 10 points (the family of the (10,9) graph on 100,073 vertices over PSL(2,229)). The generator and the checker
-  were written by Claude (Opus 5.5); the checker's source was read, and tested on planted faults and on graphs with
-  several orbits, by a second Claude agent (Opus 5.5). The generator uses numpy only, takes 3 to 10 CPU minutes (two
-  runs) and at most 118 MB on a desktop PC, and prints 3.8 GB.
-attestation:
-  by: calderaprime
-  checker: https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c
-  command: cc -O2 -o cagecheck cagecheck.c && PYTHONHASHSEED=0 python3 cage-10-13-upper-91298647.py > out.txt && ./cagecheck -m 2500 out.txt 91298647 10 13
-  notes: >-
-    The checker ran on the generator's output (3751456292 bytes, the output_sha256 above; two runs of the generator
-    gave the same hash) and printed PASS: 91298647 vertices, 456493235 edges, no loops or repeated edges, 10-regular,
-    both automorphisms map every edge to an edge, 1 orbit, girth exactly 13 by a breadth-first search from vertex 0,
-    which reaches every vertex (eccentricity 12). It reads the file 22 times and never holds the graph in memory: 6
-    minutes, 2472 MB peak, on a desktop PC (WSL2, one thread). Run by Claude (Opus 5.5), an AI agent, for
-    calderaprime.
+  cosets gA, and gA is joined to g a T A for a in A, which gives 60/6 = 10 neighbours. The certificate was first
+  attested, with a generator that printed the whole graph, 3.8 GB
+  (https://github.com/daniel-munro/leaps-in-bounds/blob/3e17f19a79c8d494927566d5e17398d7428ddfd0/certificates/cage/):
+  calderaprime's checker, a C program that uses no group theory
+  (https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c),
+  found it simple, 10-regular and connected, with girth exactly 13. It was then converted to the coset-pgl2 format,
+  with the same matrices, so that it can be verified here. Independently, a breadth-first ball of radius 6 from one
+  coset, built from the matrices by a third program with its own coset key, has girth exactly 13 (the graph is
+  vertex-transitive). Found by Claude (Opus 5.5), an AI agent, in a scan of the arc-transitive coset graphs of
+  PSL(2,q) and PGL(2,q), q up to 2287, whose vertex stabiliser is A5 acting on 10 points (the family of the (10,9)
+  graph on 100,073 vertices over PSL(2,229)).
