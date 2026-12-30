@@ -7,6 +7,10 @@ M is the Moore bound, H(q) the incidence graph of the split Cayley hexagon over 
 - **Pairing vertices by matching** (test each candidate new edge alone, then take a random perfect matching of the compatible pairs) allows more splices for girth 9 than random pairings: 184 for H(7), 255 for H(8) and 335 for H(9), in minutes. At q = 17 those tests are too slow.
 - **Repeated vertex matchings for girth 11:** in H(7) only 15 fit before every further one closes a cycle shorter than 11 (same-side pairings make odd cycles).
 - **Adding a perfect matching to H(q) opposite a flag** (q-regular, bipartite, `2 q^5` vertices), aiming at `n(q + 1, 10) <= 2 q^5`, didn't work. Each point has a few lines at distance 9 (48 for q = 4, 40 for q = 5), and random perfect matchings among those pairs close cycles of length 4 to 8 through two matching edges (q = 4). In D(5, q) (girth 10 with the equations l11 - p11 = l1 p1, l12 - p12 = l11 p1, l21 - p21 = l1 p11, l22 - p22 = l1 p12), the matchings p -> [A p + c] with A diagonal reached girth 8 at best in 2000 trials (q = 5).
+- **Deleting a Hermitian spread with all its points** (what (17,10) 2163216 and (19,10) 4780362 do) needs an even number of other lines on each deleted point, so it fits H(q) for even q and H_1(q) for odd q. For even degree, two ways around that don't work:
+  - Joining the lines left over on two points of the same deleted line closes a 9-cycle, since every such pair is on a 12-cycle through that line.
+  - Keeping the spread lines and deleting only their points leaves about `q^3` short cycles to avoid at each deleted point, with only `q(q + 1)/2` pairs of lines there (by counting, for a generic pairing; not searched).
+- The section `a + c + mu f = 0` keeps `q^3 - q^2` spread lines in H_1(q). No random elliptic section kept more (29531 tried at q = 7, 14931 at q = 11, 2471 at q = 19).
 
 ### Pitfalls in girth 12
 

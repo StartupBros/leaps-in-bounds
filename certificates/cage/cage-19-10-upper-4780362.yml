@@ -1,0 +1,24 @@
+constant: cage-19-10
+bound: upper
+value: 4780362
+kind: witness
+witness:
+  format: generator
+  file: cage-19-10-upper-4780362.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "5a0f9327673857458f888a476f757951e2f927412b1eedb6a9838cd26b45f3d7"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  In Hashimoto's 19-regular subgraph H_1(19) of the split Cayley hexagon H(19) (2026, Theorem 3.1), delete the 6498
+  lines inside the elliptic hyperplane section a+c+7f=0 with their 19 points each, and join the 18 lines left on each
+  deleted point in pairs. A remaining line has one point in the section, so it loses at most one neighbour and gains it
+  back. Girth at least 10 for any pairing, by the argument in the notes of cage-17-10-upper-2163216. The pairing used
+  is the involution, on the projective line of lines on the point, that fixes the deleted line and the line of H(19)
+  missing from H_1(19); every collineation keeping H_1(19) and the section keeps it. The order is
+  2(q^5-3q^3-q^2) - (q^3-q^2)(q+1) at q = 19. Field, hexagon and sparse6 code by calderaprime
+  (cage-13-11-upper-727948.py); the two collineations are BIOSxDELIRIUM's (cage-19-12-upper-4910322.py). Found, proved
+  and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; two separately written C++ programs also passed the output.

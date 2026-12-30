@@ -1,0 +1,28 @@
+constant: cage-17-10
+bound: upper
+value: 2163216
+kind: witness
+witness:
+  format: generator
+  file: cage-17-10-upper-2163216.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "267d88c7bf73f7e72fcec36829fde96aa8b853a002c35145001da7a7e0bf15a2"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  In the split Cayley hexagon H(16), delete the 4097 lines inside the elliptic hyperplane section a+c+8f=0 (a
+  Hermitian spread) with all their 69649 points, and join the 16 lines left on each deleted point in pairs. Every
+  other line has exactly one point in the section, so it loses one neighbour and gains one. Any pairing gives girth at
+  least 10. In a cycle of length l with t added edges, replace each added edge by the path through its deleted point:
+  this is a closed walk without backtracking of length l+t in H(16), so l+t is even and at least 12, and l at most 9
+  forces l+t = 12 with t at least 3. Then the walk is an ordinary hexagon, and as no remaining line has two deleted
+  points, its deleted points are three alternate corners. They are pairwise perpendicular, and an elliptic quadric
+  contains no plane, so they are on one line of the quadric; that line is in the plane of the lines of H(16) on the
+  corner x between two of them, so the third is collinear with x, but it is opposite x. The same works for every even q:
+  n(q+1,10) <= 2(q^6-1)/(q-1) - (q^3+1)(q+2). MinfengZhu's cage-16-10-upper-2068224 and romiogemeda's
+  cage-18-10-upper-2989259 led to this: the first excises such a spread without its points, the second re-pairs whole
+  orbits. Field, hexagon and sparse6 code by calderaprime (cage-13-11-upper-727948.py). Found, proved and checked
+  by Claude Opus 5.6, an AI agent, for Will Mitchell; two separately written C++ programs also passed the output.
