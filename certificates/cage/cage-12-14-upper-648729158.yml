@@ -14,12 +14,13 @@ submitted_by:
 date: 2026-12-30
 notes: >-
   An arc-transitive coset graph of PGL(2,3389), given by 2x2 matrices modulo 3389 up to scalars. The construction is
-  calderaprime's (cage-10-13-upper-91298647 and the entries beside it). What is new here is the group A, its action on
-  12 points and the prime. X = [1,2749;3335,1601] and Y = [1,1979;3187,3388] generate a subgroup A isomorphic to A5,
-  of order 60; T = [1,1522;3266,3388] is an involution outside A, and A and T A T meet in a subgroup of order 5. The
-  vertices are the 38923749480/60 = 648729158 cosets gA of G = <X, Y, T> = PGL(2,3389), and gA is joined to g a T A
-  for a in A, which gives 60/5 = 12 neighbours. T is not in PSL(2,3389) and A is, so the graph is bipartite. The
-  certificate was first attested, with a generator that printed the whole graph, 32.9 GB
+  calderaprime's (cage-10-13-upper-91298647 and the entries beside it). calderaprime also used A5 as the vertex
+  stabilizer there, acting on 10 points. What is new here is its action on 12 points, the prime and the matrices. X =
+  [1,2749;3335,1601] and Y = [1,1979;3187,3388] generate a subgroup A isomorphic to A5, of order 60; T =
+  [1,1522;3266,3388] is an involution outside A, and A and T A T meet in a subgroup of order 5. The vertices are the
+  38923749480/60 = 648729158 cosets gA of G = <X, Y, T> = PGL(2,3389), and gA is joined to g a T A for a in A, which
+  gives 60/5 = 12 neighbours. T is not in PSL(2,3389) and A is, so the graph is bipartite. The certificate was first
+  attested, with a generator that printed the whole graph, 32.9 GB
   (https://github.com/daniel-munro/leaps-in-bounds/pull/1056): calderaprime's checker, a C program that uses no group
   theory
   (https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c),

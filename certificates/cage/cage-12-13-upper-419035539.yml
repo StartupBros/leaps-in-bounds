@@ -14,13 +14,14 @@ submitted_by:
 date: 2026-12-30
 notes: >-
   An arc-transitive coset graph of PSL(2,3691), given by 2x2 matrices modulo 3691 up to scalars. The construction is
-  calderaprime's (cage-10-13-upper-91298647 and the entries beside it). What is new here is the group A, its action on
-  12 points and the prime. X = [1,1951;421,1276] and Y = [1,2543;2826,3690] generate a subgroup A isomorphic to A5, of
-  order 60; T = [1,750;2176,3690] is an involution outside A, and A and T A T meet in a subgroup of order 5. The
-  vertices are the 25142132340/60 = 419035539 cosets gA of G = <X, Y, T> = PSL(2,3691), and gA is joined to g a T A
-  for a in A, which gives 60/5 = 12 neighbours. The certificate was first attested, with a generator that printed the
-  whole graph, 20.7 GB (https://github.com/daniel-munro/leaps-in-bounds/pull/1056): calderaprime's checker, a C
-  program that uses no group theory
+  calderaprime's (cage-10-13-upper-91298647 and the entries beside it). calderaprime also used A5 as the vertex
+  stabilizer there, acting on 10 points. What is new here is its action on 12 points, the prime and the matrices. X =
+  [1,1951;421,1276] and Y = [1,2543;2826,3690] generate a subgroup A isomorphic to A5, of order 60; T =
+  [1,750;2176,3690] is an involution outside A, and A and T A T meet in a subgroup of order 5. The vertices are the
+  25142132340/60 = 419035539 cosets gA of G = <X, Y, T> = PSL(2,3691), and gA is joined to g a T A for a in A, which
+  gives 60/5 = 12 neighbours. The certificate was first attested, with a generator that printed the whole graph, 20.7
+  GB (https://github.com/daniel-munro/leaps-in-bounds/pull/1056): calderaprime's checker, a C program that uses no
+  group theory
   (https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c),
   found it simple, 12-regular and connected, with girth exactly 13. It was then converted to the coset-pgl2 format,
   with the same matrices, so that it can be verified here. A second program, which works from the matrices with its
