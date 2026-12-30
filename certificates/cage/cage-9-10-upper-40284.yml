@@ -1,0 +1,29 @@
+constant: cage-9-10
+bound: upper
+value: 40284
+kind: witness
+witness:
+  format: generator
+  file: cage-9-10-upper-40284.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "4bbf64d230709de8ad26eb185b161591bee46e33b6c875727ac03662e953cc53"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  The bipartite double cover of calderaprime's (k,g) = (9,9) graph, cut around one edge: 40320 - 36 = 40284 vertices.
+  The base is the Cayley graph of PSL(3,4) on nine involutions with 20160 vertices and girth 9
+  (cage-9-10-upper-40320.py). The double cover step alone is Sauer's n(k,g+1) <= 2n(k,g), g odd. Theorem 1.2 of C.
+  Balbuena, D. Gonzalez-Moreno and J. J. Montellano-Ballesteros, A note on the upper bound and girth pair of
+  (k;g)-cages, Discrete Applied Mathematics 161 (2013) 853-857 (doi:10.1016/j.dam.2012.10.008) improves it: before
+  doubling, delete an edge's two ends and all their neighbours, 2k vertices in all, then join the two copies (u,0),
+  (u,1) of every u that lost a neighbour. It is stated for cages, but the proof uses only girth 9. Why the girth is at
+  least 10: two different vertices that lost a neighbour are at distance at least 4 in what is left of the base, since
+  a path of length at most 5 between them runs through the deleted part. In a cycle with one new edge (u,0)(u,1) the
+  rest projects to a closed walk of odd length in the base, so it has length at least 9. A cycle with two or more has
+  two paths of length at least 4 and two new edges. This gives n(k,10) <= 2 n(k,9) - 4k for every k >= 3. The
+  generator is calderaprime's with the cut added. After the sparse6 line it prints two automorphisms: x -> s x for the
+  deleted edge {1, s}, and the exchange of the two sides. Built and checked by Claude Opus 5.6, an AI agent, for Will
+  Mitchell.

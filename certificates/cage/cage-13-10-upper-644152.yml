@@ -1,0 +1,30 @@
+constant: cage-13-10
+bound: upper
+value: 644152
+kind: witness
+witness:
+  format: generator
+  file: cage-13-10-upper-644152.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "d3428f37314a3e1f0f53e6c95c2b4ab95da195115a5d25aca1064e893e2543f9"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  The bipartite double cover of calderaprime's (k,g) = (13,9) graph, cut around one edge: 644204 - 52 = 644152
+  vertices. The base is the 13-regular graph of girth 9 on 322102 vertices from the split Cayley hexagon H(11)
+  (cage-13-10-upper-644204.py, with class cycles). The deleted edge joins the points (0,0,0,0,0) and (0,0,0,0,10) of
+  one class cycle. The double cover step alone is Sauer's n(k,g+1) <= 2n(k,g), g odd. Theorem 1.2 of C. Balbuena, D.
+  Gonzalez-Moreno and J. J. Montellano-Ballesteros, A note on the upper bound and girth pair of (k;g)-cages, Discrete
+  Applied Mathematics 161 (2013) 853-857 (doi:10.1016/j.dam.2012.10.008) improves it: before doubling, delete an
+  edge's two ends and all their neighbours, 2k vertices in all, then join the two copies (u,0), (u,1) of every u that
+  lost a neighbour. It is stated for cages, but the proof uses only girth 9. Why the girth is at least 10: two
+  different vertices that lost a neighbour are at distance at least 4 in what is left of the base, since a path of
+  length at most 5 between them runs through the deleted part. In a cycle with one new edge (u,0)(u,1) the rest
+  projects to a closed walk of odd length in the base, so it has length at least 9. A cycle with two or more has two
+  paths of length at least 4 and two new edges. This gives n(k,10) <= 2 n(k,9) - 4k for every k >= 3. The generator is
+  calderaprime's with the cut added. After the sparse6 line it prints two automorphisms: the root elation T_k(1) of
+  order 11, which fixes the deleted edge, and the exchange of the two sides. Built and checked by Claude Opus 5.6, an
+  AI agent, for Will Mitchell.
