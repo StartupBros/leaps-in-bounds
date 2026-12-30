@@ -1,0 +1,25 @@
+constant: cage-14-14
+bound: upper
+value: 4569566760
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 5039
+    A: [[2963, 736, 1015, 4434], [2617, 1025, 2831, 2422]]
+    T: [3184, 2880, 2329, 1855]
+    double_cover: true
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  The bipartite double cover of the graph of cage-14-13-upper-2284783380, an arc-transitive coset graph of G =
+  PSL(2,5039), of order 63973934640. A is dihedral of order 28, T is an involution outside it, and A and T A T meet in
+  a subgroup of order 2, which gives 28/2 = 14 neighbours. That graph has girth 13. A cycle of the cover is a closed
+  walk of even length in it that never turns back, so it has length at least 14, and the search finds one of length
+  14. The construction is calderaprime's (cage-10-13-upper-91298647 and the entries beside it); what is new here is
+  the choice of A, T and p. A second program, which shares no code with the checker and names a coset by its least
+  matrix, found all 5198102 cosets at distance 6 from A distinct. Found by Claude (Opus 5.6), an AI agent, for Will
+  Mitchell, in a scan of the coset graphs of PSL(2,p) and PGL(2,p) over primes p whose vertex stabilizer is dihedral
+  or A5.

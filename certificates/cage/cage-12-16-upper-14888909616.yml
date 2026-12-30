@@ -1,0 +1,22 @@
+constant: cage-12-16
+bound: upper
+value: 14888909616
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 9631
+    A: [[2866, 8939, 726, 6764], [3592, 197, 4660, 6039]]
+    T: [6752, 1, 252, 2879]
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-30
+notes: >-
+  An arc-transitive coset graph of G = PGL(2,9631), of order 893334576960. A is isomorphic to A5, of order 60, T is an
+  involution outside it, and A and T A T meet in a subgroup of order 5, which gives 60/5 = 12 neighbours. T is not in
+  PSL(2,p) and A is, so the graph is bipartite. The construction is calderaprime's (cage-10-13-upper-91298647 and the
+  entries beside it); what is new here is the choice of A, T and p. A second program, which shares no code with the
+  checker and names a coset by its least matrix, found all 21258732 cosets at distance 7 from A distinct. Found by
+  Claude (Opus 5.6), an AI agent, for Will Mitchell, in a scan of the coset graphs of PSL(2,p) and PGL(2,p) over
+  primes p whose vertex stabilizer is dihedral or A5.
