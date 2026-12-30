@@ -6275,6 +6275,11 @@ cage-10-15-lower-5978751:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52286691621
+cage-10-15-upper-1684655367:
+  sha256: a878f071ab3c65f7cfb039e926fe09160ea4e9c19e9b2a2bb2cf58433cacd658
+  checker: 42fa0344699c552dd1e7ce5e7dc25bac99e8e5ed
+  verified_by: daniel-munro
+  date: '2026-12-30'
 cage-10-16-lower-10761680:
   sha256: 0a23aa89ca7afc05e907eda00bf0643465b37ef04f0461c81120a2f057d97a4a
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -6740,6 +6745,11 @@ cage-12-13-lower-2125912:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52205864495
+cage-12-13-upper-419035539:
+  sha256: 94114935a4a7a79d462c090f31e5ff0f5fd8604a9394b91ca0ff84ec96e9b988
+  checker: 42fa0344699c552dd1e7ce5e7dc25bac99e8e5ed
+  verified_by: daniel-munro
+  date: '2026-12-30'
 cage-12-14-lower-3897434:
   sha256: 742107c821d9883325bc6920a5cae5accc7aabcf6a32769f837e658f396ecfaf
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -6757,6 +6767,11 @@ cage-12-14-lower-3897460:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52286691621
+cage-12-14-upper-648729158:
+  sha256: bc0bbba5f2681ab9c2d2cbc955c0a8e2f868e7fb8bdab52f3ef4a578ac878627
+  checker: 42fa0344699c552dd1e7ce5e7dc25bac99e8e5ed
+  verified_by: daniel-munro
+  date: '2026-12-30'
 cage-12-15-lower-23384605:
   sha256: 8283467daeb800f04db18c4e4630b45a7f1b6d42ca760ff362042f1283dd1b20
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -10612,6 +10627,11 @@ cage-9-13-lower-337074:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52286691621
+cage-9-13-upper-57845546:
+  sha256: 7f43fb8fb35987f7a12890063176cb288acdff5aa9c44cb51cdf66c502e78727
+  checker: 42fa0344699c552dd1e7ce5e7dc25bac99e8e5ed
+  verified_by: daniel-munro
+  date: '2026-12-30'
 cage-9-14-lower-599186:
   sha256: 29b4e9b06931ae1f95be717734f9ea9137aca2fc822a5b3fe89d2ae9411c7dbe
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
