@@ -1,0 +1,20 @@
+constant: disk-covering-24
+bound: lower
+value: '\frac{177}{800}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.DiskCoveringWeights24
+  theorem: LeapsInBounds.Proofs.DiskCoveringWeights24.lower
+submitted_by: borisalmonacid
+date: 2026-12-30
+notes: >-
+  Weighted obstruction, a fractional form of the packing bound: 912 points of the
+  closed unit disk carry integer weights of total 24.608 (in units of the most any
+  disk of radius 177/800 may hold), so 24 disks of radius below 177/800 can't cover
+  them. That no disk of radius 177/800 holds more than one unit is checked by the
+  kernel on a quadtree of squares of centers (DiskCoveringWeights.chk, proved
+  sound in DiskCoveringWeights.lean), in natural-number arithmetic. The points
+  are a grid of spacing 0.04 plus points on the unit circle, and the weights an
+  optimal solution of the linear program for a slightly larger radius, found
+  with exact separation over all disk positions. Found and formalized by Claude
+  Opus 5.5 (Anthropic), an AI agent.

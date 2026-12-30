@@ -1,0 +1,10 @@
+import LeapsInBounds.Proofs.RamseyThreeSix355
+
+namespace LeapsInBounds.Proofs.RamseyPoints
+
+set_option maxRecDepth 1000000
+set_option Elab.async false
+
+reps_six% c355 3 5 5 0
+
+end LeapsInBounds.Proofs.RamseyPoints

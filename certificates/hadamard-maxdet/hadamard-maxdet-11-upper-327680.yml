@@ -1,0 +1,21 @@
+constant: hadamard-maxdet-11
+bound: upper
+value: 327680
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SmallEleven
+  theorem: LeapsInBounds.Proofs.SmallEleven.upper_11
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-30
+notes: >-
+  Lean verification of Ehlich's classical bound as reported by Galil and
+  Kiefer (1980, section 2.3). Inspired by the normalized Gram candidate
+  method and Orrick's enumeration (math/0401179), the proof uses the
+  Third series of Manas Agarwal, the earlier switching and divisibility
+  lemmas, and principal minor estimates. An exact component calculation
+  forces three isolated rows to agree on at least three columns, which
+  contradicts their pair distances. Junwei Gan directed this project.
+  OpenAI Codex developed the argument and finite checks, wrote and
+  tested the Lean proof, and prepared the certificate and PR.

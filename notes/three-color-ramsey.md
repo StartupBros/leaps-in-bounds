@@ -25,3 +25,12 @@ The table at ramseygraphs.org misses many known constructions. The Atlas in http
 - **Additive labels on distances:** residues may decrease as the actual vertex numbers increase, so enumerate ordered residue sequences.
 - **Extending the eight-layer masks:** the common layers of a single group require a separate clique bound.
 - **Two successive four-copy constructions:** to lower the limit of the layer color by one, the order of operations matters. For 714 vertices of degree 204 in that color, taking the neighborhood first and then adding vertices retains 6,866 vertices instead of 6,846.
+
+## Upper bounds from counting over six points
+
+A certificate here is a nonnegative combination of squares and of products of the limits that smaller cells put on common neighborhoods of four fixed vertices. These are results of floating-point runs with a cap on the size of the certificate, not proofs: "not found" means that none turned up under the cap.
+
+- With the bounds proved here as inputs, none was found that excludes 71 vertices for (3,4,4) (run not finished) or 56 for (3,3,5).
+- For (4,4,4), four fixed vertices gave 197 and not 196. Adding squares over two fixed vertices and products of a limit with a square gives 196, but the Lean theorem `points_wide` doesn't cover those terms.
+- For (5,5,5), with (4,4,5) at 414 and (4,5,5) at 1053, the input for (3,5,5) decides: with 326 none was found at 3085, with 307 one was found at 3000.
+- Every imported proof module counts toward the 500 kB of evidence. A certificate for a cell with exactly two equal colors takes 27 to 79 kB, so the chain of four cells to (5,5,5) fills the limit.

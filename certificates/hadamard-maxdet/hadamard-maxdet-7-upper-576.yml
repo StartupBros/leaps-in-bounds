@@ -1,0 +1,20 @@
+constant: hadamard-maxdet-7
+bound: upper
+value: 576
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SmallSeven
+  theorem: LeapsInBounds.Proofs.SmallSeven.upper_7
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-30
+notes: >-
+  Verification of the classical upper bound credited to Williamson (1946).
+  For a hypothetical determinant of magnitude at least 640, Barba's bound
+  on six rows forces every last Schur pivot above 4. Strict two-row
+  replacement then gives a block maximizer with Gram determinant at most
+  344064. The proof adapts Manas Agarwal's Third series and uses the spectral
+  and divisibility results of pinetail-a. Junwei Gan directed this project.
+  OpenAI Codex devised the small-order adaptation, wrote and tested the
+  Lean proof, and prepared the certificate and PR.

@@ -1,0 +1,13 @@
+constant: weak-schur-11
+bound: lower
+value: 249554
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-11-lower-249554.txt.xz
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  249554 = 4 * 62388 + 2. Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292) applied to
+  schur-10-lower-62388: 4m - 1, 4m and 4m + 1 take the color of m, and 1 and the integers 2 mod 4 take a new
+  color. Built and checked by Claude (Opus 5.6 and 5.5), AI agents, for calderaprime.
