@@ -12768,3 +12768,10 @@ hamilton-2026-book-ramsey-3-19:
   date: "2026-12-28"
   doi: "https://doi.org/10.5281/zenodo.25722362"
   added_by: hamiltoneyeinc
+
+hamilton-2026-copy-lifts:
+  string: "C. Hamilton, Universal Copy-Lift Ramsey Lower Bounds via Ordered-Pentagon and Anti-Heptagon Deletion Surgery (Part III of Formal Ramsey Theory Across Three Families), Zenodo preprint, 2026."
+  date: "2026-12-23"
+  doi: "https://doi.org/10.5281/zenodo.25574630"
+  notes: "Not peer reviewed. The abstract and the table in Section 2 give R(5, 14) >= 277 and R(5, 15) >= 313, each with a Lean 4 proof in the record's archive. The record was created at 16:31 UTC on 2026-12-23. W. Mitchell's record with the same two bounds (https://doi.org/10.5281/zenodo.25579221) followed at 19:55 UTC."
+  added_by: StartupBros
