@@ -762,6 +762,10 @@ MAX_COSET_SUBGROUP = 1000
 # holds at a time. They take 8 bytes each, twice while they are put together,
 # so this keeps it to about 4 GB.
 MAX_COSET_LAYER = 150_000_000
+# The most passes over the last distance. A graph that needs more is refused if
+# these find no cycle. With that many vertices, a graph of the given girth is
+# expected to have one in the first pass, though that isn't certain.
+MAX_COSET_PASSES = 4
 # Vertices expanded at a time
 COSET_CHUNK = 1 << 18
 
@@ -931,31 +935,38 @@ def check_coset_graph_girth(graph: CosetGraph, g: int, cover: bool = False) -> N
     and a side, which is the parity of its distance, so there are no neighbors
     at the same distance.
 
-    The vertices at the last distance needed are only compared with each other,
-    so if there are too many to hold, they are taken in several passes, each
-    for the names with one remainder. As soon as a pass finds two the same, the
-    rest aren't needed."""
+    For even g, the vertices at the last distance are only compared with each
+    other, so if there are too many to hold, they are taken in several passes,
+    each for the names with one remainder. The first pass to find two the same
+    ends the search. For odd g, they aren't needed."""
     before, layer = np.zeros(0, dtype=np.int64), graph.name(np.array([[1, 0, 0, 1]], dtype=np.int64))
     for d in range((g + 1) // 2):
-        passes = -(-layer.size * graph.degree // MAX_COSET_LAYER)
+        last = 2 * d + 1 == g
+        passes = 1 if last else -(-layer.size * graph.degree // MAX_COSET_LAYER)
         if passes > 1 and 2 * d + 2 < g:
             raise CertificateError(f"coset-pgl2 witness has too many vertices at distance {d + 1} to search here")
-        for remainder in range(passes):
-            pieces, parents = [], 0
+        for remainder in range(min(passes, MAX_COSET_PASSES)):
+            pieces, following, parents = [], None, 0
             for start in range(0, layer.size, COSET_CHUNK):
                 matrices = graph.unpack(layer[start:start + COSET_CHUNK])
                 names = graph.name(graph.products(matrices[:, None], graph.steps[None])).ravel()
+                names.sort()
                 if not cover and remainder == 0 and contains_any(layer, names).any():
                     return check_exact_girth(2 * d + 1, g)
                 back = contains_any(before, names)
                 parents += int(np.count_nonzero(back))
-                pieces.append(names[~back & (names % passes == remainder)])
+                if not last:
+                    pieces.append(names[~back & (names % passes == remainder)])
             if d and parents != layer.size:
                 raise CertificateError("coset-pgl2 search went wrong: a vertex doesn't have one neighbor nearer the start")
+            if last:
+                break
             following = np.concatenate(pieces)
             following.sort()
             if np.any(following[1:] == following[:-1]):
                 return check_exact_girth(2 * d + 2, g)
+        if passes > MAX_COSET_PASSES:
+            raise CertificateError(f"coset-pgl2 search found no cycle of length {g} in {MAX_COSET_PASSES} of {passes} passes")
         before, layer = layer, following
     raise CertificateError(f"Graph has girth more than {g}")
 

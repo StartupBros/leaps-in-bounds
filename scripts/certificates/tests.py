@@ -205,6 +205,23 @@ class CosetGraphs(unittest.TestCase):
                 with self.assertRaisesRegex(CertificateError, "girth more than 6"):
                     self.check(k, 6, n, p, [A], T)
 
+            with mock.patch.multiple(graphs, COSET_CHUNK=1, MAX_COSET_LAYER=most, MAX_COSET_PASSES=1):
+                with self.assertRaisesRegex(CertificateError, r"no cycle of length 8 in 1 of \d passes"):
+                    self.check(k, 8, n, p, [A], T)
+
+    def test_neighbors_at_the_last_distance(self) -> None:
+        # Graphs of odd girth where the first vertex at the last distance has
+        # no neighbor at that distance. What comes after isn't held.
+        for k, g, n, p, A, T, most in [
+            (3, 7, 56, 7, [5, 1, 0, 3], [0, 2, 6, 0], 18),
+            (4, 5, 30, 5, [4, 1, 2, 0], [4, 3, 2, 1], 16),
+        ]:
+            with mock.patch.multiple(graphs, COSET_CHUNK=1):
+                with self.assertRaisesRegex(CertificateError, f"has girth {g}, not {g + 1}"):
+                    self.check(k, g + 1, n, p, [A], T)
+                with mock.patch.multiple(graphs, MAX_COSET_LAYER=most):
+                    self.check(k, g, n, p, [A], T)
+
     def test_refuses(self) -> None:
         good = {"p": 13, "A": [[1, 1, 0, 1]], "T": [0, 1, 12, 0]}
         self.check(13, 3, 84, **good)
