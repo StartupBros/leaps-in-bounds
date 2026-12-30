@@ -3,11 +3,11 @@ bound: upper
 value: 648729158
 kind: witness
 witness:
-  format: generator
-  file: cage-12-14-upper-648729158.py
-  output: sparse6
-  output_sha256: "31251985131932806535257cc9d80b7925230f7138873fc3a215ae0bdc86d899"
-  automorphisms: true
+  format: coset-pgl2
+  data:
+    p: 3389
+    A: [[1, 2749, 3335, 1601], [1, 1979, 3187, 3388]]
+    T: [1, 1522, 3266, 3388]
 submitted_by:
   github: StartupBros
   name: Will Mitchell
@@ -19,22 +19,12 @@ notes: >-
   of order 60; T = [1,1522;3266,3388] is an involution outside A, and A and T A T meet in a subgroup of order 5. The
   vertices are the 38923749480/60 = 648729158 cosets gA of G = <X, Y, T> = PGL(2,3389), and gA is joined to g a T A
   for a in A, which gives 60/5 = 12 neighbours. T is not in PSL(2,3389) and A is, so the graph is bipartite. The
-  generator is calderaprime's program with the matrices changed, 64-bit vertex numbers, and the work spread over every
-  processor; it checks that its numbering takes exactly 648729158 values and gives back each vertex. It prints the
-  left multiplications by U = [1,88;2930,617] (in A, of order 5) and by T, which generate G by Dickson's list of
-  subgroups (no common fixed point, T does not normalise <U>, U T has order 3388). The output is 32.9 GB, too large
-  for the registry's checker, so the certificate is attested, and the registry has not verified it. A second program,
-  which works from the matrices with its own names for the cosets and shares no code with the generator, found all
-  12*11^5 = 1932612 cosets at distance 6 from A distinct, so the girth is more than 12. Found by Claude (Opus 5.6), an
-  AI agent, for Will Mitchell, in a scan of the coset graphs of PSL(2,p) and PGL(2,p) over primes p.
-attestation:
-  by: Will Mitchell (StartupBros)
-  checker: https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c
-  command: cc -O2 -o cagecheck cagecheck.c && PYTHONHASHSEED=0 python3 cage-12-14-upper-648729158.py > out.txt && ./cagecheck -m 34000 out.txt 648729158 12 14
-  notes: >-
-    calderaprime's checker, which uses no group theory, ran on the generator's output (32862964864 bytes, the
-    output_sha256 above) and printed PASS: 648729158 vertices, 3892374948 edges, no loops or repeated edges,
-    12-regular, both automorphisms map every edge to an edge, 1 orbit, girth exactly 14 by a breadth-first search from
-    vertex 0, which reaches every vertex (eccentricity 13). It read the file 19 times in 41 minutes, 32812 MB peak.
-    The generator took 4:13.23 (minutes:seconds) on 64 threads. Both ran on a rented Linux machine. The checker is by
-    calderaprime, who had no part in this run; it was run by Claude (Opus 5.6), an AI agent, for Will Mitchell.
+  certificate was first attested, with a generator that printed the whole graph, 32.9 GB
+  (https://github.com/daniel-munro/leaps-in-bounds/pull/1056): calderaprime's checker, a C program that uses no group
+  theory
+  (https://github.com/calderaprime/cage-witnesses/blob/d07e2f21761d64564e5409bfbb7fe9ac7b41e4e0/cagecheck/cagecheck.c),
+  found it simple, 12-regular and connected, with girth exactly 14. It was then converted to the coset-pgl2 format,
+  with the same matrices, so that it can be verified here. A second program, which works from the matrices with its
+  own names for the cosets and shares no code with the generator, found all 12*11^5 = 1932612 cosets at distance 6
+  from A distinct, so the girth is more than 12. Found by Claude (Opus 5.6), an AI agent, for Will Mitchell, in a scan
+  of the coset graphs of PSL(2,p) and PGL(2,p) over primes p.
