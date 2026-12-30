@@ -1,4 +1,5 @@
-"""Tests of the clique search, compiled and in Python.
+"""Tests of the clique search, compiled and in Python, of counting distinct
+values, and of coset graphs.
 
 Usage: PYTHONPATH=scripts python -m unittest certificates.tests
 """
@@ -8,8 +9,12 @@ import random
 import unittest
 from unittest import mock
 
+import numpy as np
+
 from . import graphs
 from .compiled import clique_search_program, find_clique
+from .errors import CertificateError
+from .families.cage import cage_check_witness
 from . import streaming
 
 
@@ -108,6 +113,131 @@ class CountDistinct(unittest.TestCase):
             chunks = [b"".join(v.to_bytes(8, "little") for v in values[i:i + 97]) for i in range(0, len(values), 97)]
             with mock.patch.object(streaming, "MERGE_DIGESTS", 300):
                 self.assertEqual(streaming.count_distinct(iter(chunks)), (len(values), len(set(values))))
+
+
+class CosetGraphs(unittest.TestCase):
+    """The coset-pgl2 witness against the same graph built in full."""
+
+    def check(self, k: int, g: int, n: int, p, A, T, **more) -> None:
+        data = {"p": p, "A": A, "T": T, **more}
+        cage_check_witness({"k": k, "g": g}, "upper", n, {"id": "test", "witness": {"format": "coset-pgl2", "data": data}})
+
+    def build(self, p: int, A: list[list[int]], T: list[int], cover: bool) -> tuple[int, set[int], int]:
+        """The number of vertices, the degrees and the girth of the graph, from
+        every element of the group and every edge."""
+        def normal(m):
+            scale = pow(next(x for x in m if x), -1, p)
+            return tuple(x * scale % p for x in m)
+
+        def times(m, n):
+            return normal([sum(m[2 * i + j] * n[2 * j + l] for j in range(2)) % p for i in range(2) for l in range(2)])
+
+        squares = {x * x % p for x in range(1, p)}
+        special = all((m[0] * m[3] - m[1] * m[2]) % p in squares for m in [*A, T])
+        group = [
+            m for m in itertools.product(range(p), repeat=4)
+            if (d := (m[0] * m[3] - m[1] * m[2]) % p) and (d in squares or not special) and next(x for x in m if x) == 1
+        ]
+        subgroup = {(1, 0, 0, 1)}
+        while len(larger := subgroup | {times(a, normal(b)) for a in subgroup for b in A}) > len(subgroup):
+            subgroup = larger
+        coset = {m: frozenset(times(m, a) for a in subgroup) for m in group}
+        number = {c: i for i, c in enumerate(set(coset.values()))}
+        n = len(number)
+        edges = {(number[coset[m]], number[coset[times(m, normal(T))]]) for m in group}
+        if cover:
+            edges = {(2 * u, 2 * v + 1) for u, v in edges}
+        else:
+            self.assertTrue(all((v, u) in edges for u, v in edges))
+            edges = {(u, v) for u, v in edges if u < v}
+        n *= 2 if cover else 1
+        u, v = (np.array(ends, dtype=np.int64) for ends in zip(*sorted(edges)))
+        return n, set(np.bincount(np.concatenate([u, v]), minlength=n).tolist()), graphs.girth(n, u, v, limit=30)
+
+    def test_against_the_whole_graph(self) -> None:
+        rng = random.Random(1)
+        seen = set()
+        while len(seen) < 40:
+            p = rng.choice([5, 7, 11, 13])
+            A = [[rng.randrange(p) for _ in range(4)] for _ in range(rng.choice([1, 1, 2]))]
+            a, b, c = (rng.randrange(p) for _ in range(3))
+            T = [a, b, c, -a % p]
+            cover = rng.random() < 0.4
+            try:
+                graph = graphs.CosetGraph(p, [tuple(m) for m in A], tuple(T))
+            except CertificateError:
+                continue
+            if graph.order_A > 60 or graph.degree < 3:
+                continue
+            n, degrees, girth = self.build(p, A, T, cover)
+            self.assertEqual(degrees, {graph.degree})
+            for chunk, most in [(1 << 18, 150_000_000), (5, 150_000_000), (3, graph.degree ** 2 + 1)]:
+                with mock.patch.multiple(graphs, COSET_CHUNK=chunk, MAX_COSET_LAYER=most):
+                    try:
+                        self.check(graph.degree, girth, n, p, A, T, double_cover=cover)
+                    except CertificateError as e:
+                        # Only for a graph that needs more than two distances
+                        self.assertRegex(str(e), "too many vertices")
+                        self.assertGreater(girth, 6)
+                    for k, g, value, error in [
+                        (graph.degree, girth - 1, n, "girth|too many vertices"), (graph.degree, girth + 1, n, "girth|too many vertices"),
+                        (graph.degree + 1, girth, n, "regular"), (graph.degree, girth, n - 1, "vertices"),
+                    ]:
+                        with self.assertRaisesRegex(CertificateError, error):
+                            self.check(k, g, value, p, A, T, double_cover=cover)
+            seen.add((p, graph.order_A, graph.degree, girth, cover))
+
+    def test_known_record(self) -> None:
+        # n(10, 9) <= 100073, which a certificate here proves with the whole graph
+        self.check(10, 9, 100073, 229, [[1, 0, 0, 228], [1, 1, 103, 28]], [1, 195, 162, 228])
+
+    def test_last_distance_in_passes(self) -> None:
+        # Two graphs of girth 8 where, one vertex expanded at a time, the first
+        # pass over the vertices at distance 4 has none of the repeated names
+        for k, n, p, A, T, most in [
+            (3, 4048, 23, [21, 17, 21, 11], [13, 4, 4, 10], 18),
+            (4, 1224, 17, [10, 3, 0, 11], [14, 15, 3, 3], 48),
+        ]:
+            with mock.patch.multiple(graphs, COSET_CHUNK=1, MAX_COSET_LAYER=most):
+                self.check(k, 8, n, p, [A], T)
+                with self.assertRaisesRegex(CertificateError, "too many vertices at distance 4"):
+                    self.check(k, 9, n, p, [A], T)
+                with self.assertRaisesRegex(CertificateError, "girth more than 6"):
+                    self.check(k, 6, n, p, [A], T)
+
+            with mock.patch.multiple(graphs, COSET_CHUNK=1, MAX_COSET_LAYER=most, MAX_COSET_PASSES=1):
+                with self.assertRaisesRegex(CertificateError, r"no cycle of length 8 in 1 of \d passes"):
+                    self.check(k, 8, n, p, [A], T)
+
+    def test_neighbors_at_the_last_distance(self) -> None:
+        # Graphs of odd girth where the first vertex at the last distance has
+        # no neighbor at that distance. What comes after isn't held.
+        for k, g, n, p, A, T, most in [
+            (3, 7, 56, 7, [5, 1, 0, 3], [0, 2, 6, 0], 18),
+            (4, 5, 30, 5, [4, 1, 2, 0], [4, 3, 2, 1], 16),
+        ]:
+            with mock.patch.multiple(graphs, COSET_CHUNK=1):
+                with self.assertRaisesRegex(CertificateError, f"has girth {g}, not {g + 1}"):
+                    self.check(k, g + 1, n, p, [A], T)
+                with mock.patch.multiple(graphs, MAX_COSET_LAYER=most):
+                    self.check(k, g, n, p, [A], T)
+
+    def test_refuses(self) -> None:
+        good = {"p": 13, "A": [[1, 1, 0, 1]], "T": [0, 1, 12, 0]}
+        self.check(13, 3, 84, **good)
+        for bad, error in [
+            ({"p": 15}, "odd prime"), ({"p": True}, "odd prime"), ({"p": 2}, "odd prime"), ({"p": 1048583}, "odd prime"),
+            ({"A": []}, "a list of matrices"), ({"A": [1, 1, 0, 1]}, "a list of matrices"), ({"A": [[1, 1, 0, 14]]}, "from 0 to"),
+            ({"A": [[1, 1, 0, True]]}, "from 0 to"), ({"T": [0, 1, -1, 0]}, "from 0 to"), ({"T": None}, "from 0 to"),
+            ({"A": [[1, 1, 1, 1]]}, "singular"), ({"T": [1, 1, 1, 1]}, "singular"),
+            ({"T": [1, 0, 0, 1]}, "an involution"), ({"T": [2, 0, 0, 2]}, "an involution"), ({"T": [1, 1, 0, 1]}, "an involution"),
+            ({"A": [[0, 1, 12, 0]]}, "must not be in A"), ({"A": [[0, 2, 11, 0]]}, "must not be in A"),
+            ({"double_cover": 1}, "true or false"), ({"q": 1}, "must have p, A and T"),
+        ]:
+            with self.subTest(bad), self.assertRaisesRegex(CertificateError, error):
+                self.check(13, 3, 84, **{**good, **bad})
+        with mock.patch.object(graphs, "MAX_COSET_SUBGROUP", 12), self.assertRaisesRegex(CertificateError, "more than 12 elements"):
+            self.check(13, 3, 84, **good)
 
 
 if __name__ == "__main__":

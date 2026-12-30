@@ -7,7 +7,13 @@ import numpy as np
 
 from ..errors import CertificateError
 from ..family import Family
-from ..graphs import girth, read_graph_edges, read_graph_with_automorphisms
+from ..graphs import (
+    check_coset_graph_girth,
+    girth,
+    read_coset_graph,
+    read_graph_edges,
+    read_graph_with_automorphisms,
+)
 
 
 def cage_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
@@ -25,6 +31,17 @@ def cage_check_witness(params: Mapping[str, int], bound: str, value: int, cert: 
         raise CertificateError("automorphisms must be true or false")
     if with_automorphisms:
         n, u, v, roots = read_graph_with_automorphisms(cert)
+    elif cert["witness"].get("format") == "coset-pgl2":
+        # The graph is given by its group, so its edges are never built, and
+        # one search settles the girth, as it's vertex-transitive
+        graph, cover = read_coset_graph(cert)
+        n = graph.n * (2 if cover else 1)
+        if n != value:
+            raise CertificateError(f"Graph has {n} vertices, but n(k,g) <= {value} needs {value}")
+        if graph.degree != params["k"]:
+            raise CertificateError(f"Graph is {graph.degree}-regular, not {params['k']}-regular")
+        check_coset_graph_girth(graph, params["g"], cover)
+        return
     else:
         (n, u, v), roots = read_graph_edges(cert), None
     if n != value:

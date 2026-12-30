@@ -102,6 +102,13 @@ With m prime these have no elements of order below m, but the girth is at most 1
 - **k = 6,** with a stabilizer of order 3 (`|SL(2, q)|/3` vertices): girth 13 at q = 125, and girth 15 first at q = 281.
 - **k = 7, girth 14:** products help. 12 of the 216 pairs in `SL(2, 7) x PSL(2, 7) x SL(2, 7)` work, and 8 of the 1404 in `SL(2, 41) x (F_43 : C_7)`. None of about 150 other products below order 1.9e7 works, nor `SL(2, p)` (p = 211 to 337), `SL(2, p) x Z_7` (p = 83 to 167) or `SL(2, 343)` with a stabilizer of order 21 (girth 12). Factors rich in elements of order 2, 3 or 6 raise the 12-cycle count 2 to 3 times.
 
+### Arc-transitive coset graphs `Cos(G; A, A T A)` of PSL(2, p) and PGL(2, p)
+
+For each prime p, a scan took one A inside PSL(2, p) and the involutions T, in PSL and PGL, for which T times a generator of `A ∩ T A T` is an involution too. It compared cosets by hashes and tried one class of dihedral A, so a range without a hit is no proof that there's nothing in it.
+
+- **A = A5** gives k = 10, 12 or 20, and did best. At k = 20 the smallest primes with girth over 12 were 17659 in PSL and 15329 in PGL, in a scan from p = 14000.
+- **A dihedral of order 2k,** with girth over 12: nothing below the bounds here for k = 11 (p = 900 to 2700), 13 (1500 to 4400), 15 (4000 to 9050), 16 (6000 to 9450), 17 (6000 to 9850), 18 (11000 to 12800) or 19 (11000 to 13700). With girth over 14, the same for k = 9 (1000 to 3040), 10 (2000 to 4100) and 11 (4000 to 5930).
+
 ## Cyclic voltage lifts
 
 An abelian lift has a zero-voltage closed walk of length `2(a+b+c)` for every theta subgraph with paths of lengths a, b, c. So lifts of K_{k+1} have girth at most 10, and a base with larger girth is needed for larger g.

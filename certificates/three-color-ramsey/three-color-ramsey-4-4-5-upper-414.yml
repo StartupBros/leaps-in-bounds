@@ -1,0 +1,26 @@
+constant: three-color-ramsey-4-4-5
+bound: upper
+value: 414
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyThreeSix445Final
+  theorem: LeapsInBounds.Proofs.RamseyPoints.six_upper_4_4_5
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  Counting over six points with four-point bases: squares (flag algebra
+  inequalities) and products of the limits that the bounds of smaller cells put
+  on common neighborhoods, with the total checked by the kernel at all 25,506
+  colorings of six points up to order. No bound is assumed: it starts from
+  bounds of smaller cells (two and three colors), proved here by the
+  neighborhood recursion or by the same kind of counting. The method is not new:
+  flag algebras (Razborov 2007; Lidicky and Pfender for Ramsey numbers), with
+  limits from smaller Ramsey numbers as in work of Volec, of Brosch and Polak,
+  and in L. Dauth's 2026 preprint Neighbourhood counting and new bounds for
+  small three-colour Ramsey numbers. The smallest value found elsewhere on
+  2026-12-30, stated or implied by the recursion, is 471. Sources compared: the
+  survey Small Ramsey Numbers and the literature file here, Dauth's preprint, Y.
+  Mouhib's repository ramsey-vdw-upper-bounds, truth-mines pull request 204,
+  arXiv and Zenodo; several of them are unrefereed or conditional on published
+  inputs. Certificate and proof made by Claude AI agents (Claude Opus 5.6, in
+  Claude Code).

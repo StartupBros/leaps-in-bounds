@@ -1,0 +1,29 @@
+constant: cage-10-10
+bound: upper
+value: 128934
+kind: witness
+witness:
+  format: sparse6
+  file: cage-10-10-upper-128934.s6.xz
+  automorphisms: true
+submitted_by: nbcctwya
+date: 2026-12-30
+notes: >-
+  Found with OpenAI Codex using parallel agents, directed by Alark. Start from the
+  full incidence graph of the split Cayley hexagon H(9) on 132860 vertices, using
+  the coordinates of calderaprime and Minfeng Zhu (cage-10-10-upper-130350) and the
+  order-91 action of nbcctwya (PR 921). We use the neighbour pairings of Exoo et
+  al. (arXiv:2511.07247) and the cyclic orbit strategy of Romio Gemeda. Build a
+  pool of line orbits with pairwise disjoint neighbourhoods by tabu search. A cycle
+  of length below ten after pairing would have to alternate three shortcut edges
+  with three retained two-edge paths. Enumerate the forbidden triples whose phase
+  increments sum to zero modulo 91. Use conflict-directed search to change the
+  active orbits and their perfect matchings, updating violation counts
+  incrementally. Refine a near-solution by splitting each orbit by phase modulo 7
+  and allowing the choices to vary between residue classes. Select 302 line orbits
+  of size 13 and delete their 3926 vertices. Join each deleted vertex's neighbours
+  in 5 pairs, equivariantly. This gives 128934 vertices and 644670 edges. An
+  independent all-source bitset BFS checked girth exactly ten without symmetry
+  reduction. Number the survivors in decreasing orbit and phase order. The second
+  line encodes phase addition by 7 modulo 91 in the old labels, with decimal images
+  separated by whitespace. XZ uses a 30-byte delta filter.

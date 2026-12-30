@@ -1,0 +1,27 @@
+constant: cage-12-10
+bound: upper
+value: 346731
+kind: witness
+witness:
+  format: sparse6
+  file: cage-12-10-upper-346731.s6.xz
+  automorphisms: true
+submitted_by: nbcctwya
+date: 2026-12-30
+notes: >-
+  Found with OpenAI Codex using parallel agents, directed by Alark. Start from the
+  full incidence graph of the split Cayley hexagon H(11) on 354312 vertices, using
+  the coordinates and order-133 action of Romio Gemeda (PR 877,
+  cage-12-10-upper-348327). We use the neighbour pairings of Exoo et al.
+  (arXiv:2511.07247) and the cyclic orbit strategy of Romio Gemeda. Search for 59
+  point orbits with pairwise disjoint neighbourhoods. A cycle of length below ten
+  after pairing would have to alternate three shortcut edges with three retained
+  two-edge paths. Enumerate the forbidden triples whose phase increments sum to
+  zero modulo 133. Use local search to change the active orbits and their perfect
+  matchings, updating the counts of violated triples. Select 57 point orbits of
+  size 133 and delete their 7581 vertices. Join each deleted vertex's neighbours in
+  6 pairs, equivariantly. This gives 346731 vertices and 2080386 edges. An
+  independent all-source bitset BFS checked girth exactly ten without symmetry
+  reduction. Number the survivors in decreasing orbit and phase order. The second
+  line encodes phase addition by 1 modulo 133 in the old labels. XZ uses a 40-byte
+  delta filter.

@@ -1,0 +1,28 @@
+constant: cage-14-10
+bound: upper
+value: 790181
+kind: witness
+witness:
+  format: sparse6
+  file: cage-14-10-upper-790181.s6.xz
+  automorphisms: true
+submitted_by: nbcctwya
+date: 2026-12-30
+notes: >-
+  Found by OpenAI Codex agents directed by Alark. I used Romio Gemeda's coordinates
+  and cyclic action of order 157 on the incidence graph of the split Cayley
+  hexagon H(13) from PR 877 (cage-14-10-upper-793478), and the neighbour
+  matching operation of Exoo et al. (arXiv:2511.07247). A tabu search found
+  92 line orbits with pairwise disjoint neighbourhoods. A second search chose
+  91 of these orbits and an equivariant perfect matching at each deleted line.
+  Any cycle shorter than ten would have to alternate three matching edges and
+  three retained two-edge paths. I enumerated such triples on the quotient
+  using their phase increments modulo 157, and searched the active orbits and
+  matchings with incremental conflict scores. The plan deletes 14287 lines from
+  804468 vertices and adds 100009 matching edges, giving 790181 vertices and
+  5531267 edges. The first two blocks of vertices are the respective endpoints
+  of those edges, followed by the remaining points and the surviving lines.
+  The second line gives the checked permutation adding one phase within every
+  block of 157, with images in decimal. Ordering incidences by low bits of
+  their phase-zero labels and applying a 49-byte XZ delta filter keeps the
+  explicit sparse6 file within the size limit.

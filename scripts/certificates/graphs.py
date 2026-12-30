@@ -749,3 +749,237 @@ def cayley_metacyclic_eccentricity_at_most(M: int, N: int, r: int, S: list[tuple
         if reached == before:
             break
     return reached == n
+
+
+# Coset graphs of PSL(2,p) and PGL(2,p), given by a small subgroup and an
+# involution rather than by their edges.
+# The largest prime: matrix entries are multiplied in int64, and a normalized
+# matrix is packed into one int64 below p^3 + p^2.
+MAX_COSET_PRIME = 1 << 20
+# The largest subgroup listed
+MAX_COSET_SUBGROUP = 1000
+# The most neighbors, counted from each vertex at one distance, that the search
+# holds at a time. They take 8 bytes each, twice while they are put together,
+# so this keeps it to about 4 GB.
+MAX_COSET_LAYER = 150_000_000
+# The most passes over the last distance. A graph that needs more is refused if
+# these find no cycle. With that many vertices, a graph of the given girth is
+# expected to have one in the first pass, though that isn't certain.
+MAX_COSET_PASSES = 4
+# Vertices expanded at a time
+COSET_CHUNK = 1 << 18
+
+
+class CosetGraph:
+    """The coset graph of a coset-pgl2 witness (see certificates/README.md).
+
+    Matrices are 2x2 over F_p up to scalars, and [a, b, c, d] acts on the
+    projective line by z -> (a z + b)/(c z + d), with infinity written p. A is
+    a finite group of them and T an involution outside A. The group G is
+    PSL(2,p) if all of these have square determinants, and PGL(2,p) otherwise.
+    The vertices are the cosets g A of A in G, and g A is joined to g a T A for
+    a in A.
+
+    This is a simple undirected graph: T is outside A, so there are no loops,
+    and T^2 = 1 makes the relation symmetric. Its degree is the number of
+    cosets of A in A T A. Left multiplication by G is transitive on the
+    vertices and preserves the edges, so every vertex sees the same
+    distances. None of this needs A and T to generate G: if they don't, the
+    graph is a union of copies of a smaller one, with the same degree and
+    girth and still |G|/|A| vertices."""
+
+    def __init__(self, p: int, generators: list[tuple[int, ...]], T: tuple[int, ...]) -> None:
+        self.p = p
+        self.T = self.normalize(T)
+        one = (1, 0, 0, 1)
+        if self.multiply(self.T, self.T) != one or self.T == one:
+            raise CertificateError("coset-pgl2 T must be an involution, up to scalars")
+        gens = sorted({self.normalize(g) for g in generators})
+        elements, members = [one], {one}
+        for x in elements:
+            for g in gens:
+                y = self.multiply(x, g)
+                if y not in members:
+                    if len(elements) >= MAX_COSET_SUBGROUP:
+                        raise CertificateError(f"coset-pgl2 A has more than {MAX_COSET_SUBGROUP} elements")
+                    members.add(y)
+                    elements.append(y)
+        if self.T in members:
+            raise CertificateError("coset-pgl2 T must not be in A, which would be a loop")
+        self.order_A = len(elements)
+        squares = all(self.is_square(m[0] * m[3] - m[1] * m[2]) for m in [*gens, self.T])
+        self.n = p * (p * p - 1) // (2 if squares else 1) // self.order_A
+
+        # For the name of a coset: for each point w, an element of A taking the
+        # least point r of w's orbit to w, and the stabilizer of r in A.
+        self.inverse = np.array([0] + [pow(x, -1, p) for x in range(1, p)], dtype=np.int64)
+        self.to_point = np.zeros((p + 1, 4), dtype=np.int64)
+        self.orbit = np.full(p + 1, -1, dtype=np.int64)
+        self.stabilizers: dict[int, list[tuple[int, ...]]] = {}
+        for r in range(p + 1):
+            if self.orbit[r] >= 0:
+                continue
+            for a in elements:
+                w = self.act(a, r)
+                if self.orbit[w] < 0:
+                    self.orbit[w] = r
+                    self.to_point[w] = a
+            stabilizer = [a for a in elements if self.act(a, r) == r]
+            if len(stabilizer) > 1:
+                self.stabilizers[r] = stabilizer
+
+        # The neighbors of g A are g s A, for one s in each coset in A T A
+        steps = [self.multiply(a, self.T) for a in elements]
+        _, first = np.unique(self.name(np.array(steps, dtype=np.int64)), return_index=True)
+        self.steps = np.array(steps, dtype=np.int64)[first]
+        self.degree = len(first)
+
+    def normalize(self, m: tuple[int, ...]) -> tuple[int, ...]:
+        """The multiple of a matrix whose first nonzero entry is 1."""
+        m = tuple(x % self.p for x in m)
+        if (m[0] * m[3] - m[1] * m[2]) % self.p == 0:
+            raise CertificateError(f"coset-pgl2 matrix {list(m)} is singular mod {self.p}")
+        scale = pow(m[0] or m[1], -1, self.p)
+        return tuple(x * scale % self.p for x in m)
+
+    def multiply(self, m: tuple[int, ...], n: tuple[int, ...]) -> tuple[int, ...]:
+        (a, b, c, d), (e, f, g, h) = m, n
+        return self.normalize((a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h))
+
+    def act(self, m: tuple[int, ...], z: int) -> int:
+        a, b, c, d = m
+        top, bottom = (a, c) if z == self.p else (a * z + b, c * z + d)
+        return top * pow(bottom, -1, self.p) % self.p if bottom % self.p else self.p
+
+    def is_square(self, x: int) -> bool:
+        return pow(x, (self.p - 1) // 2, self.p) == 1
+
+    def products(self, m: np.ndarray, n: np.ndarray) -> np.ndarray:
+        """Products of two arrays of matrices (broadcast), as entries mod p."""
+        a, b, c, d = np.moveaxis(m, -1, 0)
+        e, f, g, h = np.moveaxis(n, -1, 0)
+        return np.stack([a * e + b * g, a * f + b * h, c * e + d * g, c * f + d * h], axis=-1) % self.p
+
+    def pack(self, m: np.ndarray) -> np.ndarray:
+        """One integer for each matrix up to scalars: with the first nonzero
+        entry scaled to 1, b p^2 + c p + d if a = 1, and p^3 + c p + d if a = 0
+        and b = 1."""
+        p = self.p
+        scale = self.inverse[np.where(m[..., 0] != 0, m[..., 0], m[..., 1])]
+        b, c, d = (m[..., i] * scale % p for i in (1, 2, 3))
+        return np.where(m[..., 0] != 0, b * p, p * p) * p + c * p + d
+
+    def unpack(self, names: np.ndarray) -> np.ndarray:
+        p = self.p
+        high, d = np.divmod(names, p)
+        b, c = np.divmod(high, p)
+        zero = b == p  # a = 0 and b = 1
+        return np.stack([np.where(zero, 0, 1), np.where(zero, 1, b), c, d], axis=-1)
+
+    def name(self, g: np.ndarray) -> np.ndarray:
+        """The same integer for two matrices g exactly when they are in the same
+        coset g A.
+
+        Let w = g^-1(infinity). The elements h of g A with h(r) = infinity, for
+        r the least point of the orbit of w, are g a s with a the element of A
+        chosen to take r to w, and s in the stabilizer of r. They depend only on
+        the coset, so the least of their packed matrices names it."""
+        c, d = g[..., 2], g[..., 3]
+        w = np.where(c != 0, (self.p - d) * self.inverse[c] % self.p, self.p)
+        h = self.products(g, self.to_point[w])
+        names = self.pack(h)
+        for r, stabilizer in self.stabilizers.items():
+            where = np.nonzero(self.orbit[w] == r)
+            if where[0].size:
+                least, special = names[where], h[where]
+                for s in stabilizer:
+                    least = np.minimum(least, self.pack(self.products(special, np.array(s, dtype=np.int64))))
+                names[where] = least
+        return names
+
+
+def is_prime(p: int) -> bool:
+    return p > 1 and all(p % q for q in range(2, int(p**0.5) + 1))
+
+
+def read_coset_graph(cert: Mapping[str, Any]) -> tuple[CosetGraph, bool]:
+    """Read a coset-pgl2 witness: the graph, and whether the witness is its
+    bipartite double cover."""
+    data = cert["witness"].get("data")
+    if not isinstance(data, dict):
+        raise CertificateError("coset-pgl2 witness needs data: a mapping with p, A and T")
+    if not {"p", "A", "T"} <= set(data) <= {"p", "A", "T", "double_cover"}:
+        raise CertificateError("coset-pgl2 data must have p, A and T, and can have double_cover")
+    p, A, T, cover = data["p"], data["A"], data["T"], data.get("double_cover", False)
+    if not is_integer(p) or not 3 <= p <= MAX_COSET_PRIME or not is_prime(p):
+        raise CertificateError(f"coset-pgl2 p must be an odd prime up to {MAX_COSET_PRIME}")
+    if not isinstance(A, list) or not A or not all(
+        isinstance(m, list) and len(m) == 4 and all(is_integer(x) and 0 <= x < p for x in m) for m in [*A, T]
+    ):
+        raise CertificateError("coset-pgl2 needs A, a list of matrices, and T, a matrix: each [a, b, c, d] with entries from 0 to p - 1")
+    if not isinstance(cover, bool):
+        raise CertificateError("coset-pgl2 double_cover must be true or false")
+    return CosetGraph(p, [tuple(m) for m in A], tuple(T)), cover
+
+
+def check_coset_graph_girth(graph: CosetGraph, g: int, cover: bool = False) -> None:
+    """Check that a coset graph, or its bipartite double cover, has girth
+    exactly g. Raises an error that says what was found otherwise.
+
+    One breadth-first search is enough, as the graph is vertex-transitive. (So
+    is its double cover: the exchange of the two copies is an automorphism.) As
+    long as no cycle has been found, each vertex at distance d has one neighbor
+    at distance d - 1. A neighbor at distance d closes a cycle of length
+    2d + 1, and a vertex at distance d + 1 with two neighbors at distance d one
+    of length 2d + 2. In the double cover, a vertex is a vertex of the graph
+    and a side, which is the parity of its distance, so there are no neighbors
+    at the same distance.
+
+    For even g, the vertices at the last distance are only compared with each
+    other, so if there are too many to hold, they are taken in several passes,
+    each for the names with one remainder. The first pass to find two the same
+    ends the search. For odd g, they aren't needed."""
+    before, layer = np.zeros(0, dtype=np.int64), graph.name(np.array([[1, 0, 0, 1]], dtype=np.int64))
+    for d in range((g + 1) // 2):
+        last = 2 * d + 1 == g
+        passes = 1 if last else -(-layer.size * graph.degree // MAX_COSET_LAYER)
+        if passes > 1 and 2 * d + 2 < g:
+            raise CertificateError(f"coset-pgl2 witness has too many vertices at distance {d + 1} to search here")
+        for remainder in range(min(passes, MAX_COSET_PASSES)):
+            pieces, following, parents = [], None, 0
+            for start in range(0, layer.size, COSET_CHUNK):
+                matrices = graph.unpack(layer[start:start + COSET_CHUNK])
+                names = graph.name(graph.products(matrices[:, None], graph.steps[None])).ravel()
+                names.sort()
+                if not cover and remainder == 0 and contains_any(layer, names).any():
+                    return check_exact_girth(2 * d + 1, g)
+                back = contains_any(before, names)
+                parents += int(np.count_nonzero(back))
+                if not last:
+                    pieces.append(names[~back & (names % passes == remainder)])
+            if d and parents != layer.size:
+                raise CertificateError("coset-pgl2 search went wrong: a vertex doesn't have one neighbor nearer the start")
+            if last:
+                break
+            following = np.concatenate(pieces)
+            following.sort()
+            if np.any(following[1:] == following[:-1]):
+                return check_exact_girth(2 * d + 2, g)
+        if passes > MAX_COSET_PASSES:
+            raise CertificateError(f"coset-pgl2 search found no cycle of length {g} in {MAX_COSET_PASSES} of {passes} passes")
+        before, layer = layer, following
+    raise CertificateError(f"Graph has girth more than {g}")
+
+
+def contains_any(sorted_values: np.ndarray, values: np.ndarray) -> np.ndarray:
+    """For each of values, whether it's in the sorted array."""
+    if not sorted_values.size:
+        return np.zeros(values.shape, dtype=bool)
+    at = np.searchsorted(sorted_values, values)
+    at[at == sorted_values.size] = 0
+    return sorted_values[at] == values
+
+
+def check_exact_girth(found: int, g: int) -> None:
+    if found != g:
+        raise CertificateError(f"Graph has girth {found}, not {g}")

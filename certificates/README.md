@@ -290,6 +290,25 @@ witness:
 
 The checker checks that each automorphism maps the vertices one to one onto themselves and the edges onto themselves, finds the orbits of the group they generate, and searches only from the least vertex of each orbit. A search never finds a cycle shorter than the girth, and finds one as short from any vertex of a shortest cycle, which an automorphism moves to a shortest cycle through every other vertex of its orbit, so the girth found is the same. A group with up to a few hundred orbits costs about as much as a transitive one, since the searches run 512 at a time, and the automorphisms don't need to generate the whole automorphism group. Checking an automorphism costs about as much as sorting the edges. The lines are read one at a time, so a generator's output can be larger than the [size limit](#size-limit) for reading it all at once.
 
+Graphs too large to print can use `format: coset-pgl2` if they are arc-transitive coset graphs of `PSL(2,p)` or `PGL(2,p)`, as many of the records at girth 13 and up are. The witness is the group, as inline `data`, so its size doesn't grow with the graph:
+
+```yaml
+witness:
+  format: coset-pgl2
+  data:
+    p: 1277
+    A: [[677, 1234, 1071, 1192], [27, 334, 1076, 1250]]
+    T: [619, 56, 683, 658]
+```
+
+Each matrix is `[a, b, c, d]` for `[a b; c d]`, with entries from `0` to `p - 1`, and stands for all its multiples, so two matrices are the same element if one is a multiple of the other modulo `p`. `A` lists matrices that generate a finite group `A`, and `T` is an involution outside it: `T^2` is a multiple of the identity matrix, and `T` isn't a multiple of any matrix in `A`. `G` is `PSL(2,p)`, of order `p (p^2 - 1) / 2`, if the determinants of all of them are squares modulo `p`, and otherwise `PGL(2,p)`, of order `p (p^2 - 1)`. The vertices are the `|G| / |A|` cosets `gA`, and `gA` is joined to `g a T A` for each `a` in `A`.
+
+The checker lists `A`, checks that `T` is an involution and not in `A`, which makes the graph simple and undirected, and counts the distinct cosets `a T A`, which is the degree. Left multiplication by `G` is transitive on the vertices, so one search, from the coset `A`, settles the girth. It only goes as far as a shortest cycle needs, about half the girth, so it never lists the graph. `A` and `T` don't have to generate `G`: if they generate a smaller group, the graph is a union of copies of the coset graph of that group, which has the same degree and girth.
+
+With `double_cover: true` in `data`, the witness is the bipartite double cover instead: two copies of each vertex, each joined to the other copies of its neighbors. It has twice the vertices and the same degree, and its girth is the length of the shortest closed walk of even length that never turns straight back, so a graph of odd girth can give a record for the next even one.
+
+The witness above, for `n(9,13) <= 57845546`, takes a second or two, and one with 14,888,909,616 vertices, for `n(12,16)`, takes about 2 minutes and 2.2 GB of memory. The limits, in `scripts/certificates/graphs.py`, are `p` up to 2^20, `A` up to 1000 elements, and up to 150 million neighbors to hold at a time (`MAX_COSET_LAYER`), which keeps the memory to about 4 GB. At the last distance, for even girth, they can be taken in up to 4 passes (`MAX_COSET_PASSES`), each with a different share of the neighbors. So all of them are compared for every girth here up to degree 13, and for girths up to 14 up to degree 18. Above that, up to degree 15 for girth 16 and degree 20 for girth 14, only 4 shares are compared, and a graph with no cycle of the given length among them is refused. That is unlikely for a true bound, as there are usually many such cycles.
+
 ### Degree-diameter problem: `degree-diameter-{d}-{k}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/DegreeDiameter.lean`](../formal/LeapsInBounds/Statements/DegreeDiameter.lean):

@@ -1,0 +1,22 @@
+constant: three-color-ramsey-3-3-7
+bound: upper
+value: 134
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyThreeSix337
+  theorem: LeapsInBounds.Proofs.RamseyPoints.six_upper_3_3_7
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  One step of the neighborhood recursion from R(3,3,6) <= 85, which counting
+  over six points proves here, and R(3,7) <= 25. The method is not new: flag
+  algebras (Razborov 2007; Lidicky and Pfender for Ramsey numbers), with limits
+  from smaller Ramsey numbers as in work of Volec, of Brosch and Polak, and in
+  L. Dauth's 2026 preprint Neighbourhood counting and new bounds for small
+  three-colour Ramsey numbers. The smallest value found elsewhere on 2026-12-30,
+  stated or implied by the recursion, is 125, which is lower. Sources compared:
+  the survey Small Ramsey Numbers and the literature file here, Dauth's
+  preprint, Y. Mouhib's repository ramsey-vdw-upper-bounds, truth-mines pull
+  request 204, arXiv and Zenodo; several of them are unrefereed or conditional
+  on published inputs. Certificate and proof made by Claude AI agents (Claude
+  Opus 5.6, in Claude Code).

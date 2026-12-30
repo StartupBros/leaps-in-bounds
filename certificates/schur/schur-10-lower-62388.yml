@@ -1,0 +1,23 @@
+constant: schur-10
+bound: lower
+value: 62388
+kind: witness
+witness:
+  format: coloring
+  file: schur-10-lower-62388.txt
+submitted_by: calderaprime
+date: 2026-12-30
+notes: >-
+  62388 = 3 * 18661 + 6406 - 1. A tower in the style of schur-10-lower-62373 (Shelk-dev, Lucas Masbatin), whose
+  shape was read off the colorings of Luca Amaru. A level with modulus N = 3M + r takes the coloring c of 1,
+  ..., M - 1 of the level below, starts from x -> c(ux mod M) on 1, ..., M - 1, gives a new color to M + r + 1,
+  ..., 2M - 1, and fills the two transition zones of about r integers each. The base, M = 529, is the coloring
+  of 1, ..., 528 given by Rowley's six-color S-template of width 380 (Ageron et al., arXiv:2112.03175, Table 7).
+  Then N = 1751 (u = 264, r = 164), N = 5825 (u = 2, r = 572), N = 18661 (u = 2912 = -1/2 mod 5825, r = 1186)
+  and N = 62389 (u = 2, r = 6406). The multipliers and the first three zones are those of schur-10-lower-62373;
+  the last zone is longer (6406 instead of 6391). What is new is how the levels are found: a constraint solver
+  written for this problem colors the zones and may also change the lower part, so each level was solved again,
+  and the last three with symmetric colorings, sum-free modulo N. The result agrees with schur-10-lower-62373 on
+  88% of the integers. It is also sum-free modulo 62389. It isn't an S-template, so it gives no recurrence.
+  Three separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6 and 5.5), AI
+  agents, for calderaprime.

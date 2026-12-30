@@ -1,0 +1,20 @@
+constant: hadamard-maxdet-9
+bound: upper
+value: 14336
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SmallNine
+  theorem: LeapsInBounds.Proofs.SmallNine.upper_9
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-30
+notes: >-
+  Formal verification of the classical Ehlich and Zeller (1962) bound.
+  After sign switching, a Schur complement estimate from principal
+  submatrices of sizes 2, 3 and 4 leaves at most one exceptional edge.
+  The two remaining Gram determinants lie between consecutive integer
+  squares. This uses Manas Agarwal's Third bordering lemmas and the
+  HadamardGap sign-switching results. Junwei Gan directed this project.
+  OpenAI Codex developed the argument, wrote and tested the Lean proofs,
+  and prepared the certificate and PR.
