@@ -171,24 +171,56 @@ class CosetGraphs(unittest.TestCase):
                 continue
             n, degrees, girth = self.build(p, A, T, cover)
             self.assertEqual(degrees, {graph.degree})
-            self.check(graph.degree, girth, n, p, A, T, double_cover=cover)
-            for k, g, wrong in [(graph.degree, girth - 1, n), (graph.degree, girth + 1, n), (graph.degree + 1, girth, n), (graph.degree, girth, n - 1)]:
-                with self.assertRaises(CertificateError):
-                    self.check(k, g, wrong, p, A, T, double_cover=cover)
+            for chunk, most in [(1 << 18, 150_000_000), (5, 150_000_000), (3, graph.degree ** 2 + 1)]:
+                with mock.patch.multiple(graphs, COSET_CHUNK=chunk, MAX_COSET_LAYER=most):
+                    try:
+                        self.check(graph.degree, girth, n, p, A, T, double_cover=cover)
+                    except CertificateError as e:
+                        # Only for a graph that needs more than two distances
+                        self.assertRegex(str(e), "too many vertices")
+                        self.assertGreater(girth, 6)
+                    for k, g, value, error in [
+                        (graph.degree, girth - 1, n, "girth|too many vertices"), (graph.degree, girth + 1, n, "girth|too many vertices"),
+                        (graph.degree + 1, girth, n, "regular"), (graph.degree, girth, n - 1, "vertices"),
+                    ]:
+                        with self.assertRaisesRegex(CertificateError, error):
+                            self.check(k, g, value, p, A, T, double_cover=cover)
             seen.add((p, graph.order_A, graph.degree, girth, cover))
 
     def test_known_record(self) -> None:
         # n(10, 9) <= 100073, which a certificate here proves with the whole graph
         self.check(10, 9, 100073, 229, [[1, 0, 0, 228], [1, 1, 103, 28]], [1, 195, 162, 228])
 
+    def test_last_distance_in_passes(self) -> None:
+        # Two graphs of girth 8 where, one vertex expanded at a time, the first
+        # pass over the vertices at distance 4 has none of the repeated names
+        for k, n, p, A, T, most in [
+            (3, 4048, 23, [21, 17, 21, 11], [13, 4, 4, 10], 18),
+            (4, 1224, 17, [10, 3, 0, 11], [14, 15, 3, 3], 48),
+        ]:
+            with mock.patch.multiple(graphs, COSET_CHUNK=1, MAX_COSET_LAYER=most):
+                self.check(k, 8, n, p, [A], T)
+                with self.assertRaisesRegex(CertificateError, "too many vertices at distance 4"):
+                    self.check(k, 9, n, p, [A], T)
+                with self.assertRaisesRegex(CertificateError, "girth more than 6"):
+                    self.check(k, 6, n, p, [A], T)
+
     def test_refuses(self) -> None:
         good = {"p": 13, "A": [[1, 1, 0, 1]], "T": [0, 1, 12, 0]}
-        for bad in [
-            {"p": 15}, {"p": True}, {"p": 2}, {"A": []}, {"A": [[1, 1, 1, 1]]}, {"A": [[1, 1, 0, 13]]}, {"A": [1, 1, 0, 1]},
-            {"T": [1, 1, 0, 1]}, {"T": [1, 0, 0, 1]}, {"T": None}, {"A": [[0, 1, 12, 0]]}, {"double_cover": 1}, {"q": 1},
+        self.check(13, 3, 84, **good)
+        for bad, error in [
+            ({"p": 15}, "odd prime"), ({"p": True}, "odd prime"), ({"p": 2}, "odd prime"), ({"p": 1048583}, "odd prime"),
+            ({"A": []}, "a list of matrices"), ({"A": [1, 1, 0, 1]}, "a list of matrices"), ({"A": [[1, 1, 0, 14]]}, "from 0 to"),
+            ({"A": [[1, 1, 0, True]]}, "from 0 to"), ({"T": [0, 1, -1, 0]}, "from 0 to"), ({"T": None}, "from 0 to"),
+            ({"A": [[1, 1, 1, 1]]}, "singular"), ({"T": [1, 1, 1, 1]}, "singular"),
+            ({"T": [1, 0, 0, 1]}, "an involution"), ({"T": [2, 0, 0, 2]}, "an involution"), ({"T": [1, 1, 0, 1]}, "an involution"),
+            ({"A": [[0, 1, 12, 0]]}, "must not be in A"), ({"A": [[0, 2, 11, 0]]}, "must not be in A"),
+            ({"double_cover": 1}, "true or false"), ({"q": 1}, "must have p, A and T"),
         ]:
-            with self.assertRaises(CertificateError, msg=str(bad)):
+            with self.subTest(bad), self.assertRaisesRegex(CertificateError, error):
                 self.check(13, 3, 84, **{**good, **bad})
+        with mock.patch.object(graphs, "MAX_COSET_SUBGROUP", 12), self.assertRaisesRegex(CertificateError, "more than 12 elements"):
+            self.check(13, 3, 84, **good)
 
 
 if __name__ == "__main__":
