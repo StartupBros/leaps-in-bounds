@@ -3,30 +3,24 @@ bound: upper
 value: 1836
 kind: lean
 lean:
-  url: https://github.com/mysticflounder/schur-538/blob/14666b32e8bf875ec7f49af844b12f3b3ae9e78a/lean-upper-bound/ClassicalSchur/TriangleRamseyFour62.lean
-  theorem: ClassicalSchur.schurNumber_six_le_1836
+  url: https://github.com/mysticflounder/schur-538/blob/757ec20b689c429634e7733cd83c883081259f86/lean-upper-bound/Challenge.lean
+  theorem: SchurUpperBound.schur_six_le_1836
 attestation:
   by: flound1129
-  checker: https://github.com/mysticflounder/schur-538/blob/14666b32e8bf875ec7f49af844b12f3b3ae9e78a/lean-upper-bound/UpperBound.lean
-  command: lake exe cache get and lake build UpperBound, in lean-upper-bound (Lean v4.37.0)
+  checker: https://github.com/mysticflounder/schur-538/blob/757ec20b689c429634e7733cd83c883081259f86/lean-upper-bound/comparator.json
+  command: lake exe cache get, lake build and lake comparator, in lean-upper-bound (Lean v4.37.0)
   notes: >-
-    The package was built locally. The published UpperBound.lean checker was rerun
-    against the local Lean build on 2026-12-31 and passed its axiom checks for 6,336
-    theorems in 98 modules. The bound depends only on propext, Classical.choice and
-    Quot.sound. The bridge to the catalog statement was checked separately in Lean
-    v4.37.0 against the catalog's Schur statement file.
+    Run by the proof's author, in public, on a GitHub Actions runner at this commit on 2026-12-31:
+    https://github.com/mysticflounder/schur-538/actions/runs/53006061285. Comparator checked the proof in
+    Solution.lean against the statement in Challenge.lean, and both the Lean kernel and nanoda accepted it.
+    Only propext, Quot.sound and Classical.choice are allowed.
 submitted_by:
   github: flound1129
   name: Adam McKenna
 date: 2026-12-31
 notes: >-
-  If a six-coloring c has no monochromatic sum through 1837, c is a
-  ClassicalSchur.SchurColoring at 1837. The colorable lengths for six colors form
-  a bounded set with supremum ClassicalSchur.schurNumber 6, so that supremum
-  is at least 1837, contradicting the linked theorem. This proves
-  LeapsInBounds.Schur.UpperBound 6 1836.
-  The package formalizes the bound R₄(3) ≤ 62 of Fettes, Kramer and Radziszowski,
-  derives R₆(3) ≤ 1838, then excludes a six-coloring through 1837 by the
-  Ramsey-to-Schur argument. Gemini and Claude contributed to the Lean formalization
-  under Adam McKenna's direction. The external package uses Lean v4.37.0
-  and its own pinned Mathlib. This submission supplies evidence for the listed bound.
+  Challenge.lean states the theorem with the definitions here unfolded and imports only Mathlib. It matches
+  LeapsInBounds.Schur.UpperBound 6 1836 by Iff.rfl. The package formalizes the bound R_4(3) <= 62 of Fettes,
+  Kramer and Radziszowski, derives R_6(3) <= 1838, then S(6) <= 1836 by the Ramsey-to-Schur argument. Gemini
+  and Claude contributed to the Lean formalization under Adam McKenna's direction. The package uses Lean
+  v4.37.0 and its own pinned Mathlib. This certificate supplies evidence for the listed bound.
