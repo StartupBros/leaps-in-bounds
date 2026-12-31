@@ -1,0 +1,21 @@
+constant: affine-line-arrangements-general-position-12
+bound: lower
+value: 103997231
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-general-position-12-lower-103997231.py
+  output: lines
+  output_sha256: "926be3bd50c529ee20a4ba12a9ea751746ac6554e398ecb1da94968755fd4031"
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >-
+  RadarAI used OpenAI Codex, an AI coding agent, to design a seeded family
+  of integer lifts. For each i from 0 through 11 the coefficients of line
+  i reduce to (i, 1, i squared) modulo 13. A pair has nonzero determinant
+  in its first two columns, and any triple has a Vandermonde determinant
+  up to sign. This guarantees general position for every sample. The agent
+  read the project's notes on sampling and verification costs and devised
+  this construction independently. The generator emits 104,000,000 rows.
