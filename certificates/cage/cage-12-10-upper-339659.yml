@@ -1,0 +1,26 @@
+constant: cage-12-10
+bound: upper
+value: 339659
+kind: witness
+witness:
+  format: generator
+  file: cage-12-10-upper-339659.py
+  output: sparse6
+  output_sha256: "17be1f808e1be1386e9b9c3075b9bacc5463f611f401626288f1f17b2726a41e"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-31
+notes: >-
+  yangyuwen-bri's construction for this degree (cage-12-10-upper-339792, PR 1124) with one more step. In the Hermitian
+  chart of the split Cayley hexagon H(11), of girth 12 on 354,312 vertices, that construction deletes 14,520 pairwise
+  disjoint lines, 1,210 in each of 12 directions, and joins the 12 points of each in pairs, by one matching for each
+  direction. We searched for the matchings afresh. 2,916 points then lie on no deleted line. The new step deletes 133
+  more lines, pairwise disjoint, all of whose points are among those, and pairs their points too. A new edge replaces
+  a path of length 2, and two new edges are at least two old edges apart, so a cycle of length 9 or less would have to
+  be a hexagon of H(11) through three deleted lines with a chosen pair on each. New here are the 133 further lines and
+  their pairs. Deleting vertices of one side with disjoint neighbourhoods and matching their neighbours is nbcctwya's
+  (Alark's, PR 1058), and the pairing of neighbours is from Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede
+  (arXiv:2511.07247). Our programs were written separately. No automorphisms are given, so the checker searches from
+  every vertex. Found and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; two separately written C++
+  programs also passed the output.

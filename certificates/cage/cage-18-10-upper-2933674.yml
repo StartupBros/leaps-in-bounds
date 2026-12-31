@@ -1,0 +1,28 @@
+constant: cage-18-10
+bound: upper
+value: 2933674
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2933674.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "24c8ba700629271a41fc0b56678fe2f75481aa1137df7a82eab2d1c5e63d61e0"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-31
+notes: >-
+  yangyuwen-bri's construction for degree 12 (cage-12-10-upper-339792, PR 1124), carried to degree 18 with one more
+  step. Start from the split Cayley hexagon H(17), which is 18-regular of girth 12 on 3,017,196 vertices, in its
+  Hermitian chart. There every line with a finite point has one of 18 directions. For all 18 directions, delete 4,624
+  lines, no two of the 83,232 sharing a point, and join the 18 points of each in pairs, by one matching for each
+  direction. The new step deletes 290 more lines, all at infinity, whose points lie on no other deleted line, and
+  pairs their points too: 83,522 lines in all. A new edge replaces a path of length 2, and two new edges are at least
+  two old edges apart, so a cycle of length 9 or less would have to be a hexagon of H(17) through three deleted lines
+  with a chosen pair on each. The search lists all such triples and changes the matchings by simulated annealing until
+  none is left. New here are the degree, the classes and matchings, and the 290 further lines. Deleting vertices of
+  one side with disjoint neighbourhoods and matching their neighbours is nbcctwya's (Alark's, PR 1058), and the
+  pairing of neighbours is from Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247). Our programs
+  were written separately. Found and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; two separately
+  written C++ programs also passed the output.

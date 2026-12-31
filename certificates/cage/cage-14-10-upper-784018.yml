@@ -1,0 +1,29 @@
+constant: cage-14-10
+bound: upper
+value: 784018
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-784018.py
+  output: sparse6
+  automorphisms: true
+  output_sha256: "87ebe11074e6468a2faa4f15e93935801125268c012050108edea8cbc5c7630e"
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-31
+notes: >-
+  yangyuwen-bri's construction for degree 12 (cage-12-10-upper-339792, PR 1124), carried to degree 14 with one more
+  step. yangyuwen-bri's own graph of this degree (cage-14-10-upper-788244, PR 1125) uses 8 directions. Start from the
+  split Cayley hexagon H(13), which is 14-regular of girth 12 on 804,468 vertices, in its Hermitian chart. There every
+  line with a finite point has one of 14 directions. For 10 of the 14 directions, delete 2,028 lines, no two of the
+  20,280 sharing a point, and join the 14 points of each in pairs, by one matching for each direction. The new step
+  deletes 170 more lines, all at infinity, whose points lie on no other deleted line, and pairs their points too:
+  20,450 lines in all. A new edge replaces a path of length 2, and two new edges are at least two old edges apart, so
+  a cycle of length 9 or less would have to be a hexagon of H(13) through three deleted lines with a chosen pair on
+  each. The search lists all such triples and changes the matchings and the choice of directions by simulated
+  annealing until none is left. New here are the choice of directions, the matchings and the 170 further lines.
+  Deleting vertices of one side with disjoint neighbourhoods and matching their neighbours is nbcctwya's (Alark's, PR
+  1058), and the pairing of neighbours is from Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247).
+  Our programs were written separately. Found and checked by Claude Opus 5.6, an AI agent, for Will Mitchell; two
+  separately written C++ programs also passed the output.
