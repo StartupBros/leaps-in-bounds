@@ -37345,6 +37345,12 @@ three-color-ramsey-3-3-14-upper-794:
   verified_by: github-actions[bot]
   date: '2026-12-27'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52098712651
+three-color-ramsey-3-3-15-lower-313:
+  sha256: 75a76f866a6335146d137c675d4b1147b2c871e7f8525216e45bc09f52cd1deb
+  checker: 40e0c4c356c04d3d39eb2a4dc5549fe85522b7e4
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53032911016
 three-color-ramsey-3-3-15-upper-1253:
   sha256: 4bafe7bc7d18e2cd16c7541da14cf1804ec40fcc1fe51463a3712167e4d6747d
   checker: 3a04e107b002b3089dfcfde64dd64215636f32dc
