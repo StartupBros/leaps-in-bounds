@@ -28681,6 +28681,12 @@ multicolor-ramsey-triangle-9-lower-18922:
   checker: 66821af491dc3c44563e9437193c4943c5753e33
   verified_by: daniel-munro
   date: '2026-11-24'
+multicolor-ramsey-triangle-9-lower-19791:
+  sha256: c02406ae353fb963ce327c8af3f48839659f37d4a023e0e46c153a8966a66e00
+  checker: 23e1a3c017b1dc15c2a6403416b87c3236c21395
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53033995779
 no-three-in-line-1-lower-1:
   sha256: 180ae965255c0043d8c38092e3368272b929adef5e5953c0242c3935da71ed7b
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
