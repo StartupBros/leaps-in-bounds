@@ -1,0 +1,27 @@
+constant: moving-sofa
+bound: lower
+value: '2.2174'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaEllipseFine
+  theorem: LeapsInBounds.Proofs.MovingSofaEllipseFine.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+notes: >-
+  A sofa of area 2.2174070... (exact rational), designed and proved in Lean by an AI agent (Claude
+  Opus 5.5). It moves like Hammersley's sofa, but while it turns through phi in [0, pi/2] the inner
+  corner of the hallway runs along half an ellipse, q = (a cos 2phi, b sin 2phi) in the frame of the
+  sofa, with a = 0.6052 and b = 0.6654 (numerically the best ellipse). The sofa is a union of 515
+  convex slabs under a 220-vertex polygon whose vertices stay in the hallway for every phi, and above
+  64 x 4 lines that bound the hole cut by the corner while tan(phi/2) is in [j/64, (j+1)/64]. Every
+  one of these facts is a polynomial in tan(phi/2) with rational coefficients being nonnegative on an
+  interval; each is proved by a certificate D P = f^2 + (t - t0)(t1 - t) g^2 + R whose remainder R
+  has a dominant constant term, and the kernel checks all 1208 certificates and the slab inequalities
+  on the rational data with decide +kernel. The area is the exact sum of the trapezoids. The design
+  was found by numerical optimization (the corner path, the hulls of the hole pieces) and exact
+  rounding; the generator is not part of the proof. It refines MovingSofaEllipse (2.21577) with the
+  best ellipse and finer data. The value is above Hammersley's 2.2074 and
+  Francis and Guy's 2.215649, and below Gerver's 2.21953; the best ellipse gives about 2.2175 in the
+  limit, so getting closer to Gerver needs another corner path. #print axioms gives only propext,
+  Classical.choice and Quot.sound.
