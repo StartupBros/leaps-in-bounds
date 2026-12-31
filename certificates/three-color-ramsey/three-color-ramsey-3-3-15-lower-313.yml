@@ -1,0 +1,17 @@
+constant: three-color-ramsey-3-3-15
+bound: lower
+value: 313
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-3-3-15-lower-313.txt.xz
+submitted_by: Bulquerque
+source: beisel-2026-three-colors
+notes: >-
+  Checked evidence for the known lower bound, not a new record. C. J. Beisel's
+  312-vertex construction is available at
+  https://www.ramseygraphs.org/coloring/3-3-15-312-1 and in his 2026 draft,
+  Theorem 1 and Table 1. An OpenAI ChatGPT agent decoded its three graph6
+  color classes (in source order), confirmed they partition the complete
+  graph, then transposed the graph6 edge order to this checker's edge-coloring
+  order. The repository's witness checker checks all three forbidden cliques.
