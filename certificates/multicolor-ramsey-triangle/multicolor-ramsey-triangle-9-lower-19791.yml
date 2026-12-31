@@ -1,0 +1,12 @@
+constant: multicolor-ramsey-triangle-9
+bound: lower
+value: 19791
+kind: witness
+witness:
+  format: coloring
+  file: multicolor-ramsey-triangle-9-lower-19791.txt
+submitted_by: flound1129
+notes: >-
+  Same coloring as schur-9-lower-19789 (flound1129), by R_k(3) >= S(k) + 2: the edge between vertices u and v
+  of the complete graph on 19790 vertices gets the color of |u - v|. Prepared by Claude (Opus 5.6), an AI
+  agent, for flound1129.
