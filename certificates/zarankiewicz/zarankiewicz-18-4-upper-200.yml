@@ -1,0 +1,18 @@
+constant: zarankiewicz-18-4
+bound: upper
+value: 200
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Zarankiewicz18.Main200
+  theorem: LeapsInBounds.Proofs.Zarankiewicz18.upper200
+submitted_by: 101magikarp101
+notes: >-
+  Kernel proof with no native evaluation. Give each one in the matrix a score
+  that depends on the degrees of its row and column, antisymmetric in the two.
+  The scores of the 36 lines then sum to zero, so a matrix with 201 ones needs a
+  line whose 10 or 11 heaviest crossing lines carry a high load. The possible
+  submatrices on those lines are enumerated up to symmetry by a packed search
+  that the kernel evaluates. None of width 10 exist, and the 2,636 of width 11
+  leave too little room in the other seven columns. Tables and the search tree
+  are generated during the build and checked by the kernel. Developed with
+  Claude Code.
