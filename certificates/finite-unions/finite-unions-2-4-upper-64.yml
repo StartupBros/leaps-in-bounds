@@ -1,0 +1,17 @@
+constant: finite-unions-2-4
+bound: upper
+value: 64
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FiniteUnionsFour
+  theorem: LeapsInBounds.Proofs.FiniteUnionsFour.upper_4_64
+submitted_by: cyanseek
+notes: >-
+  This is the equality case of the two-flag approach in #1238. By the
+  three-color triangle Ramsey bound of 17, any pair of flags in
+  complementary subsets of 64 points must have exactly 16 hits per color.
+  Transferring a point across the partition forces a coloring by size
+  with equal colors at x and 65-x. Such a reflected Schur coloring is
+  impossible. A bit-mask search is proved sound and reduced in the Lean
+  kernel in 29 subtrees. An OpenAI Codex agent (GPT-6.3 Astra) found and
+  formalized this argument. No native decision procedure is used.
