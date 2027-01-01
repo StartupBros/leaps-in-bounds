@@ -1,0 +1,32 @@
+constant: cage-12-14
+bound: upper
+value: 550754252
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 3209
+    A:
+    - - 2960
+      - 3174
+      - 1
+      - 249
+    - - 2933
+      - 2815
+      - 1
+      - 106
+    T:
+    - 1
+    - 449
+    - 167
+    - 3208
+    double_cover: true
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: The bipartite double cover of the 275377126-vertex 12-regular graph of girth
+  13 from certificate cage-12-13-upper-275377126. Any cycle projects to a non-backtracking
+  closed walk of even length, so the cover has girth at least 14. The exact girth
+  is checked by the coset verifier. Original graph discovered through an AI-assisted
+  computational search using Claude, directed by Laurenz Thümmler. The double cover
+  was derived and checked with assistance from ChatGPT.
