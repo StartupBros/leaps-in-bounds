@@ -12920,6 +12920,12 @@ covering-code-2-18-2-lower-1703-shell:
   verified_by: github-actions[bot]
   date: '2026-12-29'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52465446955
+covering-code-2-18-2-upper-2902:
+  sha256: 0d2f8f8b0391702aa43d87e983750c6f5ff1f049f78e79d4b96c6364d2a49cae
+  checker: 187a5bca90f45e8cd00d6a6fbd564a70570566cf
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53193696476
 covering-code-2-18-2-upper-2912:
   sha256: a2682d535c64d643e494dae63fbbfb94cfc9d48ded5b9d07f85e60bd5ede19c2
   checker: be052bf0155612b46f751626d7fc86c20008bbb7
