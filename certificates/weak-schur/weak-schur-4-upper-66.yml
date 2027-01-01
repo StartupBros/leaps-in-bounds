@@ -1,0 +1,15 @@
+constant: weak-schur-4
+bound: upper
+value: 66
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SchurFour
+  theorem: LeapsInBounds.Proofs.SchurFour.weakUpper_4_66
+submitted_by: calderaprime
+notes: >-
+  WS(4) = 66 is known (Blanchard, Harary and Reis 2006), so this is a formal proof and not a new bound. Every coloring
+  of 1, ..., 67 with four colors has x + y = z in one color with x != y. The colorings of 1, ..., 7 without such a
+  sum, 403 up to the names of the colors, are refuted one by one by certificates (56 million steps in all) that the
+  Lean kernel checks with a checker proved sound in SchurFourCheck.lean; no native_decide. The certificates aren't
+  stored: an untrusted search in SchurFourSearch.lean finds them while the files compile. Claude AI agents wrote and
+  checked the proof.

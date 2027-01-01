@@ -1,0 +1,14 @@
+constant: schur-4
+bound: upper
+value: 44
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SchurFourStrict
+  theorem: LeapsInBounds.Proofs.SchurFour.Strict.upper_4_44
+submitted_by: calderaprime
+notes: >-
+  S(4) = 44 is known since 1965 (Golomb and Baumert), and schur-4-upper-44 is an attested Lean proof by flound1129. This
+  is a separate, much smaller proof that can be checked here. It uses the checker of weak-schur-4-upper-66
+  (SchurFourCheck.lean): the colorings of 1, ..., 4 up to the names of the colors are refuted by certificates with
+  253,000 steps in all, found while the file compiles and checked by the Lean kernel; no native_decide. Claude AI agents
+  wrote and checked the proof.
