@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Order.Ring.Abs
 public import LeapsInBounds.Proofs.BookRamseyRooted.Check
 
 @[expose] public section

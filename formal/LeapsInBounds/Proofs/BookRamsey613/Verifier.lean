@@ -4,6 +4,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Fintype.Card

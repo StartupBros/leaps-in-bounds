@@ -10,6 +10,7 @@ import LeapsInBounds.Proofs.DegreeDiameterDamerellFinal
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import Mathlib.Tactic
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # `N(d, k) ≤ M(d, k) - 2` for odd `d` and `k ≥ 3`, by Damerell's argument
@@ -83,7 +84,7 @@ lemma sum_Gp_eq (d k : ℕ) :
 
 lemma exists_root_between (F : ℝ[X]) {a b : ℝ} (hab : a < b)
     (h : F.eval a * F.eval b < 0) : ∃ x ∈ Set.Ioo a b, F.eval x = 0 := by
-  have hc : ContinuousOn (fun x => F.eval x) (Set.Icc a b) := F.continuous.continuousOn
+  have hc : ContinuousOn (fun x => F.eval x) (Set.Icc a b) := (Polynomial.continuous F).continuousOn
   rcases lt_or_gt_of_ne (show F.eval a ≠ 0 by rintro h0; simp [h0] at h) with ha | ha
   · have hb : 0 < F.eval b := by nlinarith
     exact intermediate_value_Ioo hab.le hc ⟨ha, hb⟩

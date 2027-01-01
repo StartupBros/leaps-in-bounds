@@ -462,6 +462,9 @@ class Verify(unittest.TestCase):
             with mock.patch.object(lean, "FORMAL_DIR", pathlib.Path(tmp)):
                 self.assertEqual(lean.uncached_imports(), ["Archive.Sensitivity", "Counterexamples.Phillips"])
 
+    def test_lean_version(self):
+        self.assertEqual(lean.lean_version("leanprover/lean4:v4.37.1\n"), "v4.37.1")
+
     def test_shorten_output(self):
         def built(n, *messages):
             return "\n".join([f"⚠ [{n}/200] Built LeapsInBounds.Proofs.M{n} (1.8s)", *messages, ""])

@@ -94,6 +94,14 @@ def lean_arg(arg: int | list[list[int]]) -> str:
     return "[" + ", ".join(f"({c}, {m})" for c, m in arg) + "]"
 
 
+def lean_version(toolchain: str | None = None) -> str:
+    """The version of Lean, such as v4.37.1, named by the contents of a
+    lean-toolchain file: by default the project's own. Mathlib's is the same."""
+    if toolchain is None:
+        toolchain = (FORMAL_DIR / "lean-toolchain").read_text()
+    return toolchain.strip().rpartition(":")[2]
+
+
 def uncached_imports() -> list[str]:
     """Modules the project imports from Mathlib's Archive and Counterexamples,
     which `lake exe cache get` doesn't fetch."""

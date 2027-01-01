@@ -583,7 +583,7 @@ theorem count_normalized (m n : ℕ) (h : 0 < m*n) :
     obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt h)
     rw [hk]
     simp [available, List.range_eq_range', List.range'_succ, List.filter_eq_self,
-      List.mem_range']; omega
+      List.mem_range']
   simp only [hr, List.length_singleton]
 
 /-- Expose one search layer with no completed rules. -/

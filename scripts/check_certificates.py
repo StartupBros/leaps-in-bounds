@@ -214,6 +214,8 @@ def main() -> None:
             errors.append(f"{MANIFEST_PATH} has an entry for {cert_id}, which is not a certificate")
         if entry["verified_by"] not in TRUSTED_VERIFIERS:
             errors.append(f"{MANIFEST_PATH} entry for {cert_id} is by {entry['verified_by']}, who is not a trusted verifier")
+        if cert_id in certificates and (certificates[cert_id]["kind"] == "lean") != ("lean" in entry):
+            errors.append(f"{MANIFEST_PATH} entry for {cert_id} should give `lean`, its Lean version, if it's a Lean proof and only then")
 
     failed = {}
     status = {}

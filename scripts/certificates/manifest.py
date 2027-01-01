@@ -29,12 +29,14 @@ TRUSTED_VERIFIERS = ["daniel-munro", "github-actions[bot]"]
 # Fields of a certificate covered by its evidence hash
 HASHED_FIELDS = ["constant", "bound", "value", "kind", "witness", "lean"]
 MANIFEST_FIELDS = ["sha256", "checker", "verified_by", "date"]
+# A Lean proof's entry also has `lean`, the version of Lean that checked it
 MANIFEST_HEADER = """\
 # Certificates whose evidence a trusted verifier has checked, keyed by
 # certificate ID. Written by scripts/verify_certificates.py; see
 # certificates/README.md. Each entry records the hash of the evidence that was
 # checked, the commit of the checkers used, who ran them, and when, with a link
-# to the run if it was on GitHub Actions.
+# to the run if it was on GitHub Actions. For a Lean proof, `lean` is the
+# version of Lean (and Mathlib) that checked it, which it may need to build.
 """
 LEAN_IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.MULTILINE)
 

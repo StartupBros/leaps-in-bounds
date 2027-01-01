@@ -28,7 +28,7 @@ import time
 from typing import Any, Mapping
 
 from certificates import (
-    certificate_status, evidence_hash, load_certificates, load_manifest, load_submitted, write_manifest,
+    certificate_status, evidence_hash, lean_version, load_certificates, load_manifest, load_submitted, write_manifest,
     write_submitted,
 )
 from verify_certificates import CHECKER_PATHS
@@ -474,9 +474,12 @@ def record_verifications(certificates: Mapping[str, Mapping[str, Any]], artifact
         checks = load_artifact(checked["target_url"], f"contribution-{pr['number']}", "checks.json", artifacts)
         passed = [i for i, digest in (checks["verified"] if checks else {}).items() if pending.get(i) == digest]
         for cert_id in passed:
+            lean = {}
+            if certificates[cert_id]["kind"] == "lean":
+                lean["lean"] = lean_version(git("show", f"{checks['checker']}:formal/lean-toolchain"))
             manifest[cert_id] = {
                 "sha256": pending.pop(cert_id), "checker": checks["checker"], "verified_by": BOT,
-                "date": checks["date"], "run": checked["target_url"],
+                "date": checks["date"], **lean, "run": checked["target_url"],
             }
         if passed:
             added += len(passed)

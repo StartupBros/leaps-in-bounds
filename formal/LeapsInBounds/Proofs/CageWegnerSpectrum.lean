@@ -4,6 +4,7 @@ public import Mathlib.FieldTheory.Minpoly.IsConjRoot
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.Tactic
 

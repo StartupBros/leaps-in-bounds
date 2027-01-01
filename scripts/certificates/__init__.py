@@ -27,7 +27,7 @@ The modules:
 
 from .errors import CertificateError
 from .families import FAMILIES, check_witness, get_family
-from .lean import check_lean
+from .lean import check_lean, lean_version
 from .loading import (
     GITHUB_USERNAME,
     MAX_EVIDENCE_BYTES,
@@ -67,6 +67,7 @@ __all__ = [
     "get_family",
     "is_better",
     "is_external",
+    "lean_version",
     "load_certificates",
     "load_manifest",
     "load_submitted",

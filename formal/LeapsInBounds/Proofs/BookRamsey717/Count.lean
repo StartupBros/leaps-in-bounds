@@ -66,6 +66,7 @@ theorem paths (u : Fin 49) (s : Finset (Fin 49)) :
     exact congrArg card (filter_congr fun z _ => by rw [G.adj_comm v])
   rw [sum_congr rfl a, sum_comm]
   exact sum_congr rfl fun z _ => by rw [sum_boole]; rfl
+set_option maxHeartbeats 400000 in
 theorem no_hand (hr : ¬ HasBook G 7) (hb : ¬ HasBook Gᶜ 17) (w : Fin 49) (hw : G.degree w = 20)
     (h : ∀ x, x ≠ w → G.degree x = 21) : False := by
   have big : ∀ x, 16 ≤ G.degree x := fun x => by

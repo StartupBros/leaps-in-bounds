@@ -3,6 +3,7 @@ module
 public import LeapsInBounds.Proofs.RegularWindowBase
 public import LeapsInBounds.Proofs.RegularWindowPoly
 import Mathlib.Tactic
+import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # Window certificates: the general checker
@@ -170,7 +171,7 @@ theorem Windows.mem {d k e : ℕ} {a b : ℕ → ℝ} (w : Windows d k e a b) (x
     (hx : |(Gpoly d k).eval x| ≤ e) : ∃ s < k, a s ≤ x ∧ x ≤ b s := by
   set g := Gpoly d k with hg
   have e0 : (0 : ℝ) ≤ e := Nat.cast_nonneg e
-  have cont : Continuous fun t => g.eval t := g.continuous
+  have cont : Continuous fun t => g.eval t := Polynomial.continuous g
   -- the windows hold all the roots of `g - c` for `c = ±e`
   have roots : ∀ c : ℝ, c = e ∨ c = -(e : ℝ) → ∀ y, g.eval y = c →
       ∃ s < k, a s ≤ y ∧ y ≤ b s := by

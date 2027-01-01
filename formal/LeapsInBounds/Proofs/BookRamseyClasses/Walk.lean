@@ -1,4 +1,5 @@
 module
+public import Mathlib.Algebra.Order.Ring.Abs
 public import LeapsInBounds.Proofs.BookRamseyClasses.Sound
 @[expose] public section
 open Finset LeapsInBounds.Proofs.BookRamseyRooted

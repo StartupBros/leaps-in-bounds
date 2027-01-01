@@ -235,7 +235,7 @@ lemma abs_le_of_row {r : ℝ} (h0 : ∀ x y, 0 ≤ A x y) (hr : ∀ x, ∑ y, A 
     (eig : A *ᵥ v = l • v) : |l| ≤ r := by
   obtain ⟨x, hx⟩ := eigenvalue_mem_ball (A := A) (μ := l)
     (Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.mpr
-      (by rw [toLin'_apply, eig]), hv⟩)
+      (by rw [mulVecLin_apply, eig]), hv⟩)
   rw [Metric.mem_closedBall, Real.dist_eq] at hx
   have h1 := add_sum_erase univ (fun y => A x y) (mem_univ x)
   simp only [Real.norm_eq_abs, abs_of_nonneg (h0 x _)] at hx

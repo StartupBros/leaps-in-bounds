@@ -207,7 +207,7 @@ theorem neumann_odd_integer {d m : ℕ} {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
       · have hbs : b (Sum.inl s) ∈ E := by
           dsimp [b, eSum]
           simp
-        have heig : S_R.toLin' (b (Sum.inl s)) = μ • b (Sum.inl s) := by
+        have heig : S_R.mulVecLin (b (Sum.inl s)) = μ • b (Sum.inl s) := by
           change S_R.mulVec (b (Sum.inl s)) = μ • b (Sum.inl s)
           exact hE_eig _ hbs
         dsimp [M]
@@ -218,7 +218,7 @@ theorem neumann_odd_integer {d m : ℕ} {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
       · have hbs : b (Sum.inl s) ∈ E := by
           dsimp [b, eSum]
           simp
-        have heig : S_R.toLin' (b (Sum.inl s)) = μ • b (Sum.inl s) := by
+        have heig : S_R.mulVecLin (b (Sum.inl s)) = μ • b (Sum.inl s) := by
           change S_R.mulVec (b (Sum.inl s)) = μ • b (Sum.inl s)
           exact hE_eig _ hbs
         dsimp [M]

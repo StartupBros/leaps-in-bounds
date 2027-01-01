@@ -11,7 +11,9 @@ entries added by the pull request itself are checked again rather than
 trusted. Attested certificates are only checked when named, since they're
 usually attested because they take too long to check here.
 
---all checks every certificate except unverified attested ones, as an audit.
+--all checks every certificate except unverified attested ones, as an audit,
+and except Lean proofs last verified with another version of Lean than the
+project's, which may not build with this one. Name those to check them.
 Each certificate that passes gets a manifest entry recording the hash of its
 evidence, the commit of the checkers, who ran them, and the date. --dry-run
 checks without writing the manifest.
@@ -41,6 +43,7 @@ from certificates import (
     check_witness,
     evidence_hash,
     is_external,
+    lean_version,
     load_certificates,
     load_manifest,
     write_manifest,
@@ -85,7 +88,7 @@ def run_witness(cert: Mapping[str, Any]) -> tuple[str, str | None, list[str], fl
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("ids", nargs="*", metavar="ID", help="certificate IDs to check")
-    parser.add_argument("--all", action="store_true", help="check every certificate except attested ones")
+    parser.add_argument("--all", action="store_true", help="check every certificate except attested ones and Lean proofs verified with another version of Lean")
     parser.add_argument("--base", default="origin/main", help="branch whose manifest entries are trusted (default origin/main)")
     parser.add_argument("--jobs", type=int, default=1, help="witnesses to check in parallel")
     parser.add_argument("--verifier", help="GitHub account to record (default: the maintainer)")
@@ -119,13 +122,18 @@ def main() -> None:
         targets = args.ids
     else:
         targets = []
+        other_version = 0
         for cert_id, cert in certificates.items():
             status = certificate_status(cert, manifest)
             if args.all:
-                if status != "attested":
+                if status == "verified" and cert["kind"] == "lean" and manifest[cert_id].get("lean") != lean_version():
+                    other_version += 1
+                elif status != "attested":
                     targets.append(cert_id)
             elif status in ("pending", "stale") or (cert_id in manifest and manifest[cert_id] != base.get(cert_id)):
                 targets.append(cert_id)
+        if other_version:
+            print(f"Leaving out {other_version} Lean proofs verified with a version other than {lean_version()}")
     if not targets:
         print("Nothing to verify")
         return
@@ -165,9 +173,14 @@ def main() -> None:
         today = datetime.date.today().isoformat()
         for cert_id in passed:
             entry = manifest.get(cert_id)
+            lean = {"lean": lean_version()} if certificates[cert_id]["kind"] == "lean" else {}
             # Keep the base branch's record when re-checking the same evidence
-            if entry is None or entry != base.get(cert_id) or entry["sha256"] != hashes[cert_id]:
-                manifest[cert_id] = {"sha256": hashes[cert_id], "checker": commit, "verified_by": verifier, "date": today}
+            # with the same version of Lean
+            if (entry is None or entry != base.get(cert_id) or entry["sha256"] != hashes[cert_id]
+                    or entry.get("lean") != lean.get("lean")):
+                manifest[cert_id] = {
+                    "sha256": hashes[cert_id], "checker": commit, "verified_by": verifier, "date": today, **lean,
+                }
         write_manifest(manifest)
         print(f"Recorded them in {MANIFEST_PATH}")
     if warned:

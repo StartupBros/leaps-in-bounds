@@ -96,8 +96,8 @@ public theorem circle_acyclic {V : Type*} [Finite V] (G : SimpleGraph V)
   have ne {i j : ℕ} (hi : i < 4) (hj : j < 4) (hij : i ≠ j) : a i ≠ a j := by
     intro h
     apply hij
-    exact hw.getVert_injOn' (by change i ≤ w.length - 1; omega)
-      (by change j ≤ w.length - 1; omega) (p.injective h)
+    exact hw.getVert_injOn' (by change i < w.length; omega)
+      (by change j < w.length; omega) (p.injective h)
   have next (i : ℕ) (hi : i < 4) : dist (a i) (a (i+1)) = 1 := edge (w.adj_getVert_succ (by omega))
   have wrap : a 4 = a 0 := by simp [a, ← hlen]
   have h30 := next 3 (by decide)

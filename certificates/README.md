@@ -124,6 +124,19 @@ Compiling a proof runs code from the submission, such as `#eval` or custom elabo
 
 The statement files are trusted: they define what every certificate means. Submissions should only add files under `formal/LeapsInBounds/Proofs/`. CI flags any pull request that changes the statements or the checking scripts.
 
+#### Lean versions
+
+New proofs have to build with the project's current version of Lean and Mathlib, given in [`formal/lean-toolchain`](../formal/lean-toolchain). When that's updated, existing proofs stay verified, since a verification records that a proof passed with the version it was checked with, which is given as `lean` in [`verified.yml`](verified.yml). They aren't all updated to build with the new version. Only the formal statements and the proof modules that many certificates use are.
+
+So a proof module you want to import may need updating first. Check the `lean` version of the certificates that use it, and try building it (`cd formal && lake build LeapsInBounds.Proofs.<Module>`). If it fails, the fix is usually small, such as a missing import or a renamed lemma. You can either:
+
+- fix the module, in the same pull request. Every certificate whose proof imports it then needs verifying again, with the current version, so their other modules have to build too; or
+- if that would take in too many other proofs, copy what you need into a module of your own, saying where it's from.
+
+To check a proof with the version it was verified with, check out the last commit on `main` that used that version. `git log -p -- formal/lean-toolchain` shows the commits that changed the version; the one you want is just before the next change (`<commit>^`).
+
+#### Proofs kept elsewhere
+
 A Lean proof too large to keep here, or built on its own library or another version of Lean or Mathlib, can be [attested](#attestations) instead, with a link to it in place of a module here:
 
 ```yaml
@@ -139,7 +152,7 @@ Its theorem should state the family's statement in a form that's the same by def
 
 A certificate's status is one of:
 
-- **Verified:** a trusted verifier (a maintainer, or this repository's own [workflow](../.github/PIPELINE.md), listed in `TRUSTED_VERIFIERS` in [`scripts/certificates/manifest.py`](../scripts/certificates/manifest.py)) ran the checkers here on its evidence. [`verified.yml`](verified.yml) records this for each verified certificate: a hash of what it claims and its evidence files, the commit of the checkers used, who ran them and when, with a link to the run if it was on GitHub. If the certificate's claim or evidence changes later, the hash no longer matches and the certificate needs verifying again. Other fields, such as `notes`, can change freely.
+- **Verified:** a trusted verifier (a maintainer, or this repository's own [workflow](../.github/PIPELINE.md), listed in `TRUSTED_VERIFIERS` in [`scripts/certificates/manifest.py`](../scripts/certificates/manifest.py)) ran the checkers here on its evidence. [`verified.yml`](verified.yml) records this for each verified certificate: a hash of what it claims and its evidence files, the commit of the checkers used, who ran them and when, with a link to the run if it was on GitHub, and for a Lean proof the [version of Lean](#lean-versions). If the certificate's claim or evidence changes later, the hash no longer matches and the certificate needs verifying again. Other fields, such as `notes`, can change freely.
 - **Attested:** checking the evidence here has been too slow so far, or it's too large to keep here, and someone else says they checked it with a checker they published. The site shows an attested bound in yellow, separately from verified ones, and lists it among the [unverified bounds](https://leapsinbounds.org/unverified/).
 - **Awaiting verification:** neither yet, as for a new submission. The site leaves it out until it's verified.
 
@@ -191,7 +204,9 @@ Before merging a pull request with new certificates, check out its branch and ru
 python scripts/verify_certificates.py --jobs 4
 ```
 
-This checks every certificate awaiting verification, as well as any whose manifest entry differs from the base branch's, so entries a pull request adds itself are checked again rather than trusted. Attested certificates are only checked when named by ID. Certificates that pass get manifest entries; commit `certificates/verified.yml` to the branch. The checkers must be committed, so the recorded commit says exactly what checked the evidence, and the script warns when they differ from the base branch, as when a pull request adds a checker for a new family: review those changes first. `--all` re-checks every certificate except attested ones, as an audit.
+This checks every certificate awaiting verification, as well as any whose manifest entry differs from the base branch's, so entries a pull request adds itself are checked again rather than trusted. Attested certificates are only checked when named by ID. Certificates that pass get manifest entries; commit `certificates/verified.yml` to the branch. The checkers must be committed, so the recorded commit says exactly what checked the evidence, and the script warns when they differ from the base branch, as when a pull request adds a checker for a new family: review those changes first. `--all` re-checks every certificate as an audit, except attested ones and Lean proofs verified with another version of Lean, which can be named by ID.
+
+To update Lean and Mathlib, change the version in `formal/lean-toolchain` and `formal/lakefile.toml`, and run `lake update mathlib` in `formal/`. Then build the formal statements and the proof modules that more than about 5 certificates use, fix those that fail, and verify the certificates that the fixes affect. Leave the other proofs [as they are](#lean-versions), and don't fix deprecation warnings, since any change to a proof means verifying it again.
 
 ## Colorings
 
