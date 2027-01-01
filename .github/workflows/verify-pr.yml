@@ -105,7 +105,10 @@ jobs:
           curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # Shorter than the job's limit: a job that runs out of time counts as
+      # cancelled, which isn't reported below, but a step that does is a failure
       - name: Check it
+        timeout-minutes: 335
         env:
           PYTHONPATH: scripts
           NUMBER: ${{ inputs.number }}
