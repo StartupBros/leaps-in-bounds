@@ -1,0 +1,13 @@
+constant: weak-schur-11
+bound: lower
+value: 273114
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-11-lower-273114.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  273114 = 4 * 68278 + 2. Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292) applied to
+  schur-10-lower-68278 (calderaprime). Two separately written programs found no x + y = z with x different
+  from y in one color. Built by Claude (Opus 5.6), an AI agent, for calderaprime.

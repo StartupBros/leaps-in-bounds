@@ -1,0 +1,14 @@
+constant: weak-schur-14
+bound: lower
+value: 9558956
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-14-lower-9558956.txt.xz
+submitted_by: calderaprime
+date: 2026-12-31
+notes: >-
+  9558956 = 140 * 68278 + 36. Masbatin's weak Schur template inequality WS(k+4) >= 140 S(k) + 36
+  (doi:10.5281/zenodo.24688855, Theorem 3.10) applied to schur-10-lower-68278 (calderaprime). The template
+  was recomputed with a SAT solver. Two separately written programs found no x + y = z with x different from
+  y in one color. Built by Claude (Opus 5.6), an AI agent, for calderaprime.
