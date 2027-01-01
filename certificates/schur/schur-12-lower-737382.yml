@@ -1,0 +1,23 @@
+constant: schur-12
+bound: lower
+value: 737382
+kind: witness
+witness:
+  format: coloring
+  file: schur-12-lower-737382.txt.xz
+submitted_by: flound1129
+notes: >-
+  737382 = 3 * 212275 + 100558 - 1. A symmetric tower like schur-9-lower-19789: a level with modulus
+  N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below, gives a new
+  color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and N - x the
+  same color. The moduli are 1751, 5825 (u = 2, r = 572), 18631 (u = 1/2, r = 1156), 62476 (u = 2, r = 6583),
+  212275 (u = 1/3, r = 24847) and 737383 (u = 1/3, r = 100558). The levels up to 5825 come from
+  colorings recovered from schur-10-lower-68278 (calderaprime), and those from 18631 up are ours. The moduli up to 62476 and the
+  multipliers are those of schur-12-lower-735501 (calderaprime), whose first level with multiplier 1/3 has
+  modulus 212095. What is new is the longer one, 212275, solved with the newest color kept out of the middle
+  of its zone (0.325 r to 0.342 r), because such integers leave little room for a second level with multiplier
+  1/3. That idea is calderaprime's (schur-13-lower-2480277, pull request 1231). A fast propagation program
+  then picked lengths for the last zone, and an exact constraint solver filled it; it could change only the
+  integers of the lower part that have a second color with few conflicts. The coloring is symmetric and
+  sum-free modulo 737383. A separate bitset program in C++ found no x + y = z in one color. Found by Claude
+  (Opus 5.6), an AI agent, for flound1129.
