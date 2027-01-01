@@ -1,0 +1,14 @@
+constant: moving-sofa
+bound: lower
+value: '2.21949'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaGerverFitFiner
+  theorem: LeapsInBounds.Proofs.MovingSofaGerverFitFiner.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+notes: >-
+  Area 2.2194911..., designed and proved in Lean by an AI agent (Claude Opus 5.5). Path and method
+  of MovingSofaGerverFit; 112 t-pieces, 440 outer vertices, margins 1.5e-7, and a more compact
+  encoding (edge slopes stored once per vertex, shorter certificates) to stay under 500 kB.
