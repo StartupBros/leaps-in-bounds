@@ -6811,6 +6811,12 @@ cage-12-13-lower-2125912:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52205864495
+cage-12-13-upper-275377126:
+  sha256: 12ce8f7ec486ed4ddd33a3b74062eceaabf7ac677905f4b5289e36e20a22ae58
+  checker: 4e17c50f766fa3592519eb53f9a0830e2851c439
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53200170662
 cage-12-13-upper-419035539:
   sha256: 94114935a4a7a79d462c090f31e5ff0f5fd8604a9394b91ca0ff84ec96e9b988
   checker: 42fa0344699c552dd1e7ce5e7dc25bac99e8e5ed
@@ -10147,6 +10153,12 @@ cage-6-9-lower-945:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52286691621
+cage-6-9-upper-2886:
+  sha256: c36b76ace7b9b0a60e000e94d5467a6132f8c772617c6565bfe006347b1684e9
+  checker: 4e17c50f766fa3592519eb53f9a0830e2851c439
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53200170662
 cage-6-9-upper-3420:
   sha256: 86d5f524972b635e868c53e5c907454b0f4ab91734282774f89a0c9141101a0a
   checker: e9a6fa26f25c922dce08637019eea5d67706e54d
@@ -13164,6 +13176,12 @@ covering-code-2-20-4-lower-205:
   verified_by: github-actions[bot]
   date: '2026-12-29'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52465446955
+covering-code-2-20-4-upper-504:
+  sha256: 4b4d74b4918d44053a24b68392912d88889ce6946a787d11f08b8c66eef12a0e
+  checker: 4e17c50f766fa3592519eb53f9a0830e2851c439
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53200173596
 covering-code-2-20-4-upper-512:
   sha256: b52f96eb6eb48cdf9df65239fc4d979b169b54025e0c51544f76c19d3b11aa67
   checker: a1847958628006ef6f35b3735270ae99dc686863
@@ -13286,6 +13304,12 @@ covering-code-2-21-5-lower-86:
   verified_by: github-actions[bot]
   date: '2026-12-29'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52465446955
+covering-code-2-21-5-upper-250:
+  sha256: 20d47f01059a7b077c1d70b63a76c7af573c1c9d9db668afee7f967fd9fd3adf
+  checker: 4e17c50f766fa3592519eb53f9a0830e2851c439
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53200173596
 covering-code-2-21-5-upper-256:
   sha256: f42468ecf3f4ae31b7c2614a7fbde2053e66466df9e2962a6dcc85e65270b354
   checker: a1847958628006ef6f35b3735270ae99dc686863
@@ -13396,6 +13420,12 @@ covering-code-2-22-5-lower-126:
   verified_by: github-actions[bot]
   date: '2026-12-28'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52282300821
+covering-code-2-22-5-upper-408:
+  sha256: dafb4b7c8b05b89f2bafdb6fee1439a4e0b6298dd8fd2d9f6845e1e0cb316855
+  checker: 4e17c50f766fa3592519eb53f9a0830e2851c439
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53200173596
 covering-code-2-22-5-upper-416:
   sha256: cd4217e67f7f0398c6a7b43fcbc870cc3183638a19b1ae72e88a29b7c096e929
   checker: be052bf0155612b46f751626d7fc86c20008bbb7
