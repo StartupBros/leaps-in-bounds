@@ -1,0 +1,29 @@
+constant: cage-14-10
+bound: upper
+value: 782318
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-782318.py
+  output: sparse6
+  output_sha256: "cb94a1c32053594661a79c63e7534626e805efdb0dce80538d90e9bcb2a985d7"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  The gain over ZeeLin Gopt's 782341 (PR 1187) is at the last spread line of H(13).
+  Keep that line and its 14 points. Of the 182 other lines through those points,
+  remove 180. On each removed line join the common point to one of the other
+  13 points (the port) and match the remaining 12 in pairs. A tabu search chose
+  ports line by line, allowing a line to stay. The two lines left have
+  (direction, intercept) = (0,6) and (10,11).
+  Before this step, use Gopt's Hermitian chart and single-direction pencil
+  construction (PRs 1124, 1125, 1156). At each of 13^3 centres remove the same
+  ten classes of lines and match their points using one matching per class,
+  found by simulated annealing. The order is 804468 - 10*2197 - 180 = 782318.
+  The pole construction, port search and distance tests build on Junwei Gan's
+  PRs 1147 and 1181. See Mikołaj Kuśmierek's PRs 1179 and 1180 for general
+  matchings and shifted transversals, respectively.
+  Earlier steps include excision (Exoo, Goedgebeur, Jooken, Stubbe and
+  Van den Eede, arXiv:2511.07247), matching along orbits (Romio Gemeda,
+  PR 877) and one-sided removal (Gan, PR 1058). The generator builds on our
+  PR 1146. An AI agent (Claude Opus 5.6) found the graph.
