@@ -1,0 +1,22 @@
+constant: cage-12-13
+bound: upper
+value: 275377126
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 3209
+    A: [[2960, 3174, 1, 249], [2933, 2815, 1, 106]]
+    T: [1, 449, 167, 3208]
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: >-
+  A coset graph of PSL(2,3209), with a vertex stabilizer A isomorphic to A5 of order 60.
+  The involution T is in the left coset A t of the original connector t = [149,2803;1,185], so the double coset is unchanged.
+  The group generated is PSL(2,3209), of order 16522627560, and the graph has 275377126 vertices and degree 12.
+  A separate ball search from A found 1, 12, 132, 1452, 15972, 175692, 1932612 cosets at distances 0 through 6,
+  with no short-cycle collisions during expansion through depth 5; a distinct length-13 cycle was checked.
+  Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
+  The submitted construction was independently verified using separate computational checks assisted by ChatGPT.
+  The certificates and verification methods are provided for reproducibility.

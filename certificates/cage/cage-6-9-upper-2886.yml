@@ -1,0 +1,17 @@
+constant: cage-6-9
+bound: upper
+value: 2886
+kind: witness
+witness:
+  format: sparse6
+  file: cage-6-9-upper-2886.s6
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: >-
+  A connected simple 6-regular graph on 2886 vertices with girth 9, supplied as an explicit sparse6 witness.
+  This improves upon the upper bound of 3248 listed by House of Graphs on 15 December 2026.
+  The construction uses a tree expansion and core rewiring of a 78-vertex Godsil-Hensel antipodal triple cover of K26.
+  Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
+  The submitted construction was independently verified using separate computational checks assisted by ChatGPT.
+  The certificates and verification methods are provided for reproducibility.
