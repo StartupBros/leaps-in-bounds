@@ -1,0 +1,18 @@
+constant: finite-unions-2-5
+bound: upper
+value: 324
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FiniteUnionsTwoChains
+  theorem: LeapsInBounds.Proofs.FiniteUnionsTwoChains.upper_5_324
+submitted_by: cyanseek
+notes: >-
+  Combine flags in two disjoint sets around a common middle vertex.
+  Each color has at most 65 occurrences across the flags by the repository's
+  four-color triangle Ramsey bound. With just one unit of slack, at least
+  one side of each split into equal halves has the same color counts on every
+  flag. Label that side by a frequent color on its immediate predecessors.
+  Integrating a signed increment on the Johnson graph rules out such labels.
+  OpenAI Codex (GPT-6.3 Astra) developed and formalized this argument by
+  comparing different chains in the interval reduction. The submitted bound
+  uses only the Lean proof of R_4(3) <= 66.
