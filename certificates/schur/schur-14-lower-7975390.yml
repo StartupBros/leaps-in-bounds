@@ -1,0 +1,17 @@
+constant: schur-14
+bound: lower
+value: 7975390
+kind: witness
+witness:
+  format: coloring
+  file: schur-14-lower-7975390.txt.xz
+submitted_by: flound1129
+notes: >-
+  7975390 = 3 * 2483131 + 525998 - 1. One more level on top of schur-13-lower-2483130 (calderaprime), built as in
+  schur-14-lower-7957171 (calderaprime): a symmetric tower level with the multiplier 3, where the integer M + r
+  gets the newest color of the level below. Here M = 2483131 and r = 525998, which is 0.2118 times M.
+  schur-14-lower-7973890 (calderaprime) is the same step with r = 524498. An integer of the lower part was
+  left free to change its color if some other color makes at most 4 conflicts with the rest of the lower part.
+  An exact constraint solver (CaDiCaL) filled the zones. The coloring is symmetric and sum-free modulo 7975391.
+  Two separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6), an AI agent,
+  for flound1129.
