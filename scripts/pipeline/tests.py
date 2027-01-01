@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from certificates import lean
+from certificates import evidence_hash, lean
 
 from . import act, check, queue, submissions
 from .decide import MAX_ASKS, Conversation, Decision, decide
@@ -333,6 +333,37 @@ class Submissions(unittest.TestCase):
                 self.assertEqual(submissions.submission_time(commit, "certificates/ramsey/a.yml"), expected)
         with mock.patch.object(submissions, "merged_from", return_value=None):
             self.assertEqual(submissions.submission_time(commit, "certificates/ramsey/a.yml"), merged)
+
+    def test_record(self):
+        """A check is found from the commits that added or changed the
+        certificate's evidence, whatever else has been merged since, and only
+        counts for the evidence it checked."""
+        path, witness = "certificates/ramsey/a.yml", "certificates/ramsey/a.g6"
+        text = self.cert(8).replace("data: 'A_'", "file: a.g6")
+        cert = {"id": "a", "path": path, "constant": "ramsey-3-4", "bound": "lower", "value": 8, "kind": "witness",
+                "witness": {"format": "graph6", "file": "a.g6"}}
+        commits, results = [], {}
+
+        def merge(files, verified):
+            self.commit(files)
+            commits.append(git("rev-parse", "HEAD").strip())
+            results[len(commits)] = {"checker": "c", "date": "2026-12-31", "verified": {"a": evidence_hash(cert)} if verified else {}}
+
+        def record():
+            with mock.patch.object(act, "merged_pull", lambda c: {"number": commits.index(c) + 1, "head": {"sha": c}}), \
+                    mock.patch.object(act, "passed_checks", lambda n, head, _: (results[n], f"run/{n}")), \
+                    mock.patch.object(act, "write_manifest") as write:
+                added = act.record_verifications({"a": cert}, pathlib.Path("."))
+            return added, write.call_args and write.call_args.args[0]["a"]["run"]
+
+        merge({path: text, witness: "A_"}, verified=True)
+        merge({"certificates/ramsey/b.yml": self.cert(9)}, verified=False)
+        merge({path: text + "notes: x\n"}, verified=False)
+        self.assertEqual(record(), ((1, [1]), "run/1"))
+        merge({witness: "B_"}, verified=False)
+        self.assertEqual(record(), ((0, []), None))
+        merge({witness: "C_"}, verified=True)
+        self.assertEqual(record(), ((1, [5]), "run/5"))
 
 
 class Rules(unittest.TestCase):

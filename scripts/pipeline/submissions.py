@@ -15,6 +15,7 @@ from typing import Any, Mapping
 
 from certificates import CertificateError, format_time
 from certificates.loading import submitter
+from certificates.manifest import evidence_files
 
 from . import queue
 from .github import api, git
@@ -89,10 +90,28 @@ def replacements() -> list[tuple[str, str]]:
 
 
 @functools.cache
+def merged_pull(commit: str) -> dict[str, Any] | None:
+    """GitHub's data on the pull request that a commit on main was merged
+    from, if any."""
+    return next((p for p in api(f"commits/{commit}/pulls") if p["merged_at"] and p["base"]["ref"] == "main"), None)
+
+
+def evidence_commits(cert: Mapping[str, Any]) -> list[str]:
+    """The commits on main that added a certificate or have since changed it
+    or its evidence files, newest first."""
+    history = ["log", "--first-parent", "--no-renames", "--format=%H"]
+    added = git(*history, "-1", "--diff-filter=A", "HEAD", "--", cert["path"]).strip()
+    if not added:
+        return []
+    files = [cert["path"], *map(str, evidence_files(cert))]
+    return [*git(*history, f"{added}..HEAD", "--", *files).split(), added]
+
+
+@functools.cache
 def merged_from(commit: str) -> tuple[queue.PullRequest, dict[str, datetime.datetime]] | None:
     """The pull request that a commit on main was merged from, if any, and
     when its commits were received."""
-    data = next((p for p in api(f"commits/{commit}/pulls") if p["merged_at"] and p["base"]["ref"] == "main"), None)
+    data = merged_pull(commit)
     if data is None:
         return None
     git("fetch", "--quiet", "origin", f"pull/{data['number']}/head")
