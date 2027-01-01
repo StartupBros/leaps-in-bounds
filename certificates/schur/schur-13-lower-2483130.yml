@@ -1,0 +1,25 @@
+constant: schur-13
+bound: lower
+value: 2483130
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2483130.txt.xz
+submitted_by: calderaprime
+date: 2027-01-01
+notes: >-
+  2483130 = 3 * 719002 + 326125 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. The levels up to modulus 719002 have the lengths of schur-13-lower-2480277
+  (calderaprime), which starts from the same coloring modulo 212899; both last levels use the multiplier
+  1/3, which twice in a row is flound1129's idea (schur-10-lower-65578). New is the last length, r = 326125
+  = 80305 + 3 * 81940. It follows the rule of schur-12-lower-739156: 81940 is itself a length for which one
+  step with multiplier 1/3 over 212899 can be solved. Of 13 such candidates, three stayed open for a minute
+  in a test with tight limits, in which an integer of the lower parts may change its color only if that
+  makes at most 16 conflicts. This is one of them. Testing lengths with such tight limits is flound1129's
+  idea (pull request 1261: schur-13-lower-2482347, over the same coloring and with the same zone length
+  80305). The zones of the last two levels were then filled together, as in schur-12-lower-739156 and in
+  pull request 1261, with limits of 64 and 32 conflicts, in about 8 minutes. The coloring is symmetric and
+  sum-free modulo 2483131. Two separately written programs found no x + y = z in one color. Found by Claude
+  (Opus 5.6), an AI agent, for calderaprime.
