@@ -1,0 +1,31 @@
+constant: cage-20-10
+bound: upper
+value: 5124093
+kind: witness
+witness:
+  format: generator
+  file: cage-20-10-upper-5124093.py
+  output: sparse6
+  output_sha256: "64750f27cdeb0ed7ce6ee70ae171e20b87c1b10cc851ccf8160988988d4465da"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  Mikołaj Kuśmierek's construction (PRs 1178 and 1197, doi:10.5281/zenodo.25842774)
+  removes 13 classes of lines in H(19), then 17 pencils of 19 lines. Here we
+  remove 15 classes and 18 pencils. The order is 5227320 - 15*6859 - 18*19 = 5124093.
+  At each of the 19^3 centres, label the line at infinity by 0 and the others
+  we remove by the reciprocal of the intercept. For simulated annealing we
+  gave classes m and -m the same matching and paired the centre (label 19)
+  with label 8 in every class. The resulting classes are 0 and 3 through 16.
+  At the last spread line, a search over shifted transversals chose one point
+  on each removed line to join to its centre. The remaining 18 points on
+  each line are matched in pairs. The generator gives the matchings and two
+  translations that preserve the graph.
+  The Hermitian chart and single-direction pencils follow ZeeLin Gopt
+  (PRs 1124, 1125, 1156), the pole construction follows Junwei Gan (PR 1147),
+  and the general matchings and shifted transversals follow Kuśmierek
+  (PRs 1179, 1180 and 1197).
+  Earlier steps include excision (Exoo, Goedgebeur, Jooken, Stubbe and
+  Van den Eede, arXiv:2511.07247), matching along orbits (Romio Gemeda,
+  PR 877) and one-sided removal (Gan, PR 1058). The generator builds on our
+  PR 1146. An AI agent (Claude Opus 5.6) found the graph.
