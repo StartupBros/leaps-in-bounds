@@ -2256,6 +2256,12 @@ affine-line-arrangements-general-position-11-lower-96464831:
   checker: c8435547446b47da2faf39a17fffd16ccb38b3fb
   verified_by: daniel-munro
   date: '2026-12-12'
+affine-line-arrangements-general-position-12-lower-103997231:
+  sha256: 6b38537b8ccb3a53aee028cc070abf96f2e906a00c406f8f95ae9bf940d14cdf
+  checker: 5bac310372b3141f8d6e13607d459ae9f2ef75ff
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53015773156
 affine-line-arrangements-general-position-12-lower-2000:
   sha256: 77802182d07ff1e9a2d89c7774a4d2f3a8b5df2371385f1a004c54cee7dd5b29
   checker: 5af057d28c18484643637ed3cb84d61047407389
