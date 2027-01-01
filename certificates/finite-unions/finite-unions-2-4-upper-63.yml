@@ -1,0 +1,20 @@
+constant: finite-unions-2-4
+bound: upper
+value: 63
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FiniteUnionsSlack
+  theorem: LeapsInBounds.Proofs.FiniteUnionsSlack.upper_4_63
+submitted_by: cyanseek
+notes: >-
+  A largest set on which every ordering has the same prefix color counts
+  yields a restricted Schur problem. Order this set first. For x <= y
+  with 2*x+y <= 62, either x+y fits inside it or all x-element subsets
+  have the same color. This follows from the shared 16-per-color bound
+  on opposite flags, as there is only one spare slot. The resulting
+  four-color obstruction is checked in the kernel by a sound search
+  over the triples x, y, x+y. It uses the three-color triangle Ramsey
+  bound 17. The four-color Ramsey bound 60 in arXiv:2610.36648v2
+  would directly give 59 but is not used in this certificate. An
+  OpenAI Codex agent (GPT-6.3 Astra) found the argument and wrote
+  the proof, building on the flags in #1238 and the search in #1246.
