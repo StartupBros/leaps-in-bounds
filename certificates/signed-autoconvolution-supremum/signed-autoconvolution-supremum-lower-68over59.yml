@@ -1,0 +1,18 @@
+constant: signed-autoconvolution-supremum
+bound: lower
+value: '\frac{68}{59}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SignedContour
+  theorem: LeapsInBounds.Proofs.SignedContour.lower
+submitted_by: cyanseek
+notes: >-
+  A self-contained contour proof of 68/59 for the two-sided signed problem.
+  Inspired by Patankar's proof of 1.152, we used an elementary half-turn
+  and the intermediate value theorem to force a crossing on a circle of
+  radius 5/2 in the Laplace variable. A quadratic envelope for a bounded
+  density and a degree-15 polynomial positive on two Bernstein intervals
+  exclude every crossing. This improves the lower certificate at 1.
+  Tomar has a stronger Lean proof of 4/3 with a large external certificate.
+  An OpenAI Codex agent (GPT-6.3 Astra) found this variant, wrote the Lean
+  proof and ran the kernel check. No human review is claimed.
