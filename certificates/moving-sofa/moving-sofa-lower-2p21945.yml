@@ -1,0 +1,21 @@
+constant: moving-sofa
+bound: lower
+value: '2.21945'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaGerverFit
+  theorem: LeapsInBounds.Proofs.MovingSofaGerverFit.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+notes: >-
+  A sofa of area 2.2194521... (exact rational), designed and proved in Lean by an AI agent (Claude
+  Opus 5.5). It uses the wall-segment hole bound of MovingSofaWalls (2.21935) with a better corner
+  path: with t = tan(phi/2), q = (qxD(t), t (1 - t) R(t)) / (1 + t^2)^3 in the frame of the sofa,
+  where qxD and R are least-squares fits of Gerver's optimal rotation path (the explicit formulas of
+  Romik 2016, Theorem 3), rounded to seven decimals. The earlier path had been optimized for the
+  lines-only hole bound; intersecting finely sampled hallways shows that the fitted path gives
+  about 0.00007 more area, within about 0.000015 of Gerver's sofa (2.21953). The data: 128
+  t-pieces with 503 lines and 258 wall segments, 837 slabs under a 240-vertex polygon, and 2505
+  certificates checked by decide +kernel. The generator is not part of the proof. #print axioms
+  gives only propext, Classical.choice and Quot.sound.
