@@ -21765,6 +21765,12 @@ finite-unions-2-4-lower-45:
   checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
   verified_by: daniel-munro
   date: '2026-12-21'
+finite-unions-2-4-upper-63:
+  sha256: d5819111cc5d6b3fbba1d253044765f3abeccbd953f08c716c1e46f9bfbd715a
+  checker: c6888c544018c9061efed77ae5ec2edd44f73fce
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53112261159
 finite-unions-2-4-upper-64:
   sha256: 7c64a05ac2343f316d428025ad18817c5691a3cbb8342e3b1f122aba3aa95e94
   checker: cfc5697c17474c18a9fc82cdd0538ca660722a09
