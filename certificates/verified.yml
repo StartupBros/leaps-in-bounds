@@ -28694,6 +28694,12 @@ moving-sofa-lower-2p21945:
   verified_by: github-actions[bot]
   date: '2027-01-01'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53148733361
+moving-sofa-lower-2p21948:
+  sha256: 97cd1e594c0f5ad577a859b46325e9fb03326f7c38070ccf5b5b39adce15a916
+  checker: d20fc0370afd8d75e7855ea9d66bb97e22978475
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53158037556
 moving-sofa-upper-2sqrt2:
   sha256: a4ee37d202956409daf8c6edd51c954f21cba803dcc51130ad6b1ec6827150ec
   checker: 6e9c719d7b88f834e71703dfe170b4f1ac963066
