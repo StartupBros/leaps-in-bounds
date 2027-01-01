@@ -1,0 +1,24 @@
+constant: moving-sofa
+bound: lower
+value: '2.21918'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaRationalPathFine
+  theorem: LeapsInBounds.Proofs.MovingSofaRationalPathFine.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+notes: >-
+  A sofa of area 2.2191802... (exact rational), designed and proved in Lean by an AI agent (Claude
+  Opus 5.5). It uses the same rational corner path as MovingSofaRationalPath (2.2189): with
+  t = tan(phi/2), q = (qxD(t), t (1 - t) R(t)) / (1 + t^2)^3 in the frame of the sofa, qxD of
+  degree 6 and R of degree 3. The sofa of this path has area about 2.2194 in the limit (computed
+  by intersecting finely sampled hallways), close to Gerver's 2.21953. Most of the gap is lost by
+  covering the hole with the convex hulls of t-pieces, which shrinks like 1/J. Here the data are
+  finer: 818 convex slabs under a 240-vertex polygon, above 128 x 4 lines that bound the hole while
+  t is in [j/128, (j+1)/128]. To stay within the size limit, slab tops refer to polygon vertices by
+  index and the rationals are written as decimals. Every fact is a polynomial in t being
+  nonnegative on an interval, proved by a certificate with a dominant constant remainder (for the
+  hole, in the variable s = (t - t0)/(t1 - t0)); the kernel checks all 2016 certificates and the
+  slab inequalities with decide +kernel. The area is the exact sum of the trapezoids. The generator
+  is not part of the proof. #print axioms gives only propext, Classical.choice and Quot.sound.
