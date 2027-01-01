@@ -1,0 +1,25 @@
+constant: moving-sofa
+bound: lower
+value: '2.21935'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MovingSofaWalls
+  theorem: LeapsInBounds.Proofs.MovingSofaWalls.lower
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+notes: >-
+  A sofa of area 2.2193502... (exact rational), designed and proved in Lean by an AI agent (Claude
+  Opus 5.5). It has the rational corner path of MovingSofaRationalPathFine (2.21918), with
+  t = tan(phi/2) and q = (qxD(t), t (1 - t) R(t)) / (1 + t^2)^3 in the frame of the sofa, but a
+  tighter bound for the hole cut by the corner. That module covered the hole, for each t-piece, with
+  a convex polygon (lines above every hole triangle of the piece). The union of the triangles is not
+  convex near the two walls, and this lost area like 1/J. Here a piece also has wall segments
+  y = wm x + wc on [xa, xb], whose ends have Y >= 0 (outside the left wall) for t in [ta, tc] and
+  X >= 0 (outside the right wall) for t in [tc, tb]; since X and Y are affine in the point and
+  increase with y, everything above the segment is out of the hole. Each end condition is a
+  polynomial in t, certified like the others. The data: 64 t-pieces with 250 lines and 183 wall
+  segments, 588 slabs under a 220-vertex polygon, and 1556 certificates checked by decide +kernel.
+  The design is within about 0.0001 of the limit of this path (about 2.2194, computed by
+  intersecting finely sampled hallways); Gerver's sofa has 2.21953. The generator is not part of
+  the proof. #print axioms gives only propext, Classical.choice and Quot.sound.
