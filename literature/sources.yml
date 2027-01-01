@@ -6605,6 +6605,13 @@ eliahou-revuelta-2020:
   notes: "States 536 <= S(6) <= 1836, the upper bound from S(n) <= R_n(3) - 2."
   added_by: daniel-munro
 
+tatarevic-2026:
+  string: "M. Tatarevic, An upper bound of 60 for the Ramsey number R(3,3,3,3), arXiv:2610.36648v2 (2026)."
+  date: "2026-11-06"
+  url: "https://arxiv.org/abs/2610.36648v2"
+  notes: "Preprint. R_4(3) <= 60, by classifying small neighborhoods, a Lean reduction and SAT computations; the final theorem of the Lean formalization takes the unsatisfiability of the formulas as a hypothesis. Version 1 (2026-10-27) had R_4(3) <= 61."
+  added_by: kobadora
+
 masbatin-2026:
   string: "L. Masbatin (Shelk-dev) with Claude (Anthropic), Lean proof that R_4(3) <= 62 implies upper bounds on S(k) for odd k, formal/LeapsInBounds/Proofs/SchurFromRamsey.lean, Leaps in Bounds pull request #135 (2026-11-28)."
   date: "2026-11-28"
