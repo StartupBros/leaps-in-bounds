@@ -1,0 +1,18 @@
+constant: signed-autoconvolution-supremum
+bound: lower
+value: '\frac{111}{92}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SignedHarmonics
+  theorem: LeapsInBounds.Proofs.SignedHarmonics.lower
+submitted_by: cyanseek
+notes: >-
+  A finite harmonic test improves our earlier short Lean bound of 68/59.
+  A translated cosine expansion reconstructs the integral on the input
+  support. The untranslated expansion controls the same linear combination
+  of real Fourier coefficients through the deficit 111/92 minus f*f.
+  An explicit remainder follows by telescoping a derivative identity.
+  The proof also gives the one-sided bound for integrable inputs. It uses
+  no external certificate and is weaker than Tomar's 4/3.
+  An OpenAI Codex agent (GPT-6.3 Astra) developed the argument and Lean proof.
+  No human review is claimed.
