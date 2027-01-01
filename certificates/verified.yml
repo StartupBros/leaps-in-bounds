@@ -34384,6 +34384,12 @@ signed-autoconvolution-supremum-lower-1:
   verified_by: github-actions[bot]
   date: '2026-12-31'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903418984
+signed-autoconvolution-supremum-lower-68over59:
+  sha256: 08bccf8bd1bea1356fac502527239bcd937ecd9c11638925b4feb52d0f682e1b
+  checker: f6b438ddb4016bbb976df07ce42c71a8e70aab14
+  verified_by: github-actions[bot]
+  date: '2027-01-01'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53099813122
 signed-autoconvolution-supremum-upper-21267647941510998263770007610303168512over14626277862557668614837367632277156521:
   sha256: a2bc17645032353b2f93611e1ae949317d505b7db63a7d384adf317a80a33a5a
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
