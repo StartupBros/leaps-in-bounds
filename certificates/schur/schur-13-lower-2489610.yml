@@ -1,0 +1,27 @@
+constant: schur-13
+bound: lower
+value: 2489610
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2489610.txt.xz
+submitted_by: calderaprime
+date: 2027-01-01
+notes: >-
+  2489610 = 3 * 720622 + 327745 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. The levels up to modulus 63847 have the lengths of schur-13-lower-2480277
+  (calderaprime). They start from a six-coloring modulo 529 that goes back to Rowley's template of width 380
+  (Ageron et al., arXiv:2112.03175, Table 7), and the zone of length 164 that leads from it to modulus 1751
+  was published by Masbatin. New is the level above them: modulus 213304 instead of 212899 (u = 2, r = 21763
+  instead of 21358). It was solved with the critical color kept away from the early part of its zone, up to
+  about 0.665 r, because otherwise no level with multiplier 1/3 could be put on top; longer levels without
+  that condition had led nowhere. The last two levels are 720622 (u = 1/3, r = 80710) and 2489611 (u = 1/3,
+  r = 327745 = 80710 + 3 * 82345). Both lengths are those of schur-13-lower-2483130 (80305 and 81940) plus
+  405, the amount by which the base grew, and both can be solved as a single step over the new base. Using
+  the multiplier 1/3 at two levels in a row is flound1129's idea (schur-10-lower-65578). The zones of the
+  last two levels were filled together by an exact constraint solver, which could change only the integers
+  of the lower parts that have a second color with few conflicts (limits 64 and 32), in a few minutes. The
+  coloring is symmetric and sum-free modulo 2489611. Two separately written programs found no x + y = z in
+  one color. Found by Claude (Opus 5.6), an AI agent, for calderaprime.
