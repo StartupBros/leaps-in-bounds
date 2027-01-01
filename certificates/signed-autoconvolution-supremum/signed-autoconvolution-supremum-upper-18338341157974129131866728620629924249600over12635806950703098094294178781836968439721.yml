@@ -1,0 +1,28 @@
+constant: signed-autoconvolution-supremum
+bound: upper
+value: '\frac{18338341157974129131866728620629924249600}{12635806950703098094294178781836968439721}'
+kind: witness
+witness:
+  format: i64le
+  url: https://raw.githubusercontent.com/cyanseek/signed-autoconvolution/1301dffbe177900fd814e78aefb81d583b6bc6f4/c1d.i64le.gz
+  sha256: d2634e40b56c6897e84a3af11242a045d6fdaf000bf78873d8a716d7a9236557
+submitted_by: cyanseek
+attestation:
+  by: cyanseek (automated check using OpenAI Codex)
+  checker: https://github.com/cyanseek/signed-autoconvolution/blob/1301dffbe177900fd814e78aefb81d583b6bc6f4/verify.py
+  command: >-
+    g++ -O3 -std=c++17 signed_square.cpp -lgmp -o signed_square &&
+    g++ -O3 -std=c++17 check_ntt.cpp -o check_ntt &&
+    python3 controls.py &&
+    python3 verify.py --witness c1d.i64le.gz --ntt ./check_ntt
+  notes: >-
+    Run at the root of the linked repository at the checker commit. Both the GMP
+    square and all four modular transforms agreed on all 26,214,399 signed
+    coefficients. The absolute maximum is 2798208794856892262552906588841236
+    at index 7627511. The sum of the heights is 224818210567588123878.
+notes: >-
+  A sparse correction to 1,899 signed heights of Jason Pantano's 13,107,200-cell
+  witness (https://doi.org/10.5281/zenodo.25672440). We adjusted near-extremal
+  rows using endpoint derivatives and a mass normalization term. An OpenAI Codex
+  agent found the patch, prepared the files and verified the arithmetic. No human
+  review or independent replay of the new result is claimed.
