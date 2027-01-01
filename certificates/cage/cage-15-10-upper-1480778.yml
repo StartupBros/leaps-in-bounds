@@ -1,0 +1,21 @@
+constant: cage-15-10
+bound: upper
+value: 1480778
+kind: witness
+witness:
+  format: generator
+  file: cage-15-10-upper-1480778.py
+  output: sparse6
+  output_sha256: "fb6d9ffddf55db7a54d36a86cb4e981148818c23184119d86d1d1e7b66ac7bf0"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+notes: >-
+  ZeeLin Gopt used OpenAI Codex, an AI coding agent. We adapted our
+  earlier two-layer construction to the four-coordinate lift over F_13
+  with edge offsets (ab, a^2 b, a b^2, a^2 b^2). We searched for two
+  interlayer matchings by varying one coordinate and its correction
+  term on each shore. Following our degree-13 search, we removed all
+  R_0 vertices with z=0 from both layers and matched their exposed
+  neighbors across the layers. Three coordinate translations survive.
