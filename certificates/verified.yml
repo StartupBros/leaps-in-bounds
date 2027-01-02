@@ -33047,6 +33047,12 @@ ramsey-10-11-lower-816-lean:
   date: '2026-12-31'
   lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52979192889
+ramsey-10-11-lower-817:
+  sha256: 05b6730363fba75d3af56e3b1118efb85bedd4941b10faccceea3af771a37990
+  checker: d4f3915e4710bbd7308a701613792098d8b22cdb
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53264585384
 ramsey-10-11-upper-35918:
   sha256: 93d4674b458529d1220d96c5cda7c0459b0ad867e0341de4b7123761477c6964
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -33076,6 +33082,12 @@ ramsey-10-12-lower-862-lean:
   verified_by: daniel-munro
   date: '2026-12-16'
   lean: v4.36.0
+ramsey-10-12-lower-886:
+  sha256: 39158b2a89d28b6e0cfe514bcb48f8e512d0829b8d1908fccfc69dbbe58bdc6a
+  checker: d4f3915e4710bbd7308a701613792098d8b22cdb
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53264585384
 ramsey-10-12-upper-148610:
   sha256: 38789de2b27b86978cf1b7320b609872370405a730d1cc3794e858b487c4cc0b
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -34889,6 +34901,12 @@ ramsey-9-10-lower-581:
   checker: 94aff7e49b5d943988867940899aa2dd007dbf70
   verified_by: daniel-munro
   date: '2026-12-10'
+ramsey-9-10-lower-583:
+  sha256: 0714a43455d5d33d311276603fc788d3a3ad0c70f2821c344e33ce4b57d745b4
+  checker: d4f3915e4710bbd7308a701613792098d8b22cdb
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53264585384
 ramsey-9-10-upper-10245:
   sha256: 9fc1854a99a906e60ecf2d40c2bb8301017cb76965f3cc91b531b28981faf5e0
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -34924,6 +34942,12 @@ ramsey-9-11-lower-623:
   verified_by: daniel-munro
   date: '2026-12-19'
   lean: v4.36.0
+ramsey-9-11-lower-632:
+  sha256: d3c530d724d8bba33daaa69a141928c7005af85e11360a0998b53fd43172bc93
+  checker: d4f3915e4710bbd7308a701613792098d8b22cdb
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53264585384
 ramsey-9-11-upper-18067:
   sha256: e9fcccb964d4d11972c635255ca78b59517a267bb41452c07441e2ffd7528217
   checker: dd2844e8659412eeec35109f2f33e798948b0829
