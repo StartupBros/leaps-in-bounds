@@ -2253,7 +2253,7 @@ heule-2017:
   date: "2017-06-21"
   doi: "https://dx.doi.org/10.4310/JOC.2017.v8.n3.a1"
   url: "https://www.cs.utexas.edu/~marijn/publications/JOC_08_03_A01.pdf"
-  notes: "Received 2017-05-17. Table 7 (p. 416) gives W(7,3) > 342, W(8,3) > 511, W(9,3) > 763 and W(10,3) > 889 (Section 5 describes the first three as its improvements; the best earlier W(10,3) bound is komkov-2017-v2's > 701). The caption of Figure 15 says W(9,3,783), but the text, Figure 16 and Tables 7 and 8 say 763. Certificates for W(10,3) > 889 and W(8,3) > 511 were committed to https://github.com/marijnheule/vdWaerden on 2017-01-22 and 2017-02-05, but it isn't known when the repository became public."
+  notes: "Received 2017-05-17. Table 7 (p. 416) gives W(7,3) > 342, W(8,3) > 511, W(9,3) > 763 and W(10,3) > 889 (Section 5 describes the first three as its improvements; the best earlier W(10,3) bound is komkov-2017-v2's > 701). The caption of Figure 15 says W(9,3,783), but the text, Figure 16 and Tables 7 and 8 say 763. Certificates for W(10,3) > 889 and W(8,3) > 511 were committed to https://github.com/marijnheule/vdWaerden on 2017-01-22 and 2017-02-05, but it isn't known when the repository became public. Table 7 also gives W(11,3) > 1183 and W(12,3) > 2329. For 12 colors, the bound recorded is W(12,3) > 2328, which the certificate there shows (W_12_3_1164.cert, 2328 integers, two periods of 1164): no rotation of it extends by an integer at either end, and a short local search found no coloring of 2329. Table 8 gives the certificate's length as 2329, so the value may be one too high. The 11-color certificate has 1182 integers but does extend by one."
   added_by: daniel-munro
 
 blankenship-c-t-2018:
@@ -5852,7 +5852,7 @@ irsi-tables-2026:
   string: "IRSI (Institute for Recursive Self Improvement), Tables, web page, https://irsi.ai/tables.html (retrieved 2026-11-24)."
   date: "2026-09-30"
   url: "https://irsi.ai/tables.html"
-  notes: "Not peer reviewed; results found by AI agents, with certificates in irsi-certificates-2026-09-25.zip. Dated by IRSI's note of 2026-10-13 (irsi-2026-w10-3), which says the page has shown W(10,3) > 935 since 2026-09-30; the page retrieved 2026-11-24 shows > 937 and says it was raised from > 935 on 2026-10-13. The page also gives W(4,6) > 255,606, W(5,6) > 1,278,030 and W(6,6) > 2,531,178 (constructions of 2026-09-23 to 30, in the 2026-09-25 certificate zip by its name): W(4,6) and W(6,6) by Xu's product with Heule's cyclic colourings of moduli 226 and 2238 (226 x 1131 and 2238 x 1131) and a W(2,6) > 1131 colouring, W(5,6) by Blankenship et al.'s recurrence with p = 5. It also gives W(11,3) > 1,292, outside the family's range."
+  notes: "Not peer reviewed; results found by AI agents, with certificates in irsi-certificates-2026-09-25.zip. Dated by IRSI's note of 2026-10-13 (irsi-2026-w10-3), which says the page has shown W(10,3) > 935 since 2026-09-30; the page retrieved 2026-11-24 shows > 937 and says it was raised from > 935 on 2026-10-13. The page also gives W(4,6) > 255,606, W(5,6) > 1,278,030 and W(6,6) > 2,531,178 (constructions of 2026-09-23 to 30, in the 2026-09-25 certificate zip by its name): W(4,6) and W(6,6) by Xu's product with Heule's cyclic colourings of moduli 226 and 2238 (226 x 1131 and 2238 x 1131) and a W(2,6) > 1131 colouring, W(5,6) by Blankenship et al.'s recurrence with p = 5. It also gives W(11,3) > 1,292 (W_11_3_gt_1292.txt in the zip)."
   added_by: daniel-munro
 
 irsi-2026-w10-3:
@@ -5882,6 +5882,86 @@ kim-2026:
   doi: "https://doi.org/10.5281/zenodo.23489549"
   url: "https://arxiv.org/abs/2610.32000v1"
   notes: "Not peer reviewed. Posted on Zenodo 2026-10-20 and on arXiv 2026-10-22, with the same tables. Bounds are by blow-ups W(r,k) > q(W(r', k) - 1) with power-residue (polychromatic) blocks of modulus q. Table 1 (p. 7) gives W(3,9) > 4,002,705, W(3,10) > 10,036,978 and W(3,11) > 210,813,867 exactly. Tables 2 and 3 (pp. 8-9) print the 4- to 6-colour bounds to three significant figures only, with the construction q x W(r', k) applied to the paper's own length L for W(r', k); the exact values recorded here are q L, computed from those tables (W(4,9): 5158 x 41,265, the k = 9 two-colour base of Table 1; W(4,11): 61 x W(3,11); W(5,9): 7 x W(4,9); W(5,11): 1087 x W(3,11); W(6,9): 5158 x W(3,9); W(6,10): 11,497 x W(3,10); W(6,11): 1087 x W(4,11)), and each agrees with the printed value. W(4,10) and W(5,10) tie earlier bounds and aren't given. Programs, block data and base certificates are in the Zenodo archive vdw-polychromatic-blocks-v1.zip."
+  added_by: daniel-munro
+
+heule-vdwaerden-2017:
+  string: "M.J.H. Heule, vdWaerden: computing van der Waerden numbers using SAT, GitHub repository, https://github.com/marijnheule/vdWaerden."
+  date: "2017-02-05"
+  url: "https://github.com/marijnheule/vdWaerden/blob/master/certificates/W_17_3_1773.cert"
+  notes: "Gives a 17-coloring of 3546 integers with no monochromatic 3-term progression (two periods of 1773), which isn't in heule-2017. Komkov (komkov-2018-v3) cites W(17,3) > 3546 as the earlier bound. Dated by the commit that last added certificates; it isn't known when the repository became public."
+  added_by: daniel-munro
+
+roldan-pensado-raggi-garibay-2026:
+  string: "E. Roldán-Pensado, M. Raggi and T. Garibay, Bounds for Sidon-Ramsey and van der Waerden numbers, arXiv:2611.41715v1."
+  date: "2026-11-30"
+  url: "https://arxiv.org/abs/2611.41715v1"
+  notes: "Not peer reviewed. Section 6 gives W(13,3) > 2389, W(14,3) > 2461, W(15,3) > 2776 and W(16,3) > 3237 (and W(17,3) > 3602, below mouhib-2026's 3620), with colorings at https://github.com/mraggi/sidon-ramsey-verification. It found no earlier published colorings for 13 to 16 colors. Version 2 (2026-12-10) compares the 15- and 17-color bounds with products of earlier colorings with 10 and 11 colors, W(15,3) > 2820 and W(17,3) > 3876, and lists the bounds posted since version 1."
+  added_by: daniel-munro
+
+schubr-2026:
+  string: "S. Schubr, New lower bounds for the van der Waerden numbers W(14,3) and W(15,3), Zenodo, version 1, 2026, https://doi.org/10.5281/zenodo.24791337."
+  date: "2026-12-03"
+  doi: "https://doi.org/10.5281/zenodo.24791337"
+  notes: "Not peer reviewed. W(14,3) > 2717 (Theorem 1.2), from a 14-coloring modulo 1358 = 14 x 97 given as a table, and W(15,3) > 2820 (Theorem 1.3), by the tripling construction of blankenship-c-t-2018 on the 10-coloring of 940 integers in amaru-2026."
+  added_by: daniel-munro
+
+schubr-2026-v7:
+  string: "S. Schubr, New lower bounds for the van der Waerden numbers W(r,3) for r = 14, 15, 16, 17, 23 and 24, and for W(7,4), Zenodo, version 7, 2026, https://doi.org/10.5281/zenodo.24876640."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24876640"
+  notes: "Not peer reviewed. W(15,3) > 2911, W(16,3) > 3250 and W(17,3) > 3919. Versions 2 to 7 were all posted on 2026-12-05 and raised these in steps: W(16,3) > 3248 (version 2) and > 3250 (version 3), W(15,3) > 2911 (version 4), and W(17,3) > 3878, 3881, 3886 and 3919 (versions 4 to 7). Only the last value of the day is recorded for each. The colorings were checked in the package of version 13 (2026-12-25)."
+  added_by: daniel-munro
+
+horton-2026:
+  string: "J.B. Horton, New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move local search, Zenodo, 2026, https://doi.org/10.5281/zenodo.24853406."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24853406"
+  notes: "Not peer reviewed; found with Claude. W(13,3) > 2392 and W(17,3) > 3654, with certificates. Also gives W(8,3) > 533, W(11,3) > 1207 and W(14,3) > 2539, which weren't improvements. Posted on the same day as schubr-2026-v7, and before its W(17,3) > 3919."
+  added_by: daniel-munro
+
+lodha-2026:
+  string: "A. Lodha, Heule's conjecture for 15 and 16 colours and new lower bounds for W(r,3), Zenodo, 2026, https://doi.org/10.5281/zenodo.25031144."
+  date: "2026-12-10"
+  doi: "https://doi.org/10.5281/zenodo.25031144"
+  url: "https://github.com/arihantlodha-cmd/vdw-3ap-bounds"
+  notes: "Not peer reviewed. W(13,3) > 2396, W(15,3) > 4090, W(16,3) > 4137 and W(17,3) > 4271, with colorings and Lean proofs in the GitHub repository. Dated by the Zenodo DOI and most of the commits; the 13-color one was committed late on 2026-12-09 (UTC). The 15-color bound was posted a few hours before ding-2026's, which is one higher."
+  added_by: daniel-munro
+
+lodha-2026-w11-3:
+  string: "A. Lodha, W(11,3) > 1298, in vdw-3ap-bounds, GitHub repository, commit 76df6ff, 2026-12-11."
+  date: "2026-12-11"
+  url: "https://github.com/arihantlodha-cmd/vdw-3ap-bounds/blob/HEAD/certificates/W_11_3_1298.txt"
+  notes: "Not peer reviewed. An 11-coloring of 1298 integers, extended by local search from a partially symmetric coloring modulo 633, with a Lean proof. Added to the repository and paper of lodha-2026."
+  added_by: daniel-munro
+
+ding-2026:
+  string: "R. Ding, Improved bounds for van der Waerden numbers W(r,3), the chromatic number of R^10 and Game of Sloanes packings: certificates and checkers, Zenodo, version 1.0.0, 2026, https://doi.org/10.5281/zenodo.25033719."
+  date: "2026-12-10"
+  doi: "https://doi.org/10.5281/zenodo.25033719"
+  url: "https://github.com/RyanFDing/math-bounds-2026/tree/v1.0.0/vdw"
+  notes: "Not peer reviewed; produced by AI agents directed by the author. W(15,3) > 4091, from a 15-coloring modulo 2045 = 5 x 409 extended by one integer. Also gives W(11,3) > 1217, W(14,3) > 2717, W(16,3) > 4113 and W(17,3) > 4222, which weren't improvements."
+  added_by: daniel-munro
+
+ding-2026-v1-2:
+  string: "R. Ding, Certificates and checkers for bounds on the chromatic numbers of R^10, R^11 and R^14, van der Waerden numbers W(r,3), Game of Sloanes packings and covering designs, Zenodo, version 1.2.0, 2026, https://doi.org/10.5281/zenodo.25168933."
+  date: "2026-12-13"
+  doi: "https://doi.org/10.5281/zenodo.25168933"
+  url: "https://github.com/RyanFDing/math-bounds-2026/tree/v1.2.0/vdw"
+  notes: "Not peer reviewed; produced by AI agents directed by the author. W(16,3) > 4156 and W(17,3) > 4282, with colorings. Posted late on 2026-12-13 (UTC); Zenodo gives 2026-12-14."
+  added_by: daniel-munro
+
+sharpbound-2026-w13-3:
+  string: "sharpbound, W(13,3) >= 2405, BeatArXiv pull request #108, 2026-12-17, https://github.com/beatarxiv/beatarxiv/pull/108."
+  date: "2026-12-17"
+  url: "https://github.com/beatarxiv/beatarxiv/pull/108"
+  notes: "Not peer reviewed. A 13-coloring of 2404 integers. The author closed the pull request the same day; BeatArXiv then recorded the coloring as a literature bound on 2026-12-24 (https://github.com/beatarxiv/beatarxiv/pull/163, sharpbound_2405.json)."
+  added_by: daniel-munro
+
+garcia-mila-2026:
+  string: "P. Garcia-Milà, Lower bounds for three-term van der Waerden numbers, Zenodo, 2026, https://doi.org/10.5281/zenodo.25528633."
+  date: "2026-12-22"
+  doi: "https://doi.org/10.5281/zenodo.25528633"
+  notes: "Not peer reviewed; found with Claude Opus 5.6. Theorem 2: W(p,3) > p^3 - p for every odd prime p, by an explicit coloring from the trace of the field with p^2 elements. Theorem 3 states its cases W(11,3) > 1320 and W(17,3) > 4896. For p = 13 it gives less than the earlier bounds. Also gives bounds for 19 to 31 colors, outside the family's range."
   added_by: daniel-munro
 
 calderaprime-2026-schur:
