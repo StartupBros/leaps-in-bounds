@@ -1,0 +1,29 @@
+constant: schur-13
+bound: lower
+value: 2510766
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2510766.txt.xz
+submitted_by: calderaprime
+date: 2027-01-01
+notes: >-
+  2510766 = 3 * 722752 + 342511 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. It is built like schur-13-lower-2507061 (calderaprime), over the level modulo 213376
+  (u = 2, r = 21763, over modulus 63871). The last two levels are 722752 (u = 1/3, r = 82624) and 2510767 (u
+  = 1/3, r = 342511 = 82624 + 3 * 86629). New is the choice of the zone length 82624. Our searches had taken
+  almost only lengths that are 213376 + 3 modulo 9, and the longest that worked was about 0.3815 times the
+  level, on three levels. This one is 213376 modulo 9 and 0.3872 times the level. Whether the residue made
+  the difference is open: over the same version of the level, one of five lengths of this class was solved
+  and none of four of the other. The single steps of length 82624 and 86629 were first solved one by one
+  over the level modulo 213376, read back from a finished coloring; the lower integers got their colors from
+  the second, and then the last level was solved with the zone of the level below left open, in a few
+  minutes. The lowest levels start from a six-coloring modulo 529 that goes back to Rowley's template of
+  width 380 (Ageron et al., arXiv:2112.03175, Table 7), and the zone of length 164 that leads from it to
+  modulus 1751 was published by Masbatin. Reading a level back and solving over it with very low limits on
+  which integers may change goes back to flound1129 (pull request 1287), as does the multiplier 1/3 at two
+  levels in a row (schur-10-lower-65578). The coloring is symmetric and sum-free modulo 2510767. Two
+  separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6), an AI agent, for
+  calderaprime.
