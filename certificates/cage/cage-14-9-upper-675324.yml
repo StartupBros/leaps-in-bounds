@@ -1,0 +1,26 @@
+constant: cage-14-9
+bound: upper
+value: 675324
+kind: witness
+witness:
+  format: generator
+  file: cage-14-9-upper-675324.py
+  output: sparse6
+  output_sha256: "e18f5d03e23f90052c9f8b4f7bf470a80bf47c88b32256c5f3fa60c8737c0dbe"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  The previous bound of 681239 is due to calderaprime (PR 1047). We used class
+  graphs on the part of H(13) opposite a flag, following Samir Taghiyev (Zenodo
+  24114698) and calderaprime (PRs 607 and 1047). For the coordinates see De Kaey,
+  Offer and Van Maldeghem (2006), section 4, and the formulas in PR 1047. Keep a and
+  k below 12 in the generator's numbering. We used simulated annealing to choose the
+  scaled point cycles for nonzero a and a common line-class graph. In each line
+  class we use degree 3 at 2 values of y and degree 2 elsewhere. Delete the point
+  with a = 0 on each such degree-3 line: it has l = y and x = b. Put a cycle on each
+  remaining nonempty point class. This leaves 685464 - 4394 = 681070 vertices. We
+  then searched for sets of whole orbits to remove, pairing neighbours after each
+  deletion as in calderaprime's PR 1047. Removing 34 orbits of size 169 leaves
+  675324 vertices. For excision and edge completion see Exoo, Goedgebeur, Jooken,
+  Stubbe and Van den Eede (arXiv:2511.07247); for earlier orbit searches see Romio
+  Gemeda (PR 877) and nbcctwya (PR 921). An AI agent found this graph.

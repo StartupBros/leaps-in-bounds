@@ -1,0 +1,23 @@
+constant: cage-15-9
+bound: upper
+value: 738192
+kind: witness
+witness:
+  format: generator
+  file: cage-15-9-upper-738192.py
+  output: sparse6
+  output_sha256: "5f09135150f5e2ed1d20d12905ab055c08c1034ec2c308b0a86e2297713d7b9d"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  The previous bound of 742586 is due to Samir Taghiyev (Zenodo 24114698; see also
+  calderaprime’s generator in PR 607). We used class graphs on the part of H(13)
+  opposite a flag, following Samir Taghiyev (Zenodo 24114698) and calderaprime (PRs
+  607 and 1047). For the coordinates see De Kaey, Offer and Van Maldeghem (2006),
+  section 4, and the formulas in PR 1047. Keep a and k below 13 in the generator's
+  numbering. We used simulated annealing to choose the scaled point cycles for
+  nonzero a and a common line-class graph. In each line class we use degree 3 at 2
+  values of y and degree 2 elsewhere. Delete the point with a = 0 on each such
+  degree-3 line: it has l = y and x = b. Put a cycle on each remaining nonempty
+  point class. This leaves 742586 - 4394 = 738192 vertices. An AI agent found this
+  graph.

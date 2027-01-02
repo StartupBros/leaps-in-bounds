@@ -1,0 +1,20 @@
+constant: cage-15-10
+bound: upper
+value: 1463202
+kind: witness
+witness:
+  format: generator
+  file: cage-15-10-upper-1463202.py
+  output: sparse6
+  output_sha256: "62531adb6afa6eeba8783f67fff5e89f531f379d30d5a1a9278d569c993ea33e"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  Start from ZeeLin Gopt's two-layer lift over F_13 (PR 1253, previous bound
+  1480778). See also the earlier lifts credited to RadarAI in PRs 1110 and 1115,
+  submitted through the same account, yangyuwen-bri. We searched for new parameters
+  for the two interlayer matchings on each shore. Instead of removing just z = 0 at
+  R(0) and matching with zero offset, remove 5 z-slices at R(0) in each layer. Match
+  each exposed L(a) vertex across the layers by shifting only w. Simulated annealing
+  gave a table of shifts indexed by a and z for z in {3, 8, 9, 10, 11}. This leaves
+  4*13^5 - 10*13^3 = 1463202 vertices. An AI agent found this graph.

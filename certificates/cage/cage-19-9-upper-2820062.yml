@@ -1,0 +1,22 @@
+constant: cage-19-9
+bound: upper
+value: 2820062
+kind: witness
+witness:
+  format: generator
+  file: cage-19-9-upper-2820062.py
+  output: sparse6
+  output_sha256: "b632def507e7eff0867875aaf3a05be9feeadb7f3ae750d2b92207b5fb42faec"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  The previous bound of 2829888 is due to calderaprime (PR 1047). We used class
+  graphs on the part of H(17) opposite a flag, following Samir Taghiyev (Zenodo
+  24114698) and calderaprime (PRs 607 and 1047). For the coordinates see De Kaey,
+  Offer and Van Maldeghem (2006), section 4, and the formulas in PR 1047. Keep a and
+  k below 17 in the generator's numbering. We searched over the step of the point
+  cycle for each nonzero a and the line-class graphs indexed by b. In each line
+  class we use degree 3 at 4 values of y and degree 2 elsewhere. Delete the point
+  with a = 0 on each such degree-3 line: it has l = y and x = b. Put a cycle on each
+  remaining nonempty point class. This leaves 2839714 - 19652 = 2820062 vertices. An
+  AI agent found this graph.

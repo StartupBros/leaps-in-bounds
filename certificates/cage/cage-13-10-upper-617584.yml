@@ -1,0 +1,20 @@
+constant: cage-13-10
+bound: upper
+value: 617584
+kind: witness
+witness:
+  format: generator
+  file: cage-13-10-upper-617584.py
+  output: sparse6
+  output_sha256: "319f6307134b58817b3ec39caffa00cfa60996e25b3bf8db203e3266494ba98e"
+  automorphisms: true
+submitted_by: StartupBros
+notes: >-
+  Start from ZeeLin Gopt's two-layer lift over F_11 (PR 1253, previous bound
+  641542). See also the earlier lifts credited to RadarAI in PRs 1110 and 1115,
+  submitted through the same account, yangyuwen-bri. We searched for new parameters
+  for the two interlayer matchings on each shore. Instead of removing just z = 0 at
+  R(0) and matching with zero offset, remove 10 z-slices at R(0) in each layer.
+  Match each exposed L(a) vertex across the layers by shifting only w. An affine
+  search gave the shift 10 + 6z mod 11 for z = 0 through 9, independent of a. This
+  leaves 4*11^5 - 20*11^3 = 617584 vertices. An AI agent found this graph.
