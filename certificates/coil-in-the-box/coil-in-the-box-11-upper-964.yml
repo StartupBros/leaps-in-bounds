@@ -1,0 +1,19 @@
+constant: coil-in-the-box-11
+bound: upper
+value: 964
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Shell.EntryCoil11
+  theorem: LeapsInBounds.Proofs.CubeFace.upper_coil_11
+submitted_by: laserbear
+notes: >-
+  Tightens the upper bound of 978 edges. This extends the shell
+  counting arguments of Hashimoto and of Byrnes, Harley and Spinu,
+  the Lean proofs by pinetail-a, and the edge LP of weiwenlan.
+  The proof constrains all four corners of each outside square and
+  counts all three pairs of directions at vertices with three outside
+  neighbors. It also includes transfers for path endpoints.
+  The Lean kernel checks the resulting integer inequalities.
+  See also J. Fairfax-Ball's work on local faces in dimension nine.
+  OpenAI Codex developed the inequalities, weights and Lean proofs
+  under laserbear's direction. No priority claim.
