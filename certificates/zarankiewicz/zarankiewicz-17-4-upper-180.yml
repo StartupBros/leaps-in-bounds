@@ -1,0 +1,19 @@
+constant: zarankiewicz-17-4
+bound: upper
+value: 180
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Zarankiewicz17.Main180
+  theorem: LeapsInBounds.Proofs.Zarankiewicz17.upper180
+submitted_by: 101magikarp101
+notes: >-
+  Pure-kernel Lean proof with no native evaluation. Each one in a 17×17 matrix
+  is weighted antisymmetrically in its row and column degrees so all 34 line
+  scores sum to zero; excluding weight 181 reduces to bounding the load of the
+  9, 10, or 11 heaviest lines crossing a line. Width 9 is bounded by 101 via
+  the 13-row quad search, and widths 10 and 11 are enumerated up to symmetry by
+  a packed grouped search evaluated in the kernel: every surviving core of
+  width 10 (3,414 labelled) or width 11 (2,243 labelled) leaves too little room
+  in the remaining columns for a degree-10 or degree-11 anchor. Tables and
+  search trees are elaborated during build and replayed completely in the
+  kernel. Developed with Antigravity.
