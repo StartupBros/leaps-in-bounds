@@ -1,0 +1,18 @@
+constant: ramsey-9-10
+bound: lower
+value: 583
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-10-lower-583.g6
+submitted_by:
+  github: yufanwang07
+  name: Yufan Wang
+notes: >-
+  A graph on 582 vertices with 82,488 edges, no 9-clique and no independent set of size 10. It's an induced subgraph of
+  the 631-vertex graph of ramsey-9-11-lower-632, with vertices 74, 150, 260, 343, 352, 567, 569, 573, 576, 578, 580,
+  581, 583, 585..595, 597, 598, 600, 601, 603, 605, 607..613, 615..620, 623, 624, 625, 627, 628 and 630 left out and the
+  others renumbered in order. The non-neighbours of any vertex of a (9, 11)-graph induce a (9, 10)-graph: vertex 605 has
+  581 of them. A local search that adds a vertex, or swaps one for another, then reached 582, and 16 longer runs from
+  there found no more. The 631-vertex graph was found by Olympus, and this subgraph is also an Olympus result, by AI
+  agents directed by Yufan Wang. This was part of a larger study on long-horizon research harnessing.

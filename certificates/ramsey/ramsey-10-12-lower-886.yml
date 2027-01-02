@@ -1,0 +1,24 @@
+constant: ramsey-10-12
+bound: lower
+value: 886
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-12-lower-886.g6
+submitted_by:
+  github: yufanwang07
+  name: Yufan Wang
+notes: >-
+  A graph on 885 vertices with 181,944 edges, no 10-clique and no independent set of size 12. Vertices 0..796 are the
+  Paley graph of order 797. Vertices 797..814 are false twins of 18 of its vertices, a set closed under x -> -x.
+  Vertices 815..849 and 850..884 are the two halves of 35 split vertices of H_35, the 26-regular (9, 3; 35)-graph (the
+  complement of the critical graph for R(3, 9) = 36): halves i + 815 and i + 850 come from vertex i, and edges between
+  halves of different vertices follow H_35, except in 6 of its 595 pairs. For 34 of the split vertices, the two halves
+  aren't adjacent, and there is a vertex p of the Paley graph, its pivot, whose neighbours outside the 18 twinned
+  vertices are divided between the two halves; the first half is also joined to p. The halves of the last one, 849 and
+  884, are adjacent, and joined to no Paley vertex outside the 18. The rest was found by a computer search (simulated
+  annealing with clause weights) over how the neighbours are divided and how the halves are joined to the twinned
+  vertices, keeping the graph symmetric under an involution that extends x -> -x. Gluing a (k, 3)-graph to a Paley graph
+  by false twins is Mitchell's method (mitchell-2026-twin-gluing); splitting its vertices over pivots is what goes
+  further here. Found by AI agents: Olympus, directed by Yufan Wang. This was part of a larger study on long-horizon
+  research harnessing. The checker here takes about 50 minutes of CPU time.

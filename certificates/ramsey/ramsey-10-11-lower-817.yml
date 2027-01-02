@@ -1,0 +1,19 @@
+constant: ramsey-10-11
+bound: lower
+value: 817
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-11-lower-817.g6
+submitted_by:
+  github: yufanwang07
+  name: Yufan Wang
+notes: >-
+  A graph on 816 vertices with 162,763 edges, no 10-clique and no independent set of size 11. Vertices 0..793 are the
+  Paley graph of order 797 without its vertices 247, 362 and 424, in order. The other 22 come from an 878-vertex graph
+  with no 10-clique and no independent set of size 12, of the kind described in ramsey-10-12-lower-886: 5 are false
+  twins of vertices of the Paley graph, and 17 belong to a glued graph with no independent set of size 3, some of whose
+  vertices are split in two. The non-neighbours of any vertex of the larger graph induce a graph with no independent set
+  of size 11, on up to 814 vertices, and a local search that adds a vertex, or swaps one for another, went from there to
+  816. The 878-vertex graph was found by Olympus, and this subgraph is also an Olympus result, by AI agents directed by
+  Yufan Wang. This was part of a larger study on long-horizon research harnessing.

@@ -1,0 +1,21 @@
+constant: ramsey-9-11
+bound: lower
+value: 632
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-11-lower-632.g6
+submitted_by:
+  github: yufanwang07
+  name: Yufan Wang
+notes: >-
+  A graph on 631 vertices with 90,149 edges, no 9-clique and no independent set of size 11. Vertices 0..563 are the (9,
+  9)-graph of ramsey-9-9-lower-565 (the Shearer-Mathon doubling of the Paley graph of order 281) in another numbering.
+  Vertices 564..577 are false twins of 14 of them. Vertices 578..630 are the 26-regular (9, 3; 35)-graph H_35 (the
+  complement of the critical graph for R(3, 9) = 36) with 18 of its vertices split into two nonadjacent halves with the
+  same neighbours in H_35. For each split vertex there is a vertex p of the (9, 9)-graph, its pivot, whose neighbours
+  outside the 14 twinned vertices are divided between the two halves; one half is also joined to p. The 17 unsplit
+  vertices are joined only to H_35 and to twinned vertices and their twins, as in the twin gluing of
+  mitchell-2026-twin-gluing, which gave 623. How the neighbours are divided, and the edges to the twins, were found by
+  computer search. Found by AI agents: Olympus, directed by Yufan Wang. This was part of a larger study on long-horizon
+  research harnessing.
