@@ -1,0 +1,16 @@
+constant: binary-nonoverlapping-code-33
+bound: upper
+value: 54114452
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingSplit33
+  theorem: LeapsInBounds.Proofs.SplitPotential.upper_33
+submitted_by: laserbear
+notes: >-
+  The registered lower construction supplies the matching size. Starting
+  from the registry's left and right decomposition, this proof checks
+  all splits of an initial segment. A power series majorant bounds every
+  continuation at once, with the quadratic term shared in two orders.
+  Lean verifies the arithmetic and every branch using kernel reduction.
+  The registry notes report a previous exhaustive numerical search for
+  these values. Codex developed this new certificate and formal proof.
