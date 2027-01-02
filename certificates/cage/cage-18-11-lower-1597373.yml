@@ -1,0 +1,18 @@
+constant: cage-18-11
+bound: lower
+value: 1597373
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CageLifts.Lower18_11
+  theorem: LeapsInBounds.Proofs.CageLifts.lower_18_11
+submitted_by: laserbear
+notes: >-
+  The displayed lower bound was 1597365. Starting from calderaprime's
+  verified bound of 1597365, exclude excesses 26 through 33
+  over the Moore order of 1597339, using parity at odd degree.
+  We extend calderaprime's spectral interval method by counting
+  pairs of distant vertices across edges and two-step paths. The
+  resulting inequalities on the second moments sharpen the integer
+  constraints on spectral multiplicities. OpenAI Codex developed
+  these estimates, certificates and Lean proofs under laserbear's
+  direction. No priority claim.

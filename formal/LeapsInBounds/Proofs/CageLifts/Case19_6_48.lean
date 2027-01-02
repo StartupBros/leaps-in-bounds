@@ -1,0 +1,25 @@
+import LeapsInBounds.Proofs.CageLifts.Rules
+namespace LeapsInBounds.Proofs.CageLifts
+open SimpleGraph LeapsInBounds.Proofs.CageWindow LeapsInBounds.Proofs.RegularWindow
+  LeapsInBounds.Proofs.RegularWalks LeapsInBounds.Proofs.CageWindowThree
+set_option maxRecDepth 30000
+set_option maxHeartbeats 24000000
+
+variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
+
+private def w : List (ℤ × ℤ) := [(-7711437805456,-7707193868041),(-5492782015127,-5479622473112),(-2177779795181,-2158506144801),(1620810648858,1638990028415),(5129224758260,5140382109443),(7597289269668,7600625287073)]
+
+private def c0 : Price :=
+  ⟨⟨100000000000000000,[0,0,0,0,0,1],
+    [[6548928582615517,383808396326,-3337964,2452],[2619395720408961,-17447060664,518689,15],[742179380170572,-23641591576,518689,15],[167992814538419,-7588498637,518689,15],[29881454878646,-1576884335,141248,15],[3475008098837,-197431599,14510,2],[]],2489375⟩,
+    518689,15,0,0,0,[]⟩
+
+private def c1 : Price :=
+  ⟨⟨10000000000000000,[0,0,0,0,0,-1],
+    [[-654892712348349,-38375555354,2533421,0],[-261939572588036,1744671975,-63236,-54],[-74217942732717,2363920675,-150103,-15],[-16799281427789,758851629,-51324,-2],[-2988145338335,157696047,-11009,0],[-347500807511,19743288,-1401,0],[]],-2489374⟩,
+    0,0,0,0,0,[]⟩
+
+theorem exclude_19_6_48 : ¬ Excess G 19 6 48 :=
+  by_pair 1000000000000 w c0 c1 (by decide +kernel)
+
+end LeapsInBounds.Proofs.CageLifts
