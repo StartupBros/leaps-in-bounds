@@ -1,0 +1,24 @@
+constant: cage-14-14
+bound: upper
+value: 3786617718
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 4733
+    A: [[2188, 4680, 3802, 2627], [105, 574, 4318, 4628]]
+    T: [1807, 1, 997, 2926]
+submitted_by: StartupBros
+notes: >-
+  A coset graph of PGL(2,4733), not a double cover of the girth-13 graph
+  in our previous certificate (PR 1068). The two generators of A give a
+  dihedral group of order 28. The involution T has nonsquare determinant,
+  while the generators of A have square determinant, so the graph is
+  bipartite. There are 14 neighbours per vertex and 4733*(4733^2-1)/28
+  vertices. A search from A found 14*13^5 = 5198102 distinct vertices
+  at distance six, and two paths of length seven gave a 14-cycle.
+  An AI agent found this graph in a scan over primes and involutions
+  following calderaprime's coset constructions (PRs 673, 678 and 1046).
+  Laurenz Thümmler's degree-12 result (PR 1289) prompted us to revisit
+  the scan. We rechecked apparent collisions by testing coset equality
+  rather than discarding a graph when two invariants agreed.
