@@ -371,6 +371,32 @@ It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product assoc
 
 It then searches from the identity alone, which settles the diameter: a Cayley graph is vertex-transitive, since left multiplication by a group element is an automorphism, so every vertex has the same eccentricity. The edges are never built and the search holds one byte of state per element, so it needs about the vertex count in bytes plus a working set of under 300 MB. `MAX_CAYLEY_VERTICES` in `scripts/certificates/graphs.py` refuses more than four billion vertices, which caps any witness in this format at about 4 GB and a few minutes: the largest here, 3,792,687,274 vertices, takes 4.1 GB and four minutes, and 266,149,831 vertices takes 0.54 GB and 12 seconds.
 
+Cayley graphs of some groups that aren't metacyclic can use `format: cayley-affine`. The group is (`Z_m` × `Z_p^D`) ⋊ (`Z_c` × `Z_n`), where `Z_c` × `Z_n` acts on `Z_m` by powers of a number `r` and on `Z_p^D` by powers of two commuting matrices `M` and `Z`:
+
+```yaml
+witness:
+  format: cayley-affine
+  data:
+    m: 3307
+    r: 265
+    p: 3
+    c: 13
+    n: 29
+    M: [[0, 2, 0], [0, 1, 2], [1, 0, 1]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[2390, 1, 1, 2, 7, 24], [2139, 2, 2, 2, 6, 5], ...]
+```
+
+An element is `[x, f_1, ..., f_D, s, b]`, with `x` modulo `m`, `f` a column vector modulo `p`, `s` modulo `c` and `b` modulo `n`, and the product is
+
+```
+[x, f, s, b] * [X, F, S, B] = [x + r^b X, f + M^s Z^b F, s + S, b + B]
+```
+
+The group has order `m p^D c n`. `M` and `Z` are given by rows, with entries from `0` to `p - 1`, and `D` is their size, at least 1. For a group without one of the factors, set `m`, `c` or `n` to 1, with `r: 0` if `m` is 1 and the identity matrix for `M` if `c` is 1 or `Z` if `n` is 1. The checker requires `r^n = 1 (mod m)`, `M^c = Z^n = I` and `M Z = Z M (mod p)`, which make the product associative, and the same of the order and the connection set as for `cayley-metacyclic`. The inverse of `[X, F, S, B]` is `[-r^(-B) X, -M^(-S) Z^(-B) F, -S, -B]`.
+
+This search is also from the identity alone. It keeps two bits per element, and handles the elements that differ only in `x` 64 at a time, so it's fastest when `m` is the largest factor. A graph with 2,441,587,533 vertices takes 10 seconds and 1.1 GB on 8 cores, and the largest allowed, 32 billion vertices (`MAX_CAYLEY_AFFINE_VERTICES` in `scripts/certificates/graphs.py`), takes about 8 GB and 5 minutes. `c n` can be at most 100,000.
+
 ### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/SnakeInTheBox.lean`](../formal/LeapsInBounds/Statements/SnakeInTheBox.lean). The vertices of the hypercube `Q_n` are the binary vectors of length `n`, two of them adjacent if they differ in one coordinate. A snake is an induced path in `Q_n` (its vertices are adjacent only when consecutive), and a coil is an induced cycle. Lengths count edges.

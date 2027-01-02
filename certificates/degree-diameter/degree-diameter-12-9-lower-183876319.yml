@@ -1,0 +1,26 @@
+constant: degree-diameter-12-9
+bound: lower
+value: 183876319
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 661
+    r: 634
+    p: 11
+    c: 19
+    n: 11
+    M: [[2, 7, 6], [4, 3, 0], [1, 4, 3]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[568, 2, 0, 3, 8, 9], [375, 6, 2, 3, 11, 2], [234, 2, 3, 3, 12, 9],
+                     [613, 10, 10, 8, 7, 2], [520, 8, 8, 5, 18, 9], [334, 8, 10, 0, 1, 2],
+                     [81, 6, 5, 0, 3, 10], [204, 4, 2, 3, 16, 1], [180, 5, 1, 7, 14, 10],
+                     [233, 8, 10, 8, 5, 1], [400, 7, 5, 4, 2, 10], [224, 6, 10, 0, 17, 1]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 12-regular Cayley graph of diameter 9 of a group of order 661 x 11^3 x 19 x 11 = 183,876,319.
+  Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by Anthropic), with Josh
+  Means directing the work and the checks. The numbers of vertices at each distance, which the
+  search here reproduces, are [1, 12, 132, 1452, 15972, 175554, 1918878, 19819484, 116358816,
+  45586018].

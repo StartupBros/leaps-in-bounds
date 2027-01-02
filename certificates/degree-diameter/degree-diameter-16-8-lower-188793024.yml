@@ -1,0 +1,31 @@
+constant: degree-diameter-16-8
+bound: lower
+value: 188793024
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 8263
+    r: 194
+    p: 2
+    c: 7
+    n: 51
+    M: [[0, 0, 1, 1, 0, 0], [0, 0, 1, 0, 1, 0], [0, 0, 0, 1, 0, 1], [1, 0, 0, 0, 1, 0], [1, 1, 0, 0, 0, 1],
+        [0, 1, 1, 0, 0, 0]]
+    Z: [[1, 1, 1, 1, 0, 1], [1, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 1], [1, 0, 1, 0, 0, 0], [1, 1, 0, 1, 0, 0],
+        [1, 1, 1, 0, 1, 0]]
+    connection_set: [[5910, 1, 1, 0, 1, 1, 0, 6, 2], [4963, 0, 0, 0, 0, 0, 1, 1, 49],
+                     [5427, 1, 1, 1, 0, 0, 0, 3, 2], [1248, 0, 0, 1, 1, 1, 1, 4, 49],
+                     [5189, 1, 0, 1, 1, 1, 0, 5, 2], [2052, 0, 1, 1, 0, 0, 1, 2, 49],
+                     [6478, 1, 0, 1, 0, 0, 0, 3, 44], [1208, 1, 1, 0, 0, 0, 0, 4, 7],
+                     [1276, 1, 0, 1, 1, 0, 0, 5, 44], [715, 1, 0, 0, 0, 1, 0, 2, 7],
+                     [509, 0, 0, 0, 1, 0, 0, 6, 44], [6340, 0, 1, 0, 0, 1, 0, 1, 7],
+                     [0, 0, 0, 0, 0, 0, 0, 0, 14], [0, 0, 0, 0, 0, 0, 0, 0, 37], [0, 1, 1, 0, 1, 1, 1, 0, 22],
+                     [0, 1, 0, 0, 0, 0, 0, 0, 29]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 16-regular Cayley graph of diameter 8 of a group of order 8263 x 2^6 x 7 x 51 = 188,793,024.
+  Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by Anthropic), with Josh
+  Means directing the work and the checks. The numbers of vertices at each distance, which the
+  search here reproduces, are [1, 16, 240, 3600, 53937, 806258, 11673524, 108719242, 67536206].

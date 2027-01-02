@@ -10,10 +10,12 @@ import numpy as np
 from ..errors import CertificateError
 from ..family import Family
 from ..graphs import (
+    cayley_affine_ball_sizes,
     cayley_metacyclic_eccentricity_at_most,
     check_simple,
     decode_hamming_lines,
     diameter_at_most,
+    read_cayley_affine,
     read_cayley_metacyclic,
     read_graph_edges,
     read_graph_with_automorphisms,
@@ -50,6 +52,16 @@ def degree_diameter_check_witness(params: Mapping[str, int], bound: str, value: 
         if len(connection_set) > params["d"]:
             raise CertificateError(f"Cayley graph has degree {len(connection_set)}, more than {params['d']}")
         if not cayley_metacyclic_eccentricity_at_most(M, N, r, connection_set, params["k"]):
+            raise CertificateError(f"Graph has diameter more than {params['k']}")
+        return
+    elif cert["witness"].get("format") == "cayley-affine":
+        # As for cayley-metacyclic, for another kind of group
+        group = read_cayley_affine(cert)
+        if group.order != value:
+            raise CertificateError(f"Group has order {group.order}, but N(d,k) >= {value} needs {value}")
+        if len(group.connection_set) > params["d"]:
+            raise CertificateError(f"Cayley graph has degree {len(group.connection_set)}, more than {params['d']}")
+        if cayley_affine_ball_sizes(group, params["k"])[-1] != value:
             raise CertificateError(f"Graph has diameter more than {params['k']}")
         return
     elif cert["witness"].get("format") == "hamming-lines":

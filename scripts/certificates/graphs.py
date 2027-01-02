@@ -1,6 +1,9 @@
 """Graphs: witness formats, and the properties families check."""
 
-from typing import Any, Iterator, Mapping
+import itertools
+import os
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any, Iterator, Mapping, NamedTuple
 
 import numpy as np
 
@@ -749,6 +752,189 @@ def cayley_metacyclic_eccentricity_at_most(M: int, N: int, r: int, S: list[tuple
         if reached == before:
             break
     return reached == n
+
+
+# Cayley graphs of (Z_m x Z_p^D) : (Z_c x Z_n), given by the group and
+# connection set. The search holds two bits per element, so this is about 8 GB
+# of memory.
+MAX_CAYLEY_AFFINE_VERTICES = 32_000_000_000
+# The largest c n: the search takes Python-level steps for each element of
+# Z_c x Z_n
+MAX_CAYLEY_AFFINE_ACTIONS = 100_000
+# The largest p, so that products of matrices mod p fit in 64 bits
+MAX_CAYLEY_AFFINE_MODULUS = 1 << 20
+
+
+class CayleyAffine(NamedTuple):
+    """The group and connection set of a cayley-affine witness: see
+    read_cayley_affine."""
+    m: int
+    r: int
+    p: int
+    D: int
+    c: int
+    n: int
+    # actions[s][b] is the matrix M^s Z^b mod p
+    actions: list[list[np.ndarray]]
+    connection_set: list[tuple[int, tuple[int, ...], int, int]]
+
+    @property
+    def order(self) -> int:
+        return self.m * self.p**self.D * self.c * self.n
+
+
+def read_cayley_affine(cert: Mapping[str, Any]) -> CayleyAffine:
+    """Read a cayley-affine witness (see certificates/README.md) and check that
+    it gives a group and a connection set for a simple undirected Cayley graph.
+
+    The elements are (x, f, s, b) in Z_m x Z_p^D x Z_c x Z_n, with
+    (x, f, s, b) (X, F, S, B) = (x + r^b X, f + M^s Z^b F, s + S, b + B).
+    With r^n = 1 (mod m), M^c = Z^n = I and M Z = Z M, this is the semidirect
+    product for the action of Z_c x Z_n in which (s, b) multiplies Z_m by r^b
+    and Z_p^D by M^s Z^b. p needn't be prime."""
+    data = cert["witness"].get("data")
+    keys = ["m", "r", "p", "c", "n", "M", "Z", "connection_set"]
+    if not isinstance(data, dict):
+        raise CertificateError(f"cayley-affine witness needs data: a mapping with {', '.join(keys)}")
+    missing = [key for key in keys if key not in data]
+    if missing:
+        raise CertificateError(f"cayley-affine witness is missing {', '.join(missing)}")
+    if not all(is_integer(data[key]) and data[key] >= 1 for key in ["m", "p", "c", "n"]):
+        raise CertificateError("cayley-affine m, p, c and n must be positive integers")
+    m, p, c, n = (data[key] for key in ["m", "p", "c", "n"])
+    r = data["r"]
+    if not is_integer(r) or not 0 <= r < m:
+        raise CertificateError(f"cayley-affine r must be an integer with 0 <= r < m = {m}")
+    if not 2 <= p <= MAX_CAYLEY_AFFINE_MODULUS:
+        raise CertificateError(f"cayley-affine p must be from 2 to {MAX_CAYLEY_AFFINE_MODULUS}")
+    if c * n > MAX_CAYLEY_AFFINE_ACTIONS:
+        raise CertificateError(f"cayley-affine c n must be at most {MAX_CAYLEY_AFFINE_ACTIONS}")
+    if not isinstance(data["M"], list) or not data["M"]:
+        raise CertificateError("cayley-affine M must be a list of rows")
+    D = len(data["M"])
+    for key in ["M", "Z"]:
+        rows = data[key]
+        if not isinstance(rows, list) or len(rows) != D or not all(
+            isinstance(row, list) and len(row) == D and all(is_integer(a) and 0 <= a < p for a in row) for row in rows
+        ):
+            raise CertificateError(f"cayley-affine {key} must be {D} rows of {D} integers from 0 to p - 1 = {p - 1}")
+    order = m * p**D * c * n
+    if order > MAX_CAYLEY_AFFINE_VERTICES:
+        raise CertificateError(
+            f"cayley-affine witness has {order} elements, more than the {MAX_CAYLEY_AFFINE_VERTICES} that can be searched here"
+        )
+    identity = np.eye(D, dtype=np.int64)
+    M, Z = (np.array(data[key], dtype=np.int64) for key in ["M", "Z"])
+
+    def powers(A: np.ndarray, count: int, name: str) -> list[np.ndarray]:
+        """A^0 to A^(count-1), checking that A^count = I."""
+        result = [identity]
+        for _ in range(count):
+            result.append(result[-1] @ A % p)
+        if not np.array_equal(result.pop(), identity):
+            raise CertificateError(f"cayley-affine needs {name} = I (mod p)")
+        return result
+
+    M_powers, Z_powers = powers(M, c, "M^c"), powers(Z, n, "Z^n")
+    if not np.array_equal(M @ Z % p, Z @ M % p):
+        raise CertificateError("cayley-affine needs M Z = Z M (mod p)")
+    # 1 % m rather than 1, so that the trivial m = 1 isn't rejected
+    if pow(r, n, m) != 1 % m:
+        raise CertificateError(f"cayley-affine needs r^n = 1 (mod m), but {r}^{n} = {pow(r, n, m)} (mod {m})")
+    actions = [[Ms @ Zb % p for Zb in Z_powers] for Ms in M_powers]
+
+    elements = data["connection_set"]
+    moduli = [m, *[p] * D, c, n]
+    if not isinstance(elements, list) or not all(
+        isinstance(g, list) and len(g) == D + 3 and all(is_integer(a) and 0 <= a < q for a, q in zip(g, moduli))
+        for g in elements
+    ):
+        raise CertificateError(
+            f"cayley-affine connection_set must be a list of [x, f_1, ..., f_{D}, s, b], each reduced modulo {moduli}"
+        )
+    S = [(g[0], tuple(g[1:-2]), g[-2], g[-1]) for g in elements]
+    if len(set(S)) != len(S):
+        raise CertificateError("cayley-affine connection_set repeats an element")
+    if (0, (0,) * D, 0, 0) in S:
+        raise CertificateError("cayley-affine connection_set must not contain the identity, which would be a loop")
+    inverses = set()
+    for x, f, s, b in S:
+        s, b = -s % c, -b % n
+        inverses.add((-x * pow(r, b, m) % m, tuple((-actions[s][b] @ np.array(f) % p).tolist()), s, b))
+    if inverses != set(S):
+        raise CertificateError("cayley-affine connection_set must be closed under inverses, so that the graph is undirected")
+    return CayleyAffine(m, r, p, D, c, n, actions, S)
+
+
+def or_rotated(out: np.ndarray, rows: np.ndarray, t: int, m: int) -> None:
+    """For each row, a set of residues mod m as a bitmap in 64-bit words, OR
+    the set {x : x + t in the row} into the same row of out. This can set bits
+    from m on in the last word, which the caller has to clear."""
+    words = rows.shape[1]
+
+    def split(shift: int) -> tuple[int, np.uint64, np.uint64]:
+        return shift // 64, np.uint64(shift % 64), np.uint64(64 - shift % 64)
+
+    # Bits t to m - 1 move down to 0
+    skip, low, high = split(t)
+    out[:, :words - skip] |= rows[:, skip:] >> low
+    if low:
+        out[:, :words - skip - 1] |= rows[:, skip + 1:] << high
+    # Bits 0 to t - 1 move up to m - t. At t = 0 there are none
+    if t:
+        skip, low, high = split(m - t)
+        out[:, skip:] |= rows[:, :words - skip] << low
+        if low:
+            out[:, skip + 1:] |= rows[:, :words - skip - 1] >> high
+
+
+def cayley_affine_ball_sizes(group: CayleyAffine, k: int) -> list[int]:
+    """The number of elements within distance 0, 1, 2, ... of the identity, up
+    to distance k or until that is the whole group or stops growing. The graph
+    has diameter at most k exactly when the last is the order of the group,
+    since a Cayley graph is vertex-transitive.
+
+    The ball of radius j + 1 is the ball of radius j along with every g that
+    has g h in it for some h in the connection set, which is closed under
+    inverses. For g = (x, f, s, b) and h = (X, F, S, B), g h is
+    (x + r^b X, f + M^s Z^b F, s + S, b + B). So with s, b and h fixed, x is
+    shifted by a constant and f by a constant, and if each ball is kept as one
+    bitmap of Z_m for each f, s and b, this is a cyclic shift of whole bitmaps,
+    64 elements at a time."""
+    m, r, p, D, c, n, actions, S = group
+    # The vectors f, in the order of their rows
+    f_moduli = p ** np.arange(D, dtype=np.int64)
+    vectors = np.arange(p**D, dtype=np.int64)[:, None] // f_moduli % p
+    ball = np.zeros((c, n, p**D, (m + 63) // 64), dtype=np.uint64)
+    ball[0, 0, 0, 0] = 1
+    larger = np.empty_like(ball)
+    last_word = np.uint64((1 << ((m - 1) % 64 + 1)) - 1)
+
+    def fill(block: tuple[int, int]) -> int:
+        """Fill in larger[s, b] from ball, returning its size."""
+        s, b = block
+        out = larger[s, b]
+        out[:] = ball[s, b]
+        for X, F, S_, B in S:
+            rows = ball[(s + S_) % c, (b + B) % n]
+            shift = actions[s][b] @ np.array(F, dtype=np.int64) % p
+            if shift.any():
+                rows = rows[(vectors + shift) % p @ f_moduli]
+            or_rotated(out, rows, pow(r, b, m) * X % m, m)
+        out[:, -1] &= last_word
+        return int(np.bitwise_count(out).sum())
+
+    sizes = [1]
+    # Each block is written by one thread, and ball only read, so the blocks
+    # can be filled in any order. numpy releases the GIL for most of the work.
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        while len(sizes) <= k and sizes[-1] < group.order:
+            size = sum(pool.map(fill, itertools.product(range(c), range(n))))
+            ball, larger = larger, ball
+            if size == sizes[-1]:
+                break
+            sizes.append(size)
+    return sizes
 
 
 # Coset graphs of PSL(2,p) and PGL(2,p), given by a small subgroup and an

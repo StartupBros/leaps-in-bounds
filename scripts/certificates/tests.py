@@ -1,5 +1,5 @@
 """Tests of the clique search, compiled and in Python, of counting distinct
-values, and of coset graphs.
+values, of coset graphs, and of cayley-affine graphs.
 
 Usage: PYTHONPATH=scripts python -m unittest certificates.tests
 """
@@ -15,6 +15,7 @@ from . import graphs
 from .compiled import clique_search_program, find_clique
 from .errors import CertificateError
 from .families.cage import cage_check_witness
+from .families.degree_diameter import degree_diameter_check_witness
 from . import streaming
 
 
@@ -238,6 +239,79 @@ class CosetGraphs(unittest.TestCase):
                 self.check(13, 3, 84, **{**good, **bad})
         with mock.patch.object(graphs, "MAX_COSET_SUBGROUP", 12), self.assertRaisesRegex(CertificateError, "more than 12 elements"):
             self.check(13, 3, 84, **good)
+
+
+class CayleyAffineGraphs(unittest.TestCase):
+    """The search of cayley-affine graphs, and the checks on their groups."""
+
+    # m, r, p, c, n, M, Z: with m below, at and above whole words, and p not prime
+    GROUPS = [
+        (7, 2, 2, 7, 3, [[0, 0, 1], [1, 0, 1], [0, 1, 0]], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]),
+        (1, 0, 3, 8, 2, [[0, 1], [1, 1]], [[2, 0], [0, 2]]),
+        (64, 3, 3, 2, 16, [[2]], [[1]]),
+        (65, 64, 5, 4, 2, [[2]], [[4]]),
+        (128, 127, 4, 2, 2, [[3]], [[1]]),
+        (211, 14, 2, 3, 15, [[0, 1], [1, 1]], [[1, 1], [1, 0]]),
+    ]
+
+    def product(self, group, g, h):
+        m, r, p, c, n, M, Z = group
+        x, *f, s, b = g
+        X, *F, S, B = h
+        for A, times in [(Z, b), (M, s)]:
+            for _ in range(times):
+                F = [sum(a * v for a, v in zip(row, F)) % p for row in A]
+        return ((x + r**b * X) % m, *[(u + v) % p for u, v in zip(f, F)], (s + S) % c, (b + B) % n)
+
+    def data(self, group, connection_set):
+        return dict(zip(["m", "r", "p", "c", "n", "M", "Z"], group), connection_set=[list(g) for g in connection_set])
+
+    def test_against_a_plain_search(self) -> None:
+        rng = random.Random(0)
+        for group, size in itertools.product(self.GROUPS, [1, 3, 5]):
+            m, r, p, c, n, M, Z = group
+            moduli = [m, *[p] * len(M), c, n]
+            identity = (0,) * len(moduli)
+            S = set()
+            while len(S) < size:
+                g = tuple(rng.randrange(q) for q in moduli)
+                power = g
+                while (following := self.product(group, power, g)) != identity and g != identity:
+                    power = following
+                if g != identity:
+                    S |= {g, power if self.product(group, g, g) != identity else g}
+            sizes, seen, layer = [1], {identity}, {identity}
+            while layer := {self.product(group, g, h) for g in layer for h in S} - seen:
+                seen |= layer
+                sizes.append(len(seen))
+            read = graphs.read_cayley_affine({"witness": {"data": self.data(group, sorted(S))}})
+            with self.subTest(group=group, S=S):
+                self.assertEqual(graphs.cayley_affine_ball_sizes(read, 1000), sizes)
+                self.assertEqual(graphs.cayley_affine_ball_sizes(read, 2), sizes[:3])
+
+    def check(self, k: int, value: int, **data) -> None:
+        cert = {"id": "test", "witness": {"format": "cayley-affine", "data": data}}
+        degree_diameter_check_witness({"d": 4, "k": k}, "lower", value, cert)
+
+    def test_bad_witnesses(self) -> None:
+        # Z_5 x Z_3^2 acted on by Z_8 x Z_2, of order 720
+        good = self.data((5, 4, 3, 8, 2, [[0, 1], [1, 1]], [[2, 0], [0, 2]]), [
+            (1, 1, 0, 1, 0), (4, 1, 2, 7, 0), (1, 1, 1, 0, 1), (0, 0, 0, 4, 1)])
+        self.check(20, 720, **good)
+        for k, value, bad, error in [
+            (2, 720, {}, "diameter more than 2"), (20, 719, {}, "has order 720"),
+            (20, 720, {"r": 2}, "r.n = 1"), (20, 720, {"c": 4}, "M.c = I"), (20, 720, {"Z": [[0, 1], [1, 1]]}, "Z.n = I"),
+            (20, 720, {"Z": [[1, 0], [0, 2]]}, "M Z = Z M"), (20, 720, {"M": [[0, 1]]}, "1 rows of 1"),
+            (20, 720, {"Z": [[3, 0], [0, 2]]}, "integers from 0"), (20, 720, {"p": 1}, "p must be"),
+            (20, 720, {"connection_set": good["connection_set"][1:]}, "closed under inverses"),
+            (20, 720, {"connection_set": good["connection_set"][:1] * 2}, "repeats"),
+            (20, 720, {"connection_set": [[0] * 5]}, "identity"), (20, 720, {"connection_set": [[5, 0, 0, 0, 0]]}, "reduced modulo"),
+            (20, 720, {"connection_set": good["connection_set"] + [[2, 0, 1, 0, 1]]}, "degree 5"),
+        ]:
+            with self.subTest(bad), self.assertRaisesRegex(CertificateError, error):
+                self.check(k, value, **{**good, **bad})
+        with mock.patch.object(graphs, "MAX_CAYLEY_AFFINE_VERTICES", 719), self.assertRaisesRegex(CertificateError, "has 720 elements"):
+            self.check(20, 720, **good)
 
 
 if __name__ == "__main__":

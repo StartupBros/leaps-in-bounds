@@ -1,0 +1,26 @@
+constant: degree-diameter-12-10
+bound: lower
+value: 1744460509
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 6271
+    r: 4366
+    p: 11
+    c: 19
+    n: 11
+    M: [[2, 7, 6], [4, 3, 0], [1, 4, 3]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[771, 5, 9, 1, 15, 3], [3513, 3, 9, 3, 4, 8], [2212, 1, 5, 7, 13, 3],
+                     [3759, 10, 7, 9, 6, 8], [3288, 0, 8, 3, 10, 3], [5270, 2, 6, 10, 9, 8],
+                     [1954, 1, 9, 7, 18, 7], [1182, 3, 2, 8, 1, 4], [2621, 8, 0, 2, 8, 7],
+                     [4660, 7, 4, 2, 11, 4], [1696, 8, 2, 2, 12, 7], [429, 4, 5, 1, 7, 4]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 12-regular Cayley graph of diameter 10 of a group of order 6271 x 11^3 x 19 x 11 =
+  1,744,460,509. Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by
+  Anthropic), with Josh Means directing the work and the checks. The numbers of vertices at each
+  distance, which the search here reproduces, are [1, 12, 132, 1452, 15972, 175692, 1931106,
+  21080424, 215258838, 1157136964, 348859916].

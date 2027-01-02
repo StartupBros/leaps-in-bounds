@@ -1,0 +1,29 @@
+constant: degree-diameter-20-9
+bound: lower
+value: 17260451481
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 6133
+    r: 2784
+    p: 13
+    c: 61
+    n: 21
+    M: [[1, 7, 6], [1, 12, 9], [12, 1, 12]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[2302, 10, 4, 8, 7, 2], [4694, 6, 10, 10, 54, 19], [1250, 7, 10, 7, 30, 2],
+                     [2048, 8, 3, 2, 31, 19], [2581, 6, 12, 11, 24, 2], [5524, 5, 0, 1, 37, 19],
+                     [1179, 6, 6, 0, 59, 4], [2148, 4, 4, 9, 2, 17], [2665, 9, 12, 1, 35, 4],
+                     [2296, 2, 7, 4, 26, 17], [2289, 3, 8, 12, 28, 4], [1689, 3, 2, 0, 33, 17],
+                     [1995, 0, 1, 11, 47, 14], [1842, 7, 5, 8, 14, 7], [4291, 5, 8, 4, 1, 14],
+                     [153, 11, 12, 5, 60, 7], [5980, 0, 4, 11, 13, 14], [4138, 9, 9, 0, 48, 7],
+                     [0, 10, 0, 0, 0, 17], [0, 3, 0, 0, 0, 4]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 20-regular Cayley graph of diameter 9 of a group of order 6133 x 13^3 x 61 x 21 =
+  17,260,451,481. Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by
+  Anthropic), with Josh Means directing the work and the checks. The numbers of vertices at each
+  distance, which the search here reproduces, are [1, 20, 380, 7220, 137156, 2604884, 49391752,
+  911233096, 10489176308, 5807900664].

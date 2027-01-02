@@ -1,0 +1,28 @@
+constant: degree-diameter-18-9
+bound: lower
+value: 6973842629
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 3061
+    r: 1004
+    p: 13
+    c: 61
+    n: 17
+    M: [[1, 7, 6], [1, 12, 9], [12, 1, 12]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[2833, 11, 5, 0, 13, 16], [2398, 3, 11, 8, 48, 1], [654, 7, 10, 3, 47, 16],
+                     [1499, 10, 11, 6, 14, 1], [2635, 2, 11, 10, 1, 16], [2225, 2, 4, 12, 60, 1],
+                     [889, 11, 1, 10, 15, 11], [790, 1, 5, 12, 46, 6], [2847, 2, 11, 7, 12, 11],
+                     [2406, 9, 0, 6, 49, 6], [2386, 8, 1, 9, 34, 11], [2926, 2, 8, 8, 27, 6],
+                     [285, 9, 5, 12, 37, 10], [2130, 7, 5, 1, 24, 7], [713, 4, 0, 6, 54, 10],
+                     [1140, 4, 7, 0, 7, 7], [2063, 10, 8, 8, 31, 10], [2852, 1, 1, 12, 30, 7]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 18-regular Cayley graph of diameter 9 of a group of order 3061 x 13^3 x 61 x 17 =
+  6,973,842,629. Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by
+  Anthropic), with Josh Means directing the work and the checks. The numbers of vertices at each
+  distance, which the search here reproduces, are [1, 18, 306, 5202, 88434, 1503222, 25505352,
+  419563000, 4263021438, 2264155656].

@@ -1,0 +1,27 @@
+constant: degree-diameter-18-8
+bound: lower
+value: 482792299
+kind: witness
+witness:
+  format: cayley-affine
+  data:
+    m: 1123
+    r: 613
+    p: 11
+    c: 19
+    n: 17
+    M: [[2, 7, 6], [4, 3, 0], [1, 4, 3]]
+    Z: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    connection_set: [[771, 6, 0, 9, 12, 1], [999, 0, 7, 7, 7, 16], [737, 6, 9, 9, 18, 1],
+                     [400, 3, 4, 8, 1, 16], [738, 2, 2, 4, 8, 1], [847, 0, 0, 7, 11, 16],
+                     [826, 1, 6, 7, 10, 4], [895, 2, 7, 8, 9, 13], [306, 2, 6, 0, 15, 4],
+                     [337, 5, 5, 9, 4, 13], [1114, 3, 10, 4, 13, 4], [1014, 4, 10, 5, 6, 13],
+                     [613, 3, 5, 7, 16, 14], [814, 5, 3, 5, 3, 3], [15, 2, 8, 3, 5, 14],
+                     [1033, 0, 10, 7, 14, 3], [495, 7, 9, 1, 17, 14], [399, 9, 9, 10, 2, 3]]
+submitted_by:
+  name: Josh Means
+notes: >-
+  A 18-regular Cayley graph of diameter 8 of a group of order 1123 x 11^3 x 19 x 17 = 482,792,299.
+  Received by email; added by daniel-munro. Found by Duet, an AI (Claude, by Anthropic), with Josh
+  Means directing the work and the checks. The numbers of vertices at each distance, which the
+  search here reproduces, are [1, 18, 306, 5196, 88230, 1495590, 24685740, 269694834, 186822384].
