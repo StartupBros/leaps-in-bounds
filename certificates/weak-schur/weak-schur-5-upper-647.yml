@@ -1,0 +1,21 @@
+constant: weak-schur-5
+bound: upper
+value: 647
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.WeakStrong
+  theorem: LeapsInBounds.Proofs.WeakTranslation.weak_5_647
+submitted_by: laserbear
+notes: >-
+  WS(k) <= k B(k-1) - 3 for every k >= 4, where B(0)=2 and
+  B(j+1)=(j+1) B(j)+2. This strengthens the translated-pattern
+  deficit argument of Zining Li (kingsgold) in WeakSchurStrictUpperBound.
+  Split a pattern at an arbitrary pivot x whose distances to the old
+  pivots have the required colours. Charge early points explicitly.
+  An old colour with pivot p forces a later point to equal either
+  2x-p or 2p-x according to the ordering of x and p. The terminal
+  interval of a shifted colour class is bounded by independence.
+  A prefix tree of depth 32 proves total deficit at least three.
+  Lean checks the tree by kernel reduction. OpenAI Codex developed
+  the extension, searched for the tree and wrote the Lean proofs
+  under laserbear's direction.
