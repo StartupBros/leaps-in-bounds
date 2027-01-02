@@ -1,0 +1,18 @@
+constant: hadamard-maxdet-67
+bound: upper
+value: 9740824253460313194779649484518155327154929002997986004828160
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.OutsideBlock.Bounds
+  theorem: LeapsInBounds.Proofs.OutsideBlock.upper_67
+submitted_by: laserbear
+notes: >-
+  Improving the registered upper bound through inverse Gram estimates.
+  A row replacement and its reverse control differences of column
+  profiles. Their coordinates in 0 and ±4 constrain the cross term,
+  so adjacency at 3 must be transitive near the optimum. The optimal squared value in the relaxation is not a square.
+  Extends the Lean proofs of Manas Agarwal (lostden) and pinetail-a.
+  Ali Uyar reports stronger results in his preprint on order 23 and
+  stability (10.5281/zenodo.25122096). No priority claim.
+  OpenAI Codex developed this argument and Lean formalization under
+  laserbear's direction.
