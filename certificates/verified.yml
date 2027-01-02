@@ -37852,6 +37852,12 @@ schur-13-lower-2492292:
   verified_by: github-actions[bot]
   date: '2027-01-02'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53248031839
+schur-13-lower-2492775:
+  sha256: 3056e6e2c219af96229c2b681a585781fe9b05c64b94b7daac16bf0df27ebd3c
+  checker: 21fdb53ee8cd27703bc1b1aa83ecc7c9dac86130
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53249644170
 schur-14-lower-7189748:
   sha256: 8b47d40db5749aaa068afc48d966c6cba10bdac2dca4cafd8694a435ddd94699
   checker: 906255de56debcf18c78bd250300c5bf9571b451
@@ -37904,6 +37910,12 @@ schur-14-lower-8000038:
   verified_by: github-actions[bot]
   date: '2027-01-01'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53191022906
+schur-14-lower-8013025:
+  sha256: 8e10f1a68ddf377a03f7805b31d3c7d4caffc35551c3b2102da1bdebb90dcee2
+  checker: 21fdb53ee8cd27703bc1b1aa83ecc7c9dac86130
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53249644170
 schur-2-lower-4:
   sha256: 5b9e5a4d66f2fa7a098c260aa31d183f57aa8dd1854547f5d0c47c198991f6f6
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -46542,6 +46554,12 @@ weak-schur-14-lower-9969170:
   verified_by: github-actions[bot]
   date: '2027-01-02'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53248031839
+weak-schur-14-lower-9971102:
+  sha256: d9cb518064a9f1d9a323304c1a84996605a849174fd98e52feecf5cd23007495
+  checker: 21fdb53ee8cd27703bc1b1aa83ecc7c9dac86130
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53249644170
 weak-schur-14-upper-473950329607:
   sha256: f0d25f77a8b681a139339ca295faa9895225687fd4891aa80dcf40fc148ac2b2
   checker: 8fbab13dcd179269ed5f811a28313f98cfde306c
