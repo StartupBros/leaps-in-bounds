@@ -1,0 +1,20 @@
+constant: schur-13
+bound: lower
+value: 2494209
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2494209.txt.xz
+submitted_by: flound1129
+notes: >-
+  2494209 = 3 * 720622 + 332344 - 1. A symmetric tower like schur-9-lower-19789 (flound1129). The part with modulus
+  720622 is taken from a 13-coloring of 1, ..., 2489610 (calderaprime, submitted in pull request #1283); only integers
+  that have a second color with at most 16 conflicts could change there. New is the length of the last
+  level, which has the multiplier 1/3: 332344 = 80710 + 3 * 83878 instead of 80710 + 3 * 82345. The form
+  80710 + 3 * i is the one calderaprime gives in schur-12-lower-739156. All i from 82346 to 89999 that are not
+  divisible by 3 were filtered with unit propagation over the finished level 720622, with a limit of 4 conflicts.
+  Three of them stayed open: 83239, 83878 and 85477. The zones of the last
+  level were then filled by an exact constraint solver (CaDiCaL), which was told to try the newest color first in the
+  upper half of each zone, because that is where it sits in calderaprime's colorings. The coloring is symmetric and
+  sum-free modulo 2494210. Two separately written programs found no x + y = z in one color. Found by Claude
+  (Opus 5.6), an AI agent, for flound1129.
