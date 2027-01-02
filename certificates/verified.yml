@@ -25706,6 +25706,12 @@ hadamard-maxdet-53-lower-1394x13pow24x2pow52:
   verified_by: github-actions[bot]
   date: '2026-12-25'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51762852639
+hadamard-maxdet-53-lower-1413x13pow24x2pow52:
+  sha256: 0909b573a0fea9ba90bc1e0d01cc27abf83c25f9ecdd87992cc83232056fb772
+  checker: 86954ad193f7aa2df37ecc69235dfc355c84933b
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53263599471
 hadamard-maxdet-54-lower-689x13pow25x2pow53:
   sha256: 20b409095a13e5b226e7e549dd3ba575499407a2d2509c2c8a42169fd95a3904
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -25933,6 +25939,12 @@ hadamard-maxdet-69-lower-155x17pow33x2pow68:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-69-lower-2710x17pow32x2pow68:
+  sha256: c85b2f771403271d4dece26b76450a2561bf101c007a8cfa627ab70cf68737ed
+  checker: 86954ad193f7aa2df37ecc69235dfc355c84933b
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53263599471
 hadamard-maxdet-69-upper-2364086242025794902892194483218602202569373208312675758958968832:
   sha256: a9efde3416aadc6476edf7dadaeebcfc607e194f4fa9294b0d41a9935171687f
   checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
@@ -26091,6 +26103,12 @@ hadamard-maxdet-77-lower-183x19pow37x2pow76:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-77-lower-3517x19pow36x2pow76:
+  sha256: dd6c5eaa7beea250d8270ef768ee98a09ee9965cc99bd9fd7611e05c09cf6a5f
+  checker: 86954ad193f7aa2df37ecc69235dfc355c84933b
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53263599471
 hadamard-maxdet-77-upper-3658156002529165507473548025849852073904064939064319837800948926456528896:
   sha256: c3be71b558bbbebfe0b2bb4418dd9fcdc60ecd78408f418278e53929e897bfcf
   checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
