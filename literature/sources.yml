@@ -12824,3 +12824,46 @@ hamilton-2026-copy-lifts:
   doi: "https://doi.org/10.5281/zenodo.25574630"
   notes: "Not peer reviewed. The abstract and the table in Section 2 give R(5, 14) >= 277 and R(5, 15) >= 313, each with a Lean 4 proof in the record's archive. The record was created at 16:31 UTC on 2026-12-23. W. Mitchell's record with the same two bounds (https://doi.org/10.5281/zenodo.25579221) followed at 19:55 UTC."
   added_by: StartupBros
+
+liu-2026-ramsey-records-4-14-152:
+  string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K4_K14_n151.g6, commit 5b1f75f, 2026-12-19."
+  date: "2026-12-19"
+  url: "https://github.com/jamesal1/ramsey_records/blob/5b1f75f7a19d85b54b50cf29472123e931fbcd10/graphs/K4_K14_n151.g6"
+  notes: "Not peer reviewed. Self-archived explicit graph on 151 vertices (graphs/K4_K14_n151.g6, graph6) with no K_4 and no independent set of size 14, giving R(4,14) >= 152; the repository's page for it is records/K4_K14_n151.md. Method: Simulated annealing, improving the 150-vertex witness by one vertex. Dated by the commit that first added the graph (the repository's own found date is 2026-12-12). Checked for this entry with an exhaustive clique search: no K_4 and no independent set of size 14."
+  added_by: borisalmonacid
+
+liu-2026-ramsey-records-4-15-165:
+  string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K4_K15_n164.g6, commit 5b1f75f, 2026-12-19."
+  date: "2026-12-19"
+  url: "https://github.com/jamesal1/ramsey_records/blob/5b1f75f7a19d85b54b50cf29472123e931fbcd10/graphs/K4_K15_n164.g6"
+  notes: "Not peer reviewed. Self-archived explicit graph on 164 vertices (graphs/K4_K15_n164.g6, graph6) with no K_4 and no independent set of size 15, giving R(4,15) >= 165; the repository's page for it is records/K4_K15_n164.md. Method: Tabu search adapted from AlphaEvolve's R(4,13) method. Dated by the commit that first added the graph (the repository's own found date is 2026-12-13). Checked for this entry with an exhaustive clique search: no K_4 and no independent set of size 15."
+  added_by: borisalmonacid
+
+liu-2026-ramsey-records-7-14-557:
+  string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K7_K14_n556.g6, commit 5b1f75f, 2026-12-19."
+  date: "2026-12-19"
+  url: "https://github.com/jamesal1/ramsey_records/blob/5b1f75f7a19d85b54b50cf29472123e931fbcd10/graphs/K7_K14_n556.g6"
+  notes: "Not peer reviewed. Self-archived explicit graph on 556 vertices (graphs/K7_K14_n556.g6, graph6) with no K_7 and no independent set of size 14, giving R(7,14) >= 557; the repository's page for it is records/K7_K14_n556.md. Method: A four-copy construction repaired by tabu search. Dated by the commit that first added the graph (the repository's own found date is 2026-12-13). The graph was not checked for this entry."
+  added_by: borisalmonacid
+
+liu-2026-ramsey-records-8-10-349:
+  string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K8_K10_n348.g6, commit 0536758, 2026-12-30."
+  date: "2026-12-30"
+  url: "https://github.com/jamesal1/ramsey_records/blob/0536758d35c34ba182e3e3cf76f0d217f501c3b9/graphs/K8_K10_n348.g6"
+  notes: "Not peer reviewed. Self-archived explicit graph on 348 vertices (graphs/K8_K10_n348.g6, graph6) with no K_8 and no independent set of size 10, giving R(8,10) >= 349; the repository's page for it is records/K8_K10_n348.md. Method: Labels on the points of Exoo's 48-vertex graph, seven per point and eight on four independent 3-sets. Dated by the commit that first added the graph (the repository's own found date is 2026-12-25). The graph was not checked for this entry."
+  added_by: borisalmonacid
+
+vachharajani-2026:
+  string: "P. Vachharajani, New lower bounds for classical Ramsey numbers, Zenodo (dataset and code) and GitHub repository pj-mathematician/ramsey-lower-bounds, version 1.0.1, 2026-12-27."
+  date: "2026-12-27"
+  doi: "https://doi.org/10.5281/zenodo.25695017"
+  url: "https://github.com/pj-mathematician/ramsey-lower-bounds/tree/d1e245621c167520ab19a4bcb7c650d096efa725"
+  notes: "Not peer reviewed. Self-archived explicit graphs (graphs/, graph6 and 0/1 matrices) for 50 cells, with checkers and Lean sources; the cells tracked here are R(4,11) >= 106, R(4,13) >= 148, R(4,14) >= 169, R(4,15) >= 190, R(6,14) >= 360, R(7,12) >= 463, R(7,13) >= 568, R(7,14) >= 673, R(7,15) >= 799, R(9,14) >= 973, R(9,15) >= 1225, R(10,14) >= 1219 and R(10,15) >= 1450 (results.tsv). Most graphs are ordered lifts of small ordered base graphs by 21-label blocks, or J. A. Liu's six-fold ordered lift (NOTE.md). The authors' exhaustive checks (verify.py) finished for R(4,11) to R(7,15), though their C checker didn't finish on R(7,15); the s = 9, 10 cells rest on Lean theorems (the s = 9, 10 ones use native_decide) and structural checks. Made with AI assistance (Claude, GPT). Dated by the version given in its README; the graphs were posted to ramseygraphs.org on 2026-12-28. For this entry the R(4,11), R(4,13), R(4,14) and R(4,15) graphs were checked with an exhaustive clique search; the others were not checked."
+  added_by: borisalmonacid
+
+jang-2026-layer-gluing:
+  string: "B. Jang, ramsey-lower-bounds (GitHub repository), layer-gluing-sweep/graphs/R8_15_876.txt.gz, commit a3d1a1c, 2026-12-07."
+  date: "2026-12-07"
+  url: "https://github.com/8rulerstar/ramsey-lower-bounds/blob/a3d1a1c6d8d94cbe98b2b5879325cbf783eb0af2/layer-gluing-sweep/graphs/R8_15_876.txt.gz"
+  notes: "Not peer reviewed. Self-archived explicit graph on 876 vertices (0/1 matrix) with no K_8 and no independent set of size 15, giving R(8,15) >= 877, from the author's four-position layer gluing of the 204-vertex (7,7)-graph H204 with a 20-vertex induced subgraph of it with no independent 3-set (layer-gluing-sweep/README.md, with checkers). Dated by the commit that first added the graph. The graph is also on ramseygraphs.org as 8-15-876-1, verified offline there by C. J. Beisel. The graph was not checked for this entry."
+  added_by: borisalmonacid

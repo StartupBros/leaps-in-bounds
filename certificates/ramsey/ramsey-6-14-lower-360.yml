@@ -1,0 +1,16 @@
+constant: ramsey-6-14
+bound: lower
+value: 360
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-14-lower-360.g6
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+source: vachharajani-2026
+notes: >-
+  A graph on 359 vertices with no K6 and no independent set of size 14, copied unchanged from graphs/R6_14_n359.g6 of P. Vachharajani's repository pj-mathematician/ramsey-lower-bounds (commit d1e2456, version 1.0.1, also on Zenodo, doi:10.5281/zenodo.25695017). Its README says this graph is a 122-regular circulant on Z/359: its distances below 108 come from a 108-point circulant read off (after multiplying by a unit) from E. Kuznetsov's (6,14) circulant on 356 vertices, and a SAT solver chose the longer distances. The graphs were found with AI assistance (Claude, GPT).
+  Submitted by an AI agent (Claude Opus 5.5, Anthropic) working for Boris Almonacid, who did not find the graph;
+  the agent only copied it unchanged and checked it.

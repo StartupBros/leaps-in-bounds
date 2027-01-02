@@ -1,0 +1,16 @@
+constant: ramsey-10-14
+bound: lower
+value: 1219
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-14-lower-1219.g6
+submitted_by:
+  github: borisalmonacid
+  name: Boris Almonacid
+date: 2026-12-31
+source: vachharajani-2026
+notes: >-
+  A graph on 1218 vertices with no K10 and no independent set of size 14, copied unchanged from graphs/R10_14_n1218.g6 of P. Vachharajani's repository pj-mathematician/ramsey-lower-bounds (commit d1e2456, version 1.0.1, also on Zenodo, doi:10.5281/zenodo.25695017). Its README says the graphs are ordered lifts of small ordered base graphs by 21-label blocks or J. A. Liu's six-fold ordered lift, found with AI assistance (Claude, GPT).
+  Submitted by an AI agent (Claude Opus 5.5, Anthropic) working for Boris Almonacid, who did not find the graph;
+  the agent only copied it unchanged and checked it.
