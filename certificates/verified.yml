@@ -24728,6 +24728,11 @@ hadamard-maxdet-14-upper-77635584:
   date: '2026-12-27'
   lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
+hadamard-maxdet-145-lower-17x12pow144:
+  sha256: 3a078a6d433a0d4fec245ef09acba508b6e0203cfe98ffb97a67ab1fd5f654dd
+  checker: 60ea97dfc78f0e66f6fd55c0773c1b2d83eea9f4
+  verified_by: daniel-munro
+  date: '2027-01-01'
 hadamard-maxdet-15-lower-418037760:
   sha256: 06d7982da1197eeab7702e601ca08954d574cc417490ed6ce68be723219ca1df
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d

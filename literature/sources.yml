@@ -10894,7 +10894,7 @@ chadjipantelis-kounias-moyssiadis-1987:
 farmakis-kounias-1987:
   string: "N. Farmakis and S. Kounias, The excess of Hadamard matrices and optimal designs, Discrete Mathematics 67 (1987) 165–176."
   date: "1987"
-  notes: "Adds a row and column to a Hadamard matrix of order n - 1 of largest known excess, giving determinant (n - 1)^((n-3)/2) (n - 1 + σ) for n ≡ 1 mod 4, where σ is the excess. Table 2 lists the largest excess known for each order up to 100 (that of order 96 found by Sathe and Shenoy), and the matrices for orders 56, 60, 68, 72, 76, 88 and 92 are 'available on request'."
+  notes: "Adds a row and column to a Hadamard matrix of order n - 1 of largest known excess, giving determinant (n - 1)^((n-3)/2) (n - 1 + σ) for n ≡ 1 mod 4, where σ is the excess. Table 2 lists the largest excess known for each order up to 100 (that of order 96 found by Sathe and Shenoy), and the matrices for orders 56, 60, 68, 72, 76, 88 and 92 are 'available on request'. Order 145 isn't stated, but follows from p. 166: the excess n√n is attained by regular Hadamard matrices, which exist for all square orders n = 4m² up to 400, so order 144 has excess 1728."
   added_by: daniel-munro
 
 smith-1988:
