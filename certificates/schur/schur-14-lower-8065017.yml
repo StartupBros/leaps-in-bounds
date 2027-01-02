@@ -1,0 +1,27 @@
+constant: schur-14
+bound: lower
+value: 8065017
+kind: witness
+witness:
+  format: coloring
+  file: schur-14-lower-8065017.txt.xz
+submitted_by: calderaprime
+date: 2027-01-01
+notes: >-
+  8065017 = 3 * 2504899 + 550321 - 1. A symmetric tower like schur-9-lower-19789 (flound1129): a level with
+  modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below,
+  gives a new color to M + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and
+  N - x the same color. One more level on top of schur-13-lower-2504898 (calderaprime): M = 2504899, u = 3
+  and r = 550321, which is 0.2197 times M, instead of r = 536405 in schur-14-lower-8051101 (calderaprime).
+  The integer M + r gets the newest color of the level below. New is how the longer zone was found. We read
+  the level below back from a finished coloring: in the last step an integer x < M takes the color that the
+  level has at 3x mod M, so the word itself gives the level with every repair that the solver had made in
+  it. Over that level we tested longer zones with a tight limit on which integers x < M may change their
+  color, and solved the last level only for zones that stayed open. The limit counts the sums a + b = c
+  among 1, ..., M - 1 that a new color of x would complete, each pair a, b once; integers with more than 16
+  such sums for every other color keep their color. Solving over a finished level with very low limits is
+  flound1129's method for the multiplier 1/3 (pull request 1287); the way of counting is our reconstruction
+  of it, and we carried the method over to the multiplier 3. The two levels below use the multiplier 1/3
+  twice in a row, also flound1129's idea (schur-10-lower-65578). An exact constraint solver needed 3
+  minutes. The coloring is symmetric and sum-free modulo 8065018. Two separately written programs found no x
+  + y = z in one color. Found by Claude (Opus 5.6), an AI agent, for calderaprime.
