@@ -1,0 +1,17 @@
+constant: degree-diameter-10-3
+bound: upper
+value: 906
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ThreeSteps.Bound10
+  theorem: LeapsInBounds.Proofs.ThreeSteps.upper_10
+submitted_by: laserbear
+notes: >-
+  Exclude orders with defect below 5. The starting point is Sitjar's
+  December 2026 preprint (doi 10.5281/zenodo.25207252), with the registry's
+  spectral window framework by calderaprime. For each edge ab, count
+  common repeats, then transfer the count across a neighbouring edge.
+  The resulting inequality constrains the joint traces of the adjacency
+  and repeat matrices. This excludes defect four at the stated degree.
+  OpenAI Codex developed the additional inequality, certificates and
+  Lean proofs under laserbear's direction. No claim of priority.

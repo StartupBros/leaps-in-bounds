@@ -1,0 +1,18 @@
+constant: degree-diameter-6-4
+bound: upper
+value: 931
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Reach.Limit06D4
+  theorem: LeapsInBounds.Proofs.Reach.limit_6_4
+submitted_by: laserbear
+notes: >-
+  Start from calderaprime's upper bound 933 and spectral interval
+  framework. The Moore bound is 937. We exclude orders of defect
+  from 4 through 5 using inequalities on the repeat matrix E,
+  with parity for odd degree. Write T_i for the trace of the length-i
+  non-backtracking walk matrix times (E squared minus the defect times I).
+  Counting pairs at a repeated endpoint gives 3 T_0 <= T_2. Transferring
+  counts across an edge gives (degree minus defect) T_1 <= T_3.
+  OpenAI Codex developed the inequalities, certificates and Lean
+  proofs under laserbear's direction. No claim of priority.

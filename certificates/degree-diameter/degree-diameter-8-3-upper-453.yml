@@ -1,0 +1,17 @@
+constant: degree-diameter-8-3
+bound: upper
+value: 453
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ThreeSteps.Bound08
+  theorem: LeapsInBounds.Proofs.ThreeSteps.upper_8
+submitted_by: laserbear
+source: sitjar-2026-12
+notes: >-
+  Formalization of a bound reported by Theo Nicolas Sitjar in December
+  2026. The Moore bound is 457. The proof excludes every smaller defect
+  than 4 using the registry's regularity and spectral window results by
+  calderaprime. Lean verifies new integer inequalities for the eigenvalue
+  counts, including the simultaneous cuts when necessary.
+  OpenAI Codex developed the certificates and Lean proofs under laserbear's
+  direction. No claim of priority.

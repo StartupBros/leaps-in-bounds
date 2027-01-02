@@ -1,0 +1,20 @@
+constant: degree-diameter-6-3
+bound: upper
+value: 183
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ThreeSteps.Bound06
+  theorem: LeapsInBounds.Proofs.ThreeSteps.upper_6
+submitted_by: laserbear
+source: sitjar-2026-12
+notes: >-
+  Formalization of a bound reported by Theo Nicolas Sitjar in December
+  2026. The Moore bound is 187. The proof excludes every smaller defect
+  than 4 using the registry's regularity and spectral window results by
+  calderaprime. Lean verifies new integer inequalities for the eigenvalue
+  counts, including the simultaneous cuts when necessary.
+  At defect three the proof also bounds the vertices on five-cycles using
+  commuting walk matrices and a cut. Each has at most three neighbours
+  on five-cycles.
+  OpenAI Codex developed the certificates and Lean proofs under laserbear's
+  direction. No claim of priority.

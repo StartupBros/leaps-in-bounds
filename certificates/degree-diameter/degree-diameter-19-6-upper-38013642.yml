@@ -1,0 +1,18 @@
+constant: degree-diameter-19-6
+bound: upper
+value: 38013642
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Reach.Limit19D6
+  theorem: LeapsInBounds.Proofs.Reach.limit_19_6
+submitted_by: laserbear
+notes: >-
+  Start from calderaprime's upper bound 38013644 and spectral interval
+  framework. The Moore bound is 38013662. We exclude orders of defect
+  from 18 through 19 using inequalities on the repeat matrix E,
+  with parity for odd degree. Write T_i for the trace of the length-i
+  non-backtracking walk matrix times (E squared minus the defect times I).
+  Counting pairs at a repeated endpoint gives 3 T_0 <= T_2. Transferring
+  counts across an edge gives (degree minus defect) T_1 <= T_3.
+  OpenAI Codex developed the inequalities, certificates and Lean
+  proofs under laserbear's direction. No claim of priority.
