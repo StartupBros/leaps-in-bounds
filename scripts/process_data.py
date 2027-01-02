@@ -349,6 +349,51 @@ def at_least_as_strong(side: str, a: float | None, b: float | None) -> bool:
     return a >= b if side == "lower" else a <= b
 
 
+def comparison_value(value: Value, other: int | float) -> int | float | None:
+    """A value for comparison with one number only, never for display.
+
+    The parser leaves deep powers unevaluated. For a tower of integers
+    >= 2 we can stop at an integer strictly greater than the other value:
+    no remaining power can bring the result below that cap. Keep treating
+    unfamiliar expressions as incomparable.
+    """
+    if value.decimal_approx is not None:
+        return value.decimal_approx
+    expr = value.key
+    if re.search(r"[0-9]{100,}", expr):
+        return None  # Only parse small literal bases and heights.
+    tetration = re.fullmatch(r"([0-9]+)\\uparrow\\uparrow\s+([0-9]+)", expr)
+    if tetration:
+        base, height = map(int, tetration.groups())
+        if base < 2 or height < 1:
+            return None
+        bases = (base for _ in range(height))
+    else:
+        parts = expr.split("^{")
+        closing = "}" * (len(parts) - 1)
+        if not closing or not parts[-1].endswith(closing):
+            return None
+        parts[-1] = parts[-1][:-len(closing)]
+        if not all(re.fullmatch(r"[0-9]+", p) and int(p) >= 2 for p in parts):
+            return None
+        bases = map(int, reversed(parts))
+
+    cap = max(2, int(other) + 1)
+    result = 1
+    for base in bases:
+        if (base.bit_length() - 1) * result >= cap.bit_length():
+            return cap
+        result = base ** result
+        if result >= cap:
+            return cap
+    return result
+
+
+def supports(side: str, cert: Mapping[str, Any], value: Value) -> bool:
+    approx = cert_approx(cert)
+    return at_least_as_strong(side, approx, comparison_value(value, approx))
+
+
 def bound_events(
     side: str,
     updates: list[Mapping[str, Any]],
@@ -383,18 +428,25 @@ def bound_events(
     events = []
     best_approx, best_kind = None, None
     for kind, record, approx, date in records:
-        if events and best_approx is not None and approx is not None:
+        candidate, previous = approx, best_approx
+        if events and kind != best_kind:
+            if kind == "certificate" and previous is None:
+                previous = comparison_value(events[-1]["value"], approx)
+            elif kind == "source" and candidate is None:
+                candidate = comparison_value(record["value"], best_approx)
+        if events and previous is not None and candidate is not None:
             if kind == "source" and best_kind == "source":
-                improves = at_least_as_strong(side, approx, best_approx)
+                improves = at_least_as_strong(side, candidate, previous)
             else:
-                improves = is_better(side, approx, best_approx)
+                improves = is_better(side, candidate, previous)
         else:
             # Incomparable values: trust the literature's order
             improves = kind == "source" or not events
         if not improves:
             if kind == "source":
                 same = [e for e in events if e["value"].key == record["value"].key
-                        or approx is not None and e["value"].decimal_approx == approx]
+                        or e["value"].decimal_approx is not None
+                        and comparison_value(record["value"], e["value"].decimal_approx) == e["value"].decimal_approx]
                 if same:
                     same[-1]["also_in"].append({"source": record["source"], "via": record["via"], "date": date})
             continue
@@ -421,11 +473,7 @@ def bound_events(
         best_approx, best_kind = approx, kind
 
     for event in events:
-        approx = event["value"].decimal_approx
-        candidates = [
-            c for c in certificates
-            if at_least_as_strong(side, cert_approx(c), approx)
-        ]
+        candidates = [c for c in certificates if supports(side, c, event["value"])]
         candidates.sort(key=lambda c: (
             -EVIDENCE_RANK[c["status"]],
             -cert_approx(c) if side == "lower" else cert_approx(c),
@@ -610,7 +658,7 @@ def list_certificates(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[s
                 role, event = "discovery", discovered
             elif supported:
                 role, event = "evidence", supported[-1]
-            elif any(at_least_as_strong(side, cert_approx(cert), e["value"].decimal_approx) for e in events):
+            elif any(supports(side, cert, e["value"]) for e in events):
                 role, event = "superseded", None
             else:
                 role, event = "weaker", None

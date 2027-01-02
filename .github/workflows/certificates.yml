@@ -69,6 +69,9 @@ jobs:
       - name: Test the clique search
         run: PYTHONPATH=scripts python -m unittest certificates.tests
 
+      - name: Test the bound histories
+        run: PYTHONPATH=scripts python -m unittest test_bound_events
+
       - name: Flag changes to trusted files
         if: github.event_name == 'pull_request'
         env:
