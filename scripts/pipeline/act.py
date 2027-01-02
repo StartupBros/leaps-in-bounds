@@ -31,7 +31,6 @@ from certificates import (
     certificate_status, evidence_hash, lean_version, load_certificates, load_manifest, load_submitted, write_manifest,
     write_submitted,
 )
-from verify_certificates import CHECKER_PATHS
 
 from . import queue
 from .check import clean_environment, structure_errors, to_verify
@@ -53,6 +52,26 @@ LABELS = {
     ASKED_LABEL: ("fbca04", "Something needs fixing or answering by the contributor"),
     APPROVED_LABEL: ("0e8a16", "The maintainer accepts this version: merge it if its evidence passes"),
 }
+
+# Files that can change whether evidence passes. If one has changed since a pull
+# request was checked, it's checked again before it's merged. The rest of
+# what's in scripts isn't here, since merging applies the rules, the structure
+# checks and the site's checks again anyway (see Actor.check_merged).
+LEAN_PATHS = [
+    "scripts/certificates/lean.py",
+    "scripts/check_lean.lean",
+    "formal/LeapsInBounds/Statements",
+    "formal/lakefile.toml",
+    "formal/lean-toolchain",
+    "formal/lake-manifest.json",
+]
+EVIDENCE_PATHS = [
+    "scripts/certificates",
+    "scripts/verify_certificates.py",
+    "scripts/pipeline/check.py",
+    ":(exclude)scripts/certificates/tests.py",
+    ":(exclude)scripts/certificates/submissions.py",
+]
 
 # Most to start or review in one run, to spread the work out
 MAX_CHECKS = 10
@@ -151,6 +170,13 @@ def approved_at(number: int, labels: list[str], received: datetime.datetime | No
         return None
     time_ = queue.parse_time(events[-1]["created_at"])
     return time_ if time_ > received else None
+
+
+def checkers_changed(before: str, after: str, lean: bool) -> bool:
+    """Whether anything that decides if evidence passes differs between two
+    commits. What's only for Lean proofs counts only if there are some."""
+    paths = EVIDENCE_PATHS + (LEAN_PATHS if lean else [f":(exclude){LEAN_PATHS[0]}"])
+    return bool(git("diff", "--name-only", before, after, "--", *paths).strip())
 
 
 def load_artifact(url: str | None, name: str, file: str, folder: pathlib.Path) -> dict[str, Any] | None:
@@ -321,7 +347,7 @@ class Actor:
 
         git("fetch", "--quiet", "origin", "main")
         main = git("rev-parse", "origin/main").strip()
-        if git("diff", "--name-only", state.checks["checker"], main, "--", *CHECKER_PATHS).strip():
+        if checkers_changed(state.checks["checker"], main, "lean" in state.checks["kinds"]):
             return self.check_again(state, "the checkers have changed")
         here = pathlib.Path.cwd()
         with tempfile.TemporaryDirectory() as tmp:

@@ -157,6 +157,40 @@ class Act(unittest.TestCase):
             actor.act(state, Decision("merge"))
         self.assertEqual([call.args[1] for call in api.call_args_list], ["PUT", "DELETE"])
 
+    def test_checkers_changed(self):
+        """Only a change that could affect the evidence needs another check."""
+        cases = [  # path, whether it matters to witnesses, and to Lean proofs
+            ("scripts/certificates/graphs.py", True, True),
+            ("scripts/certificates/families/schur.py", True, True),
+            ("scripts/verify_certificates.py", True, True),
+            ("scripts/pipeline/check.py", True, True),
+            ("scripts/certificates/lean.py", False, True),
+            ("scripts/check_lean.lean", False, True),
+            ("formal/lean-toolchain", False, True),
+            ("formal/LeapsInBounds/Statements/Schur.lean", False, True),
+            ("scripts/certificates/tests.py", False, False),
+            ("scripts/process_data.py", False, False),
+            ("scripts/pipeline/act.py", False, False),
+            ("certificates/schur/a.yml", False, False),
+        ]
+        here = os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                git("init", "--quiet")
+                identity = ("-c", "user.name=t", "-c", "user.email=t@example.com")
+                git(*identity, "commit", "--quiet", "--allow-empty", "-m", "start")
+                for path, witness, proof in cases:
+                    with self.subTest(path):
+                        pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
+                        pathlib.Path(path).write_text("changed")
+                        git("add", path)
+                        git(*identity, "commit", "--quiet", "-m", path)
+                        self.assertEqual(act.checkers_changed("HEAD~1", "HEAD", lean=False), witness)
+                        self.assertEqual(act.checkers_changed("HEAD~1", "HEAD", lean=True), proof)
+            finally:
+                os.chdir(here)
+
     def test_merge_not_allowed(self):
         """If GitHub refuses a merge for want of permission, it's left to the
         maintainer, but other failures aren't hidden."""

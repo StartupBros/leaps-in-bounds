@@ -1,5 +1,5 @@
 """Tests of the clique search, compiled and in Python, of counting distinct
-values, of coset graphs, and of cayley-affine graphs.
+values, of coset graphs, of cayley-affine graphs, and of Schur colorings.
 
 Usage: PYTHONPATH=scripts python -m unittest certificates.tests
 """
@@ -16,6 +16,7 @@ from .compiled import clique_search_program, find_clique
 from .errors import CertificateError
 from .families.cage import cage_check_witness
 from .families.degree_diameter import degree_diameter_check_witness
+from .families.schur import has_monochromatic_sum
 from . import streaming
 
 
@@ -312,6 +313,36 @@ class CayleyAffineGraphs(unittest.TestCase):
                 self.check(k, value, **{**good, **bad})
         with mock.patch.object(graphs, "MAX_CAYLEY_AFFINE_VERTICES", 719), self.assertRaisesRegex(CertificateError, "has 720 elements"):
             self.check(20, 720, **good)
+
+
+class SchurColorings(unittest.TestCase):
+    def test_against_definition(self) -> None:
+        rng = random.Random(1)
+        found = {False: 0, True: 0}
+        for _ in range(1500):
+            n = rng.randrange(30)
+            colors = "".join(rng.choices("0123456789z"[:rng.randint(1, 11)], k=n))
+            for weak in (False, True):
+                expected = any(colors[x - 1] == colors[y - 1] == colors[x + y - 1]
+                               for x in range(1, n + 1) for y in range(x + weak, n - x + 1))
+                found[expected] += 1
+                self.assertEqual(has_monochromatic_sum(colors, weak), expected, (colors, weak))
+        self.assertGreater(min(found.values()), 300)
+
+    def test_single_sum(self) -> None:
+        """One solution is found among many integers."""
+        n = 300_001
+        # The odd numbers have no sums, and neither do those above n/2
+        colors = ["0" if i % 2 else "1" if 2 * i > n else "2" for i in range(1, n + 1)]
+        for i in range(2, n // 2 + 1, 2):  # those left, each by its power of 2
+            colors[i - 1] = "abcdefghijklmnopqrstuvwxy"[(i & -i).bit_length()]
+        self.assertFalse(has_monochromatic_sum("".join(colors)))
+        for x, y in [(1, n - 1), (150_000, 150_000), (2, 2)]:
+            changed = colors.copy()
+            for i in (x, y, x + y):
+                changed[i - 1] = "z"
+            self.assertTrue(has_monochromatic_sum("".join(changed)))
+            self.assertEqual(has_monochromatic_sum("".join(changed), weak=True), x != y)
 
 
 if __name__ == "__main__":

@@ -3,9 +3,10 @@
 import re
 from typing import Any, Mapping
 
+import numpy as np
+
 from ..errors import CertificateError
 from ..family import Family
-from ..graphs import bits
 from ..witness import read_coloring
 
 
@@ -21,17 +22,35 @@ def weak_schur_lean_statement(params: Mapping[str, int], bound: str, value: int)
 
 def has_monochromatic_sum(colors: str, weak: bool = False) -> bool:
     """Check whether a coloring of 1, ..., n (one character per integer) has
-    a monochromatic solution to x + y = z, with x ≠ y if weak."""
-    for color in set(colors):
-        # Bit i is set if integer i has this color
-        mask = sum(1 << (i + 1) for i, c in enumerate(colors) if c == color)
-        for x in bits(mask):
-            # Bit y is set if y and x + y both have this color
-            sums = (mask >> x) & mask
-            if weak:
-                sums &= ~(1 << x)
-            if sums:
-                return True
+    a monochromatic solution to x + y = z, with x ≠ y if weak.
+
+    For each color, this squares the polynomial with a term t^x for each
+    integer x of that color. The coefficient of t^z is then the number of
+    pairs (x, y) with x + y = z. The product is found by FFT, so that colorings
+    of millions of integers take seconds. The coefficients are integers, and
+    the rounding error is far below 1/2: with double precision it's of the
+    order of 1e-15 n log n, so about 1e-7 for ten million integers."""
+    values = np.frombuffer(colors.encode("ascii"), dtype=np.uint8)
+    n = len(values)
+    # Long enough that no sum, up to 2n, wraps around
+    size = 1 << (2 * n).bit_length()
+    for color in np.unique(values):
+        # Entry i is 1 if integer i has this color
+        members = np.zeros(n + 1)
+        members[1:] = values == color
+        transform = np.fft.rfft(members, size)
+        transform *= transform
+        product = np.fft.irfft(transform, size)[:n + 1]
+        pairs = np.rint(product)
+        # This would be the checker's fault and not the certificate's, so it's
+        # not a CertificateError
+        if np.abs(product - pairs).max() > 0.01:
+            raise ArithmeticError("The FFT isn't precise enough for a coloring this long")
+        if weak:
+            # Leave out x + x = 2x
+            pairs[::2] -= members[:n // 2 + 1]
+        if (pairs[members == 1] != 0).any():
+            return True
     return False
 
 
