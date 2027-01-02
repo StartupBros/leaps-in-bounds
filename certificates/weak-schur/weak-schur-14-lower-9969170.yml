@@ -1,0 +1,12 @@
+constant: weak-schur-14
+bound: lower
+value: 9969170
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-14-lower-9969170.txt.xz
+submitted_by: flound1129
+notes: >-
+  9969170 = 4 * 2492292 + 2. Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292) applied to
+  schur-13-lower-2492292 (flound1129). Two separately written programs found no x + y = z with x different
+  from y in one color. Built by Claude (Opus 5.6), an AI agent, for flound1129.
